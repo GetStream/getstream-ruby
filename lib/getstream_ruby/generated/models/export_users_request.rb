@@ -13,10 +13,10 @@ module GetStream
         #   @return [Array<String>]
         attr_accessor :user_ids
         # @!attribute messages_from
-        #   @return [DateTime] Start of the message window, inclusive: messages with created_at >= messages_from are exported. Unlike export_channels' messages_since, which is exclusive. Reactions are selected by the time they were added, in the same window.
+        #   @return [DateTime] Start of the message window, inclusive: messages with created_at >= messages_from are exported. Reactions are selected by the time they were added, in the same window.
         attr_accessor :messages_from
         # @!attribute messages_to
-        #   @return [DateTime] End of the message window, exclusive: messages with created_at < messages_to are exported. Unlike export_channels' messages_until, which is inclusive. Must be after messages_from. When any of channel_cids, messages_from or messages_to is set, calls are omitted from the export.
+        #   @return [DateTime] End of the message window, exclusive: messages with created_at < messages_to are exported. Must be after messages_from. When any of channel_cids, messages_from or messages_to is set, calls are omitted from the export.
         attr_accessor :messages_to
         # @!attribute channel_cids
         #   @return [Array<String>] Limit the export to these channels, in type:id form (at most 100, not empty). Without it every channel of the users is exported.
