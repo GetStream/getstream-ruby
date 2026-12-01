@@ -18,6 +18,12 @@ module GetStream
         # @!attribute messages_to
         #   @return [DateTime] End of the message window, exclusive: messages with created_at < messages_to are exported. Must be after messages_from. When any of channel_cids, messages_from or messages_to is set, calls are omitted from the export.
         attr_accessor :messages_to
+        # @!attribute redact_ids
+        #   @return [Boolean] Replace other users' IDs and channel IDs in the export file with deterministic placeholders (user-<hash>, conversation-<hash>) derived from redact_salt, so the same ID maps to the same placeholder across files exported with the same salt. The exported user's own ID is kept. IDs are replaced wherever they appear (structured fields, custom data, attachment URLs, message text) once the export knows them. The export knows a user from the exported records: users the exported user mentioned, and users who pinned or deleted their messages or created their polls or calls; channel members are not loaded. Requires redact_salt and exactly one entry in user_ids. Limits: IDs shorter than 8 characters are replaced only when they are the whole string value, and an ID first seen after a record was written is not replaced in that earlier record.
+        attr_accessor :redact_ids
+        # @!attribute redact_salt
+        #   @return [String] Secret used to derive the placeholders (at most 255 characters). Required with redact_ids and rejected without it.
+        attr_accessor :redact_salt
         # @!attribute channel_cids
         #   @return [Array<String>] Limit the export to these channels, in type:id form (at most 100, not empty). Without it every channel of the users is exported.
         attr_accessor :channel_cids
@@ -28,6 +34,8 @@ module GetStream
           @user_ids = attributes.fetch(:user_ids) { attributes.fetch('user_ids', nil) }
           @messages_from = attributes.fetch(:messages_from) { attributes.fetch('messages_from', nil) }
           @messages_to = attributes.fetch(:messages_to) { attributes.fetch('messages_to', nil) }
+          @redact_ids = attributes.fetch(:redact_ids) { attributes.fetch('redact_ids', nil) }
+          @redact_salt = attributes.fetch(:redact_salt) { attributes.fetch('redact_salt', nil) }
           @channel_cids = attributes.fetch(:channel_cids) { attributes.fetch('channel_cids', nil) }
         end
 
@@ -37,6 +45,8 @@ module GetStream
             user_ids: 'user_ids',
             messages_from: 'messages_from',
             messages_to: 'messages_to',
+            redact_ids: 'redact_ids',
+            redact_salt: 'redact_salt',
             channel_cids: 'channel_cids'
           }
         end
