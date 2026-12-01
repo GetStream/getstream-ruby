@@ -114,6 +114,9 @@ module GetStream
         # @!attribute permissions
         #   @return [Array<PolicyRequest>] List of permissions for the channel type
         attr_accessor :permissions
+        # @!attribute auto_translation
+        #   @return [AutoTranslationConfig] Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
+        attr_accessor :auto_translation
         # @!attribute automod_thresholds
         #   @return [Thresholds] Sets thresholds for AI moderation
         attr_accessor :automod_thresholds
@@ -162,6 +165,7 @@ module GetStream
           @commands = attributes.fetch(:commands) { attributes.fetch('commands', nil) }
           @mark_types = attributes.fetch(:mark_types) { attributes.fetch('mark_types', nil) }
           @permissions = attributes.fetch(:permissions) { attributes.fetch('permissions', nil) }
+          @auto_translation = attributes.fetch(:auto_translation) { attributes.fetch('auto_translation', nil) }
           @automod_thresholds = attributes.fetch(:automod_thresholds) { attributes.fetch('automod_thresholds', nil) }
           @chat_preferences = attributes.fetch(:chat_preferences) { attributes.fetch('chat_preferences', nil) }
           @grants = attributes.fetch(:grants) { attributes.fetch('grants', nil) }
@@ -205,6 +209,7 @@ module GetStream
             commands: 'commands',
             mark_types: 'mark_types',
             permissions: 'permissions',
+            auto_translation: 'auto_translation',
             automod_thresholds: 'automod_thresholds',
             chat_preferences: 'chat_preferences',
             grants: 'grants'
