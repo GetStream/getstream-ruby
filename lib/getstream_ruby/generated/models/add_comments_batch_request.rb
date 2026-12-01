@@ -10,7 +10,7 @@ module GetStream
 
         # Model attributes
         # @!attribute comments
-        #   @return [Array<AddCommentRequest>] List of comments to add
+        #   @return [Array<AddCommentRequest>] List of comments to add (max 100)
         attr_accessor :comments
 
         # Initialize with attributes
