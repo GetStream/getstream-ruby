@@ -1108,6 +1108,13 @@ RSpec.describe 'Webhook' do
 
     end
 
+    it 'parses message.schema_violation' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"message.schema_violation"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::MessageSchemaViolationEvent')
+
+    end
+
     it 'parses message.unblocked' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"message.unblocked"}')
@@ -1259,6 +1266,13 @@ RSpec.describe 'Webhook' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"reaction.new"}')
       expect(event.class.name).to eq('GetStream::Generated::Models::ReactionNewEvent')
+
+    end
+
+    it 'parses reaction.schema_violation' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"reaction.schema_violation"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::ReactionSchemaViolationEvent')
 
     end
 
