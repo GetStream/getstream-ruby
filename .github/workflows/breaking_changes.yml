@@ -116,8 +116,20 @@ jobs:
         run: |
           set -euo pipefail
           # Ruby callers pass arguments by position and name classes directly. Each removed public method or class, and each public method whose arguments moved, lost a default or gained a required one, breaks them. A default added to an existing argument is compatible, unless an optional one comes before it, which rebinds positional calls. Model methods are not compared, since callers build models by keyword.
-          # One line per public instance method, "file TAB Class#method TAB arguments", with signatures that span lines joined.
-          defs() { awk -v f="$1" 'j != "" { x = $0; sub(/^ */, " ", x); j = j x; if (j !~ /\) *$/) next; $0 = j; j = "" } !hidden && /^ *def [a-z0-9_]+[?!]?\([^)]*, *$/ { j = $0; sub(/ *$/, "", j); next } /^ *(class|module) / { hidden = 0; if ($2 ~ /^[A-Z]/) { c = $2; sub(/;.*/, "", c) } } /^ *(private|protected) *$/ { hidden = 1 } /^ *public *$/ { hidden = 0 } !hidden && /^ *def [a-z0-9_]+[?!]?(\(.*\))? *$/ { s = $0; sub(/^ *def /, "", s); sub(/ *$/, "", s); m = s; sub(/\(.*/, "", m); a = ""; if (s ~ /\(/) { a = s; sub(/^[^(]*\(/, "", a); sub(/\)$/, "", a) } print f "\t" c "#" m "\t" a }'; }
+          # One line per public method, "file TAB Class#method TAB arguments" or "Class.method" for a singleton one, with signatures that span lines joined.
+          # Classes are kept on a stack by indentation, so a method after a nested class or class << self keeps its own class. private hides instance methods only.
+          defs() {
+            awk -v f="$1" '
+              BEGIN { cs[0] = "#" }
+              j != "" { x = $0; sub(/^ */, " ", x); j = j x; if (j !~ /\) *$/) next; $0 = j; j = "" }
+              (!hidden || /^ *def self\./) && /^ *def (self\.)?[a-z0-9_]+[?!]?\([^)]*, *$/ { j = $0; sub(/ *$/, "", j); next }
+              /^ *(class [A-Z]|module [A-Z]|class << self)/ && !/; *end *$/ { hv[d] = hidden; hidden = 0; d++; ci[d] = match($0, /[^ ]/); if ($2 == "<<") { cn[d] = cn[d - 1]; cs[d] = "." } else { cn[d] = $2; sub(/;.*/, "", cn[d]); cs[d] = "#" } }
+              /^ *end([ #]|$)/ && d && match($0, /[^ ]/) == ci[d] { d--; hidden = hv[d] }
+              /^ *(private|protected) *$/ { hidden = 1 }
+              /^ *public *$/ { hidden = 0 }
+              (!hidden || /^ *def self\./) && /^ *def (self\.)?[a-z0-9_]+[?!]?(\(.*\))? *$/ { s = $0; sub(/^ *def /, "", s); sub(/ *$/, "", s); p = cs[d]; if (sub(/^self\./, "", s)) p = "."; m = s; sub(/\(.*/, "", m); a = ""; if (s ~ /\(/) { a = s; sub(/^[^(]*\(/, "", a); sub(/\)$/, "", a) } print f "\t" cn[d] p m "\t" a }
+            '
+          }
           surface() { for f in $(git ls-tree -r --name-only "$1" -- lib | grep '\.rb$' | grep -v '^lib/getstream_ruby/generated/models/'); do git show "$1:$f" | defs "$f"; done | sort -u; }
           classes() { { git grep -h -E '^ *class [A-Z]' "$1" -- lib || true; } | sed -nE 's/^ *class ([A-Z][A-Za-z0-9_]*).*/\1/p' | sort -u; }
           # The checkout is the merge commit, whose first parent is the base tip, so the difference is this PR's alone.
