@@ -1265,6 +1265,91 @@ module GetStream
         )
       end
 
+      # Creates a stream key for the app's static RTMP ingest URL. Bind it to a call before streaming
+      #
+      # @param create_ingress_stream_key_request [CreateIngressStreamKeyRequest]
+      # @return [Models::CreateIngressStreamKeyResponse]
+      def create_ingress_stream_key(create_ingress_stream_key_request)
+        path = '/api/v2/video/ingress/stream_keys'
+        # Build request body
+        body = create_ingress_stream_key_request
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
+      # Deletes a stream key. New connections with its secret are rejected. Streams already live are not affected
+      #
+      # @param _id [String]
+      # @return [Models::DeleteIngressStreamKeyResponse]
+      def delete_ingress_stream_key(_id)
+        path = '/api/v2/video/ingress/stream_keys/{id}'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+
+        # Make the API request
+        @client.make_request(
+          :delete,
+          path
+        )
+      end
+
+      # Returns a stream key with its secret, so it can be shown again to a streamer who lost it
+      #
+      # @param _id [String]
+      # @return [Models::GetIngressStreamKeyResponse]
+      def get_ingress_stream_key(_id)
+        path = '/api/v2/video/ingress/stream_keys/{id}'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+
+        # Make the API request
+        @client.make_request(
+          :get,
+          path
+        )
+      end
+
+      # Removes a stream key's binding. New connections are rejected as no_binding until it is bound again. Streams already live are not affected
+      #
+      # @param _id [String]
+      # @return [Models::UnbindIngressStreamKeyResponse]
+      def unbind_ingress_stream_key(_id)
+        path = '/api/v2/video/ingress/stream_keys/{id}/binding'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+
+        # Make the API request
+        @client.make_request(
+          :delete,
+          path
+        )
+      end
+
+      # Binds a stream key to a call, replacing any previous binding. Every connection streams into the bound call until the call ends or another call is bound. The stream key's user needs permission to join and publish in the call. The binding is read when an encoder connects, so streams already live stay in their call
+      #
+      # @param _id [String]
+      # @param bind_ingress_stream_key_request [BindIngressStreamKeyRequest]
+      # @return [Models::BindIngressStreamKeyResponse]
+      def bind_ingress_stream_key(_id, bind_ingress_stream_key_request)
+        path = '/api/v2/video/ingress/stream_keys/{id}/binding'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+        # Build request body
+        body = bind_ingress_stream_key_request
+
+        # Make the API request
+        @client.make_request(
+          :put,
+          path,
+          body: body
+        )
+      end
+
       # Determine authentication requirements for an inbound SIP call before sending a digest challenge
       #
       # @param resolve_sip_auth_request [ResolveSipAuthRequest]
