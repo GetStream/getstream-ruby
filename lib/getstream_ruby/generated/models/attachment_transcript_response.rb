@@ -10,8 +10,11 @@ module GetStream
 
         # Model attributes
         # @!attribute error
-        #   @return [String] Why the recording could not be transcribed: unsupported_format, too_large, blocked_url, fetch_failed or invalid_response
+        #   @return [String] Why the recording could not be transcribed: too_large, unsupported_format or unavailable. Treat unknown values as unavailable
         attr_accessor :error
+        # @!attribute status
+        #   @return [String] pending while the recording is queued for transcription, then completed (with text) or failed (with error). Transcripts stored before the status existed have none
+        attr_accessor :status
         # @!attribute text
         #   @return [String] Transcribed text of the recording
         attr_accessor :text
@@ -23,6 +26,7 @@ module GetStream
         def initialize(attributes = {})
           super(attributes)
           @error = attributes.fetch(:error) { attributes.fetch('error', nil) }
+          @status = attributes.fetch(:status) { attributes.fetch('status', nil) }
           @text = attributes.fetch(:text) { attributes.fetch('text', nil) }
           @languages = attributes.fetch(:languages) { attributes.fetch('languages', nil) }
         end
@@ -31,6 +35,7 @@ module GetStream
         def self.json_field_mappings
           {
             error: 'error',
+            status: 'status',
             text: 'text',
             languages: 'languages'
           }
