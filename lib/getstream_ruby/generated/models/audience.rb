@@ -42,6 +42,9 @@ module GetStream
         # @!attribute shape
         #   @return [String]
         attr_accessor :shape
+        # @!attribute concurrency_max_by_5min
+        #   @return [ConcurrencyBuckets]
+        attr_accessor :concurrency_max_by_5min
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -57,6 +60,7 @@ module GetStream
           @retention_at_90pct_mark = attributes.fetch(:retention_at_90pct_mark) { attributes.fetch('retention_at_90pct_mark', nil) }
           @retention_at_midpoint = attributes.fetch(:retention_at_midpoint) { attributes.fetch('retention_at_midpoint', nil) }
           @shape = attributes.fetch(:shape) { attributes.fetch('shape', nil) }
+          @concurrency_max_by_5min = attributes.fetch(:concurrency_max_by_5min) { attributes.fetch('concurrency_max_by_5min', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -72,7 +76,8 @@ module GetStream
             ramp_up_min_to_90pct_peak: 'ramp_up_min_to_90pct_peak',
             retention_at_90pct_mark: 'retention_at_90pct_mark',
             retention_at_midpoint: 'retention_at_midpoint',
-            shape: 'shape'
+            shape: 'shape',
+            concurrency_max_by_5min: 'concurrency_max_by_5min'
           }
         end
       end

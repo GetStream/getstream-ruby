@@ -54,6 +54,9 @@ module GetStream
         # @!attribute commands
         #   @return [Array<String>] List of available commands
         attr_accessor :commands
+        # @!attribute auto_translation
+        #   @return [AutoTranslationConfig] Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
+        attr_accessor :auto_translation
         # @!attribute chat_preferences
         #   @return [ChatPreferences]
         attr_accessor :chat_preferences
@@ -79,6 +82,7 @@ module GetStream
           @user_message_reminders = attributes.fetch(:user_message_reminders) { attributes.fetch('user_message_reminders', nil) }
           @voice_transcription = attributes.fetch(:voice_transcription) { attributes.fetch('voice_transcription', nil) }
           @commands = attributes.fetch(:commands) { attributes.fetch('commands', nil) }
+          @auto_translation = attributes.fetch(:auto_translation) { attributes.fetch('auto_translation', nil) }
           @chat_preferences = attributes.fetch(:chat_preferences) { attributes.fetch('chat_preferences', nil) }
           @grants = attributes.fetch(:grants) { attributes.fetch('grants', nil) }
         end
@@ -101,6 +105,7 @@ module GetStream
             user_message_reminders: 'user_message_reminders',
             voice_transcription: 'voice_transcription',
             commands: 'commands',
+            auto_translation: 'auto_translation',
             chat_preferences: 'chat_preferences',
             grants: 'grants'
           }

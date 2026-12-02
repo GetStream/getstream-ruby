@@ -137,6 +137,7 @@ require_relative 'models/message_deleted_event'
 require_relative 'models/message_flagged_event'
 require_relative 'models/message_new_event'
 require_relative 'models/message_read_event'
+require_relative 'models/message_schema_violation_event'
 require_relative 'models/message_unblocked_event'
 require_relative 'models/message_undeleted_event'
 require_relative 'models/message_updated_event'
@@ -161,6 +162,7 @@ require_relative 'models/poll_vote_changed_event'
 require_relative 'models/poll_vote_removed_event'
 require_relative 'models/reaction_deleted_event'
 require_relative 'models/reaction_new_event'
+require_relative 'models/reaction_schema_violation_event'
 require_relative 'models/reaction_updated_event'
 require_relative 'models/reminder_created_event'
 require_relative 'models/reminder_deleted_event'
@@ -391,6 +393,7 @@ module StreamChat
     EVENT_TYPE_MESSAGE_NEW = 'message.new'
     EVENT_TYPE_MESSAGE_PENDING = 'message.pending'
     EVENT_TYPE_MESSAGE_READ = 'message.read'
+    EVENT_TYPE_MESSAGE_SCHEMA_VIOLATION = 'message.schema_violation'
     EVENT_TYPE_MESSAGE_UNBLOCKED = 'message.unblocked'
     EVENT_TYPE_MESSAGE_UNDELETED = 'message.undeleted'
     EVENT_TYPE_MESSAGE_UPDATED = 'message.updated'
@@ -413,6 +416,7 @@ module StreamChat
     EVENT_TYPE_POLL_VOTE_REMOVED = 'poll.vote_removed'
     EVENT_TYPE_REACTION_DELETED = 'reaction.deleted'
     EVENT_TYPE_REACTION_NEW = 'reaction.new'
+    EVENT_TYPE_REACTION_SCHEMA_VIOLATION = 'reaction.schema_violation'
     EVENT_TYPE_REACTION_UPDATED = 'reaction.updated'
     EVENT_TYPE_REMINDER_CREATED = 'reminder.created'
     EVENT_TYPE_REMINDER_DELETED = 'reminder.deleted'
@@ -777,6 +781,8 @@ module StreamChat
         GetStream::Generated::Models::PendingMessageEvent
       when 'message.read'
         GetStream::Generated::Models::MessageReadEvent
+      when 'message.schema_violation'
+        GetStream::Generated::Models::MessageSchemaViolationEvent
       when 'message.unblocked'
         GetStream::Generated::Models::MessageUnblockedEvent
       when 'message.undeleted'
@@ -821,6 +827,8 @@ module StreamChat
         GetStream::Generated::Models::ReactionDeletedEvent
       when 'reaction.new'
         GetStream::Generated::Models::ReactionNewEvent
+      when 'reaction.schema_violation'
+        GetStream::Generated::Models::ReactionSchemaViolationEvent
       when 'reaction.updated'
         GetStream::Generated::Models::ReactionUpdatedEvent
       when 'reminder.created'
