@@ -82,9 +82,9 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           hold="If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           if [[ $TITLE =~ $bang ]]; then
-            # The regen writes footers from wire lines only, so a `!` speaks for no other added ticket until a human names it here.
+            # A `!` speaks for no added ticket outside LINED until a human names it here.
             unlined=
-            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r '.info."x-stream-breaking-changes".wire // [] | .[]' "$RUNNER_TEMP/spec.yaml" | sort))
+            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r "$LINED | .[]" "$RUNNER_TEMP/spec.yaml" | sort))
             missing=$(while read -r ticket; do [ -z "$ticket" ] || [[ $BODY == *"$ticket"* ]] || echo "$ticket"; done <<< "$unlined")
             if [ -z "$missing" ]; then echo "the title marks a major"; exit 0; fi
             echo "::error::The title marks a major, but no footer covers ${missing//$'\n'/, }, which has no Ruby lines. Name each in the PR body once you have judged it, with a BREAKING CHANGE footer if it breaks this SDK."
@@ -116,8 +116,8 @@ jobs:
         run: |
           set -euo pipefail
           # Ruby callers pass arguments by position and name classes directly. Each removed public method or class, and each public method whose arguments moved, lost a default or gained a required one, breaks them. A default added to an existing argument is compatible, unless an optional one comes before it, which rebinds positional calls. Model methods are not compared, since callers build models by keyword.
-          # One line per public instance method, "file TAB name TAB arguments".
-          defs() { awk -v f="$1" '/^ *(class|module) / { hidden = 0 } /^ *(private|protected) *$/ { hidden = 1 } /^ *public *$/ { hidden = 0 } !hidden && /^ *def [a-z0-9_]+[?!]?(\(.*\))? *$/ { s = $0; sub(/^ *def /, "", s); sub(/ *$/, "", s); m = s; sub(/\(.*/, "", m); a = ""; if (s ~ /\(/) { a = s; sub(/^[^(]*\(/, "", a); sub(/\)$/, "", a) } print f "\t" m "\t" a }'; }
+          # One line per public instance method, "file TAB Class#method TAB arguments", with signatures that span lines joined.
+          defs() { awk -v f="$1" 'j != "" { x = $0; sub(/^ */, " ", x); j = j x; if (j !~ /\) *$/) next; $0 = j; j = "" } !hidden && /^ *def [a-z0-9_]+[?!]?\([^)]*, *$/ { j = $0; sub(/ *$/, "", j); next } /^ *(class|module) / { hidden = 0; if ($2 ~ /^[A-Z]/) { c = $2; sub(/;.*/, "", c) } } /^ *(private|protected) *$/ { hidden = 1 } /^ *public *$/ { hidden = 0 } !hidden && /^ *def [a-z0-9_]+[?!]?(\(.*\))? *$/ { s = $0; sub(/^ *def /, "", s); sub(/ *$/, "", s); m = s; sub(/\(.*/, "", m); a = ""; if (s ~ /\(/) { a = s; sub(/^[^(]*\(/, "", a); sub(/\)$/, "", a) } print f "\t" c "#" m "\t" a }'; }
           surface() { for f in $(git ls-tree -r --name-only "$1" -- lib | grep '\.rb$' | grep -v '^lib/getstream_ruby/generated/models/'); do git show "$1:$f" | defs "$f"; done | sort -u; }
           classes() { { git grep -h -E '^ *class [A-Z]' "$1" -- lib || true; } | sed -nE 's/^ *class ([A-Z][A-Za-z0-9_]*).*/\1/p' | sort -u; }
           # The checkout is the merge commit, whose first parent is the base tip, so the difference is this PR's alone.
@@ -125,11 +125,17 @@ jobs:
           surface HEAD > "$RUNNER_TEMP/new-defs"
           {
             awk -F'\t' '
-              function name(f, m,   p, k, i, s) { sub(/.*\//, "", f); sub(/\.rb$/, "", f); k = split(f, p, "_"); s = ""; for (i = 1; i <= k; i++) s = s toupper(substr(p[i], 1, 1)) substr(p[i], 2); return s "#" m }
               # Keyword arguments bind by name: each old one stays, an optional one stays optional, and a new one is optional. Positional ones keep their place.
               function kw(x) { return x ~ /^[A-Za-z_][A-Za-z0-9_]*:/ || x ~ /^\*\*/ }
+              # Splits on the commas between arguments, not those inside a default such as [1, 2] or {a: 1, b: 2}.
+              function args(s, out,   n, i, c, d, cur) {
+                n = d = 0; cur = ""
+                for (i = 1; i <= length(s); i++) { c = substr(s, i, 1); if (index("([{", c)) d++; else if (index(")]}", c)) d--; if (c == "," && !d) { out[++n] = cur; cur = ""; if (substr(s, i + 1, 1) == " ") i++ } else cur = cur c }
+                if (s != "") out[++n] = cur
+                return n
+              }
               function ext(o, n,   a, b, k, j, i, x, y, opt, p, q, P, Q, ok, nk) {
-                k = o == "" ? 0 : split(o, a, ", "); j = n == "" ? 0 : split(n, b, ", ")
+                k = args(o, a); j = args(n, b)
                 for (i = 1; i <= k; i++) if (kw(a[i])) { x = a[i]; sub(/:.*/, "", x); ok[x] = a[i] } else p[++P] = a[i]
                 for (i = 1; i <= j; i++) if (kw(b[i])) { x = b[i]; sub(/:.*/, "", x); nk[x] = b[i] } else q[++Q] = b[i]
                 for (x in ok) { if (!(x in nk)) return 0; if (ok[x] ~ /: ./ && nk[x] !~ /: ./) return 0 }
@@ -141,7 +147,7 @@ jobs:
               }
               FILENAME == ARGV[1] { old[$1 FS $2] = $3; next }
               { new[$1 FS $2] = $3 }
-              END { for (k in old) { split(k, p, FS); if (!(k in new)) print name(p[1], p[2]) " removed"; else if (!ext(old[k], new[k])) print name(p[1], p[2]) " takes (" new[k] ") instead of (" old[k] ")" } }' "$RUNNER_TEMP/old-defs" "$RUNNER_TEMP/new-defs"
+              END { for (k in old) { split(k, p, FS); if (!(k in new)) print p[2] " removed"; else if (!ext(old[k], new[k])) print p[2] " takes (" new[k] ") instead of (" old[k] ")" } }' "$RUNNER_TEMP/old-defs" "$RUNNER_TEMP/new-defs"
             comm -23 <(classes HEAD^1) <(classes HEAD) | sed 's/$/ removed/'
           } | sort > "$RUNNER_TEMP/incompatible"
           if [ ! -s "$RUNNER_TEMP/incompatible" ]; then echo "the public API stays compatible"; exit 0; fi
@@ -150,10 +156,11 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           if [[ $TITLE =~ $bang ]]; then echo "the title marks a major"; exit 0; fi
           if [ "$NOT_BREAKING" = true ]; then echo "labelled sdk-not-breaking"; exit 0; fi
-          echo "::error::This PR breaks the public API (listed above). Prefer a compatible change. To release a major, add '!' to the PR title; if no customer can hit these, label the PR sdk-not-breaking. If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
+          echo "::error::This PR breaks the public API (listed above). Prefer a compatible change. To release a major, add '!' to the PR title, plus a BREAKING CHANGE footer if the body has a BEGIN_COMMIT_OVERRIDE block; if no customer can hit these, label the PR sdk-not-breaking. If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           exit 1
       # release-please reads a BEGIN_COMMIT_OVERRIDE block in place of the title, so the block releases a major only through a BREAKING CHANGE footer, whatever the title says.
       - name: Title and changelog agree on a major
+        if: ${{ !cancelled() }}
         env:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
