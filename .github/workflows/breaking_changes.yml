@@ -21,8 +21,8 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
           NOT_BREAKING: ${{ contains(github.event.pull_request.labels.*.name, 'sdk-not-breaking') }}
-          # wire applies to every SDK. go tickets carry no Ruby lines, so each one waits for a human to judge it here rather than pass unseen.
-          LISTS: (.wire // []) + (.go // [])
+          # The tickets the regen writes footers for: wire applies to every SDK, an sdk ticket only with a getstream-ruby line.
+          LINED: .info as $i | ($i."x-stream-breaking-changes".wire // []) + [$i."x-stream-breaking-change-lines" // {} | to_entries | .[] | select(.value.sdk // [] | any_c(test("^getstream-ruby "))) | .key]
         run: |
           set -euo pipefail
           # A fork's head commit resolves through this repository too. A 404 leaves the file empty: the commit predates .spec-version.
@@ -32,7 +32,9 @@ jobs:
               : > "$RUNNER_TEMP/$2"
             fi
           }
-          read_version "$BASE_SHA" base-version
+          # The merge base, not the base tip: a branch cut before a regen merged still carries the older .spec-version, which is no downgrade.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" --jq .merge_base_commit.sha)
+          read_version "$base" base-version
           read_version "$HEAD_SHA" head-version
           if [ ! -s "$RUNNER_TEMP/head-version" ]; then echo "the PR has no .spec-version"; exit 0; fi
           if cmp -s "$RUNNER_TEMP/base-version" "$RUNNER_TEMP/head-version"; then echo ".spec-version unchanged"; exit 0; fi
@@ -44,7 +46,8 @@ jobs:
           [[ $old =~ $tag_re ]] || old=
 
           # Sets kind to the YAML type of the tag's list. Only a missing list is tolerated; any other shape or a yq error fails the step.
-          expr=".info.\"x-stream-breaking-changes\" | $LISTS | unique | .[]"
+          # go tickets carry no Ruby lines, so each one waits for a human to judge it here rather than pass unseen.
+          expr="($LINED) + (.info.\"x-stream-breaking-changes\".go // []) | unique | .[]"
           list() {
             curl -fsSL "https://raw.githubusercontent.com/GetStream/protocol/$1/openapi/v2/serverside-api.yaml" -o "$RUNNER_TEMP/spec.yaml" || { echo "::error::could not download the $1 spec"; exit 1; }
             kind=$(yq '.info."x-stream-breaking-changes" | tag' "$RUNNER_TEMP/spec.yaml")
@@ -79,9 +82,9 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           hold="If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           if [[ $TITLE =~ $bang ]]; then
-            # The regen writes footers from wire lines only, so a `!` speaks for no other added ticket until a human names it here.
+            # A `!` speaks for no added ticket outside LINED until a human names it here.
             unlined=
-            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r '.info."x-stream-breaking-changes".wire // [] | .[]' "$RUNNER_TEMP/spec.yaml" | sort))
+            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r "$LINED | .[]" "$RUNNER_TEMP/spec.yaml" | sort))
             missing=$(while read -r ticket; do [ -z "$ticket" ] || [[ $BODY == *"$ticket"* ]] || echo "$ticket"; done <<< "$unlined")
             if [ -z "$missing" ]; then echo "the title marks a major"; exit 0; fi
             echo "::error::The title marks a major, but no footer covers ${missing//$'\n'/, }, which has no Ruby lines. Name each in the PR body once you have judged it, with a BREAKING CHANGE footer if it breaks this SDK."
@@ -99,8 +102,77 @@ jobs:
           fi
           echo "::error::$new brings approved breaking changes (${added//$'\n'/, }). Add '!' to the PR title to release a major, or label the PR sdk-not-breaking and name each ticket in the PR body if none of them breaks this SDK. $hold"
           exit 1
+      # A hand-written change never moves .spec-version, and a regen can break callers in ways chat's check allows, so the public methods and classes themselves are compared too, between the base tip and the merge commit.
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() }}
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Public API stays compatible
+        if: ${{ !cancelled() }}
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          NOT_BREAKING: ${{ contains(github.event.pull_request.labels.*.name, 'sdk-not-breaking') }}
+        run: |
+          set -euo pipefail
+          # Ruby callers pass arguments by position and name classes directly. Each removed public method or class, and each public method whose arguments moved, lost a default or gained a required one, breaks them. A default added to an existing argument is compatible, unless an optional one comes before it, which rebinds positional calls. Model methods are not compared, since callers build models by keyword.
+          # One line per public method, "file TAB Class#method TAB arguments" or "Class.method" for a singleton one, with signatures that span lines joined.
+          # Classes are kept on a stack by indentation, so a method after a nested class or class << self keeps its own class. private hides instance methods only.
+          defs() {
+            awk -v f="$1" '
+              BEGIN { cs[0] = "#" }
+              j != "" { x = $0; sub(/^ */, " ", x); j = j x; if (j !~ /\) *$/) next; $0 = j; j = "" }
+              (!hidden || /^ *def self\./) && /^ *def (self\.)?[a-z0-9_]+[?!]?\([^)]*, *$/ { j = $0; sub(/ *$/, "", j); next }
+              /^ *(class [A-Z]|module [A-Z]|class << self)/ && !/; *end *$/ { hv[d] = hidden; hidden = 0; d++; ci[d] = match($0, /[^ ]/); if ($2 == "<<") { cn[d] = cn[d - 1]; cs[d] = "." } else { cn[d] = $2; sub(/;.*/, "", cn[d]); cs[d] = "#" } }
+              /^ *end([ #]|$)/ && d && match($0, /[^ ]/) == ci[d] { d--; hidden = hv[d] }
+              /^ *(private|protected) *$/ { hidden = 1 }
+              /^ *public *$/ { hidden = 0 }
+              (!hidden || /^ *def self\./) && /^ *def (self\.)?[a-z0-9_]+[?!]?(\(.*\))? *$/ { s = $0; sub(/^ *def /, "", s); sub(/ *$/, "", s); p = cs[d]; if (sub(/^self\./, "", s)) p = "."; m = s; sub(/\(.*/, "", m); a = ""; if (s ~ /\(/) { a = s; sub(/^[^(]*\(/, "", a); sub(/\)$/, "", a) } print f "\t" cn[d] p m "\t" a }
+            '
+          }
+          surface() { for f in $(git ls-tree -r --name-only "$1" -- lib | grep '\.rb$' | grep -v '^lib/getstream_ruby/generated/models/'); do git show "$1:$f" | defs "$f"; done | sort -u; }
+          classes() { { git grep -h -E '^ *class [A-Z]' "$1" -- lib || true; } | sed -nE 's/^ *class ([A-Z][A-Za-z0-9_]*).*/\1/p' | sort -u; }
+          # The checkout is the merge commit, whose first parent is the base tip, so the difference is this PR's alone.
+          surface HEAD^1 > "$RUNNER_TEMP/old-defs"
+          surface HEAD > "$RUNNER_TEMP/new-defs"
+          {
+            awk -F'\t' '
+              # Keyword arguments bind by name: each old one stays, an optional one stays optional, and a new one is optional. Positional ones keep their place.
+              function kw(x) { return x ~ /^[A-Za-z_][A-Za-z0-9_]*:/ || x ~ /^\*\*/ }
+              # Splits on the commas between arguments, not those inside a default such as [1, 2] or {a: 1, b: 2}.
+              function args(s, out,   n, i, c, d, cur) {
+                n = d = 0; cur = ""
+                for (i = 1; i <= length(s); i++) { c = substr(s, i, 1); if (index("([{", c)) d++; else if (index(")]}", c)) d--; if (c == "," && !d) { out[++n] = cur; cur = ""; if (substr(s, i + 1, 1) == " ") i++ } else cur = cur c }
+                if (s != "") out[++n] = cur
+                return n
+              }
+              function ext(o, n,   a, b, k, j, i, x, y, opt, p, q, P, Q, ok, nk) {
+                k = args(o, a); j = args(n, b)
+                for (i = 1; i <= k; i++) if (kw(a[i])) { x = a[i]; sub(/:.*/, "", x); ok[x] = a[i] } else p[++P] = a[i]
+                for (i = 1; i <= j; i++) if (kw(b[i])) { x = b[i]; sub(/:.*/, "", x); nk[x] = b[i] } else q[++Q] = b[i]
+                for (x in ok) { if (!(x in nk)) return 0; if (ok[x] ~ /: ./ && nk[x] !~ /: ./) return 0 }
+                for (x in nk) if (!(x in ok) && nk[x] ~ /:$/) return 0
+                if (Q < P) return 0
+                for (i = 1; i <= P; i++) { x = p[i]; sub(/ = .*/, "", x); y = q[i]; sub(/ = .*/, "", y); if (x != y || (p[i] ~ / = / && q[i] !~ / = /) || (opt && p[i] !~ / = / && q[i] ~ / = /)) return 0; if (p[i] ~ / = /) opt = 1 }
+                for (i = P + 1; i <= Q; i++) if (q[i] !~ / = / && q[i] !~ /^[*&]/) return 0
+                return 1
+              }
+              FILENAME == ARGV[1] { old[$1 FS $2] = $3; next }
+              { new[$1 FS $2] = $3 }
+              END { for (k in old) { split(k, p, FS); if (!(k in new)) print p[2] " removed"; else if (!ext(old[k], new[k])) print p[2] " takes (" new[k] ") instead of (" old[k] ")" } }' "$RUNNER_TEMP/old-defs" "$RUNNER_TEMP/new-defs"
+            comm -23 <(classes HEAD^1) <(classes HEAD) | sed 's/$/ removed/'
+          } | sort > "$RUNNER_TEMP/incompatible"
+          if [ ! -s "$RUNNER_TEMP/incompatible" ]; then echo "the public API stays compatible"; exit 0; fi
+          echo "incompatible public API changes:"
+          cat "$RUNNER_TEMP/incompatible"
+          bang='^[a-z]+(\([^)]*\))?!:'
+          if [[ $TITLE =~ $bang ]]; then echo "the title marks a major"; exit 0; fi
+          if [ "$NOT_BREAKING" = true ]; then echo "labelled sdk-not-breaking"; exit 0; fi
+          echo "::error::This PR breaks the public API (listed above). Prefer a compatible change. To release a major, add '!' to the PR title, plus a BREAKING CHANGE footer if the body has a BEGIN_COMMIT_OVERRIDE block; if no customer can hit these, label the PR sdk-not-breaking. If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
+          exit 1
       # release-please reads a BEGIN_COMMIT_OVERRIDE block in place of the title, so the block releases a major only through a BREAKING CHANGE footer, whatever the title says.
       - name: Title and changelog agree on a major
+        if: ${{ !cancelled() }}
         env:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
