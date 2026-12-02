@@ -1052,6 +1052,13 @@ RSpec.describe 'Webhook' do
 
     end
 
+    it 'parses ingress.stream_key.rejected' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"ingress.stream_key.rejected"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::IngressStreamKeyRejectedEvent')
+
+    end
+
     it 'parses member.added' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"member.added"}')

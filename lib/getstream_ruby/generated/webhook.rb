@@ -128,6 +128,7 @@ require_relative 'models/follow_updated_event'
 require_relative 'models/ingress_error_event'
 require_relative 'models/ingress_started_event'
 require_relative 'models/ingress_stopped_event'
+require_relative 'models/ingress_stream_key_rejected_event'
 require_relative 'models/kicked_user_event'
 require_relative 'models/max_streak_changed_event'
 require_relative 'models/member_added_event'
@@ -385,6 +386,7 @@ module StreamChat
     EVENT_TYPE_INGRESS_ERROR = 'ingress.error'
     EVENT_TYPE_INGRESS_STARTED = 'ingress.started'
     EVENT_TYPE_INGRESS_STOPPED = 'ingress.stopped'
+    EVENT_TYPE_INGRESS_STREAM_KEY_REJECTED = 'ingress.stream_key.rejected'
     EVENT_TYPE_MEMBER_ADDED = 'member.added'
     EVENT_TYPE_MEMBER_REMOVED = 'member.removed'
     EVENT_TYPE_MEMBER_UPDATED = 'member.updated'
@@ -765,6 +767,8 @@ module StreamChat
         GetStream::Generated::Models::IngressStartedEvent
       when 'ingress.stopped'
         GetStream::Generated::Models::IngressStoppedEvent
+      when 'ingress.stream_key.rejected'
+        GetStream::Generated::Models::IngressStreamKeyRejectedEvent
       when 'member.added'
         GetStream::Generated::Models::MemberAddedEvent
       when 'member.removed'
