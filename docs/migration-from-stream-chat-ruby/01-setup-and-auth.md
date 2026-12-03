@@ -120,7 +120,7 @@ client.moderation.ban(request)        # moderation operations
 
 ## User Token Generation
 
-The new SDK does not yet include a built-in `create_token` method. You can generate user tokens directly using the `jwt` gem (which is already a dependency of `getstream-ruby`):
+Both SDKs sign user tokens on the client. The expiry argument changed from an absolute timestamp to a duration.
 
 **Before (stream-chat-ruby):**
 
@@ -130,36 +130,27 @@ require 'stream-chat'
 client = StreamChat::Client.new('STREAM_KEY', 'STREAM_SECRET')
 token = client.create_token('bob-1')
 
-# With expiration
-token = client.create_token(
-  'bob-1',
-  exp: (Time.now + 3600).to_i,
-  iat: Time.now.to_i,
-)
+# With expiration, as an absolute timestamp
+token = client.create_token('bob-1', (Time.now + 3600).to_i)
 ```
 
 **After (getstream-ruby):**
 
 ```ruby
-require 'jwt'
+client = GetStreamRuby.manual(api_key: 'STREAM_KEY', api_secret: 'STREAM_SECRET')
+token = client.create_token('bob-1')
 
-api_secret = 'STREAM_SECRET'
+# With expiration, as seconds from now
+token = client.create_token('bob-1', expiration: 3600)
 
-# Token without expiration
-token = JWT.encode({ user_id: 'bob-1', iat: Time.now.to_i }, api_secret, 'HS256')
-
-# Token with expiration (1 hour)
-token = JWT.encode(
-  { user_id: 'bob-1', iat: Time.now.to_i, exp: (Time.now + 3600).to_i },
-  api_secret,
-  'HS256',
-)
+# Extra claims pass through
+token = client.create_token('bob-1', expiration: 3600, role: 'admin')
 ```
 
 **Key changes:**
-- Old SDK has a built-in `create_token` method on the client
-- New SDK requires generating tokens directly with the `jwt` gem using `JWT.encode`
-- The payload must include `user_id` and should include `iat`; `exp` is optional
+- `exp` was a positional absolute timestamp; `expiration:` is a keyword duration in seconds. Passing `(Time.now + 3600).to_i` to the new method would set an expiry decades away
+- The old SDK omitted `iat` unless you passed it; the new one always sets it, backdated a few seconds to absorb clock skew
+- Any further claims, such as `role:` or `channel_cids:`, are keyword arguments rather than payload keys you assemble yourself
 
 ## Summary of Method Changes
 
@@ -167,5 +158,5 @@ token = JWT.encode(
 |-----------|-----------------|---------------|
 | Create client | `StreamChat::Client.new(key, secret)` | `GetStreamRuby.manual(api_key: key, api_secret: secret)` |
 | Client from env | `StreamChat::Client.from_env` | `GetStreamRuby.env` or `GetStreamRuby.env_vars` |
-| Generate token | `client.create_token(user_id)` | `JWT.encode({ user_id: uid, iat: ... }, secret, 'HS256')` |
-| Token with expiry | `client.create_token(uid, exp: timestamp)` | `JWT.encode({ user_id: uid, iat: ..., exp: ... }, secret, 'HS256')` |
+| Generate token | `client.create_token(user_id)` | `client.create_token(user_id)` |
+| Token with expiry | `client.create_token(uid, timestamp)` | `client.create_token(uid, expiration: seconds)` |

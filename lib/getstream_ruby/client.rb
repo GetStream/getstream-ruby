@@ -23,12 +23,14 @@ require_relative 'stream_response'
 require_relative 'error_mapping'
 require_relative 'log_redaction'
 require_relative 'request_logging'
+require_relative 'token'
 
 module GetStreamRuby
 
   class Client
 
     include RequestLogging
+    include Token
 
     # Backdate the JWT `iat` claim by this many seconds.
     #
