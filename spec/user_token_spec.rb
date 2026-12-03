@@ -42,8 +42,20 @@ RSpec.describe 'user token' do
 
     before = Time.now.to_i
     iat = decode(client.create_token('alice'))['iat']
+    after = Time.now.to_i
 
-    expect(iat).to be <= (before - GetStreamRuby::Client::AUTH_IAT_LEEWAY_SECONDS)
+    leeway = GetStreamRuby::Client::AUTH_IAT_LEEWAY_SECONDS
+    expect(iat).to be >= (before - leeway)
+    expect(iat).to be <= (after - leeway)
+
+  end
+
+  it 'does not let extra claims override the user id or iat' do
+
+    payload = decode(client.create_token('alice', user_id: 'bob', iat: 0))
+
+    expect(payload['user_id']).to eq('alice')
+    expect(payload['iat']).to be > 0
 
   end
 

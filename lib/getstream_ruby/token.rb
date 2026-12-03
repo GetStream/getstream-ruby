@@ -18,7 +18,8 @@ module GetStreamRuby
     # @param user_id [String] the user the token authenticates
     # @param expiration [Integer, nil] seconds from now until the token expires;
     #   omit for a token that does not expire
-    # @param claims [Hash] additional JWT claims, such as `role:` or `channel_cids:`
+    # @param claims [Hash] additional JWT claims, such as `role:` or `channel_cids:`;
+    #   `user_id` and `iat` are set by this method and cannot be overridden here
     # @return [String] the signed JWT
     # @raise [ArgumentError] if user_id is missing or empty
     #
@@ -29,7 +30,8 @@ module GetStreamRuby
       raise ArgumentError, 'user_id is required' if user_id.nil? || user_id.to_s.empty?
 
       now = Time.now.to_i
-      payload = { user_id: user_id.to_s, iat: now - Client::AUTH_IAT_LEEWAY_SECONDS }.merge(claims)
+      # Fixed claims merge last so a splatted caller hash cannot re-target the token.
+      payload = claims.merge(user_id: user_id.to_s, iat: now - Client::AUTH_IAT_LEEWAY_SECONDS)
       payload[:exp] = now + expiration unless expiration.nil?
 
       JWT.encode(payload, @configuration.api_secret, 'HS256')
