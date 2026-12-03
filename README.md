@@ -104,6 +104,19 @@ client = GetStreamRuby.client
 client = GetStreamRuby::Client.new(config)
 ```
 
+### User Tokens
+
+Frontend SDKs authenticate with a user token your backend signs:
+
+```ruby
+token = client.create_token('alice')
+
+# Expires an hour from now, and carries extra claims
+token = client.create_token('alice', expiration: 3600, role: 'admin')
+```
+
+`expiration` is a duration in seconds; omit it for a token that does not expire.
+
 ### Feed Operations
 
 #### Create a Feed
