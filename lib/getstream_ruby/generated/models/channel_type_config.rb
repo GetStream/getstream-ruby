@@ -36,6 +36,12 @@ module GetStream
         # @!attribute max_message_length
         #   @return [Integer]
         attr_accessor :max_message_length
+        # @!attribute message_delete_window
+        #   @return [Integer]
+        attr_accessor :message_delete_window
+        # @!attribute message_edit_window
+        #   @return [Integer]
+        attr_accessor :message_edit_window
         # @!attribute message_retention
         #   @return [String]
         attr_accessor :message_retention
@@ -148,6 +154,8 @@ module GetStream
           @delivery_events = attributes.fetch(:delivery_events) { attributes.fetch('delivery_events', nil) }
           @mark_messages_pending = attributes.fetch(:mark_messages_pending) { attributes.fetch('mark_messages_pending', nil) }
           @max_message_length = attributes.fetch(:max_message_length) { attributes.fetch('max_message_length', nil) }
+          @message_delete_window = attributes.fetch(:message_delete_window) { attributes.fetch('message_delete_window', nil) }
+          @message_edit_window = attributes.fetch(:message_edit_window) { attributes.fetch('message_edit_window', nil) }
           @message_retention = attributes.fetch(:message_retention) { attributes.fetch('message_retention', nil) }
           @mutes = attributes.fetch(:mutes) { attributes.fetch('mutes', nil) }
           @name = attributes.fetch(:name) { attributes.fetch('name', nil) }
@@ -195,6 +203,8 @@ module GetStream
             delivery_events: 'delivery_events',
             mark_messages_pending: 'mark_messages_pending',
             max_message_length: 'max_message_length',
+            message_delete_window: 'message_delete_window',
+            message_edit_window: 'message_edit_window',
             message_retention: 'message_retention',
             mutes: 'mutes',
             name: 'name',

@@ -42,6 +42,12 @@ module GetStream
         # @!attribute mark_messages_pending
         #   @return [Boolean] Mark messages pending
         attr_accessor :mark_messages_pending
+        # @!attribute message_delete_window
+        #   @return [Integer] Seconds after creation during which the author can delete their own message, 0 means no limit
+        attr_accessor :message_delete_window
+        # @!attribute message_edit_window
+        #   @return [Integer] Seconds after creation during which the author can edit their own message, 0 means no limit
+        attr_accessor :message_edit_window
         # @!attribute message_retention
         #   @return [String] Message retention. One of: infinite, numeric
         attr_accessor :message_retention
@@ -141,6 +147,8 @@ module GetStream
           @custom_events = attributes.fetch(:custom_events) { attributes.fetch('custom_events', nil) }
           @delivery_events = attributes.fetch(:delivery_events) { attributes.fetch('delivery_events', nil) }
           @mark_messages_pending = attributes.fetch(:mark_messages_pending) { attributes.fetch('mark_messages_pending', nil) }
+          @message_delete_window = attributes.fetch(:message_delete_window) { attributes.fetch('message_delete_window', nil) }
+          @message_edit_window = attributes.fetch(:message_edit_window) { attributes.fetch('message_edit_window', nil) }
           @message_retention = attributes.fetch(:message_retention) { attributes.fetch('message_retention', nil) }
           @mutes = attributes.fetch(:mutes) { attributes.fetch('mutes', nil) }
           @partition_size = attributes.fetch(:partition_size) { attributes.fetch('partition_size', nil) }
@@ -185,6 +193,8 @@ module GetStream
             custom_events: 'custom_events',
             delivery_events: 'delivery_events',
             mark_messages_pending: 'mark_messages_pending',
+            message_delete_window: 'message_delete_window',
+            message_edit_window: 'message_edit_window',
             message_retention: 'message_retention',
             mutes: 'mutes',
             partition_size: 'partition_size',
