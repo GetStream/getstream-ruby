@@ -45,6 +45,9 @@ module GetStream
         # @!attribute encoding
         #   @return [EncodingProfile]
         attr_accessor :encoding
+        # @!attribute published_tracks
+        #   @return [PublishedTracks]
+        attr_accessor :published_tracks
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -61,6 +64,7 @@ module GetStream
           @send_quality_score = attributes.fetch(:send_quality_score) { attributes.fetch('send_quality_score', nil) }
           @tool = attributes.fetch(:tool) { attributes.fetch('tool', nil) }
           @encoding = attributes.fetch(:encoding) { attributes.fetch('encoding', nil) }
+          @published_tracks = attributes.fetch(:published_tracks) { attributes.fetch('published_tracks', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -77,7 +81,8 @@ module GetStream
             os: 'os',
             send_quality_score: 'send_quality_score',
             tool: 'tool',
-            encoding: 'encoding'
+            encoding: 'encoding',
+            published_tracks: 'published_tracks'
           }
         end
       end
