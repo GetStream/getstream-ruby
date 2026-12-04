@@ -45,6 +45,9 @@ module GetStream
         # @!attribute poor_viewers_by_cause
         #   @return [PoorByCause]
         attr_accessor :poor_viewers_by_cause
+        # @!attribute broadcasts_with_screenshare
+        #   @return [Integer]
+        attr_accessor :broadcasts_with_screenshare
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -61,6 +64,7 @@ module GetStream
           @unique_viewers_sum = attributes.fetch(:unique_viewers_sum) { attributes.fetch('unique_viewers_sum', nil) }
           @top_broadcasts = attributes.fetch(:top_broadcasts) { attributes.fetch('top_broadcasts', nil) }
           @poor_viewers_by_cause = attributes.fetch(:poor_viewers_by_cause) { attributes.fetch('poor_viewers_by_cause', nil) }
+          @broadcasts_with_screenshare = attributes.fetch(:broadcasts_with_screenshare) { attributes.fetch('broadcasts_with_screenshare', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -77,7 +81,8 @@ module GetStream
             source_drops: 'source_drops',
             unique_viewers_sum: 'unique_viewers_sum',
             top_broadcasts: 'top_broadcasts',
-            poor_viewers_by_cause: 'poor_viewers_by_cause'
+            poor_viewers_by_cause: 'poor_viewers_by_cause',
+            broadcasts_with_screenshare: 'broadcasts_with_screenshare'
           }
         end
       end
