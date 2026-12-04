@@ -92,6 +92,16 @@ module GetStream
         @client.feeds.pin_activity(@feed_group_id, @feed_id, activity_id, pin_activity_request)
       end
 
+      # Query the current bans for one feed, newest first. Requires feed moderation permission. Active bans are returned by default.
+      #
+      # @param query_feed_bans_request [QueryFeedBansRequest]
+      # @return [Models::QueryFeedBansResponse]
+      def query_feed_bans(query_feed_bans_request = nil)
+
+        # Delegate to the FeedsClient
+        @client.feeds.query_feed_bans(@feed_group_id, @feed_id, query_feed_bans_request)
+      end
+
       # Changes the visibility of an existing feed. Follow reconciliation (rewriting pending follows on loosening, or removing disallowed follows/members on tightening) runs asynchronously in the background; the response returns optimistically with the intended visibility.
       #
       # @param change_feed_visibility_request [ChangeFeedVisibilityRequest]

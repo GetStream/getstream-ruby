@@ -1359,6 +1359,28 @@ module GetStream
         )
       end
 
+      # Query the current bans for one feed, newest first. Requires feed moderation permission. Active bans are returned by default.
+      #
+      # @param feed_group_id [String]
+      # @param feed_id [String]
+      # @param query_feed_bans_request [QueryFeedBansRequest]
+      # @return [Models::QueryFeedBansResponse]
+      def query_feed_bans(feed_group_id, feed_id, query_feed_bans_request = nil)
+        path = '/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/bans/query'
+        # Replace path parameters
+        path = path.gsub('{feed_group_id}', feed_group_id.to_s)
+        path = path.gsub('{feed_id}', feed_id.to_s)
+        # Build request body
+        body = query_feed_bans_request || {}
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
       # Changes the visibility of an existing feed. Follow reconciliation (rewriting pending follows on loosening, or removing disallowed follows/members on tightening) runs asynchronously in the background; the response returns optimistically with the intended visibility.
       #
       # @param feed_group_id [String]
