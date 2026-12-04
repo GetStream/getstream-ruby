@@ -39,6 +39,9 @@ module GetStream
         # @!attribute viewers
         #   @return [ViewerBehavior]
         attr_accessor :viewers
+        # @!attribute received_resolution
+        #   @return [ReceivedResolution]
+        attr_accessor :received_resolution
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -53,6 +56,7 @@ module GetStream
           @segments = attributes.fetch(:segments) { attributes.fetch('segments', nil) }
           @source = attributes.fetch(:source) { attributes.fetch('source', nil) }
           @viewers = attributes.fetch(:viewers) { attributes.fetch('viewers', nil) }
+          @received_resolution = attributes.fetch(:received_resolution) { attributes.fetch('received_resolution', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -67,7 +71,8 @@ module GetStream
             quality: 'quality',
             segments: 'segments',
             source: 'source',
-            viewers: 'viewers'
+            viewers: 'viewers',
+            received_resolution: 'received_resolution'
           }
         end
       end

@@ -22,7 +22,7 @@ module GetStream
         #   @return [CallStatsParticipantCounts]
         attr_accessor :counts
         # @!attribute type
-        #   @return [String] The type of event, "call.report_ready" in this case
+        #   @return [String] The type of event, "call.stats_report_ready" in this case
         attr_accessor :type
         # @!attribute is_trimmed
         #   @return [Boolean] Whether participants_overview is truncated by the server-side limit
