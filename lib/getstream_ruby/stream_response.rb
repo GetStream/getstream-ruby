@@ -8,29 +8,33 @@ module GetStreamRuby
       @data = data
     end
 
-    def method_missing(method_name, *_args)
-      key = method_name.to_s
+    # An unknown plain name reads as nil because the API omits empty optional fields.
+    # A call with arguments, a block or a ?/!/= suffix is a real NoMethodError.
+    def method_missing(method_name, *args, &block)
+      return super unless args.empty? && block.nil? && @data.is_a?(Hash) && method_name.to_s.match?(/\A\w+\z/)
 
-      if @data.is_a?(Hash) && @data.key?(key)
-        value = @data[key]
-        # Recursively wrap nested hashes
-        if value.is_a?(Hash)
-          StreamResponse.new(value)
-        elsif value.is_a?(Array)
-          value.map { |item| item.is_a?(Hash) ? StreamResponse.new(item) : item }
-        else
-          value
-        end
-      elsif @data.is_a?(Hash) && @data.key?(key.to_sym)
-        value = @data[key.to_sym]
-        if value.is_a?(Hash)
-          StreamResponse.new(value)
-        elsif value.is_a?(Array)
-          value.map { |item| item.is_a?(Hash) ? StreamResponse.new(item) : item }
-        else
-          value
-        end
-      end
+      self[method_name]
+    end
+
+    def [](key)
+      wrap(raw(key))
+    end
+
+    def key?(key)
+      @data.is_a?(Hash) && (@data.key?(key.to_s) || @data.key?(key.to_sym))
+    end
+
+    def fetch(key, *default)
+      return self[key] if key?(key)
+      return yield(key) if block_given?
+      return default.first unless default.empty?
+
+      raise KeyError, "key not found: #{key.inspect}"
+    end
+
+    def dig(key, *rest)
+      value = self[key]
+      rest.empty? || value.nil? ? value : value.dig(*rest)
     end
 
     def respond_to_missing?(method_name, include_private = false)
@@ -48,6 +52,22 @@ module GetStreamRuby
 
     def inspect
       "#<GetStreamRuby::StreamResponse:0x#{object_id.to_s(16)} @data=#{@data.inspect}>"
+    end
+
+    private
+
+    def raw(key)
+      return unless @data.is_a?(Hash)
+
+      @data.key?(key.to_s) ? @data[key.to_s] : @data[key.to_sym]
+    end
+
+    def wrap(value)
+      case value
+      when Hash then StreamResponse.new(value)
+      when Array then value.map { |item| item.is_a?(Hash) ? StreamResponse.new(item) : item }
+      else value
+      end
     end
 
   end

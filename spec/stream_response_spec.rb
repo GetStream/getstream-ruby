@@ -100,4 +100,32 @@ RSpec.describe GetStreamRuby::StreamResponse do
 
   end
 
+  describe 'hash-style access' do
+
+    let(:response) { described_class.new('user' => { 'id' => 'u1', 'teams' => [{ 'name' => 'red' }] }, 'count' => 0) }
+
+    it 'reads keys with [], key?, fetch and dig' do
+
+      expect(response['count']).to eq(0)
+      expect(response[:user].id).to eq('u1')
+      expect(response.key?('user')).to be(true)
+      expect(response.key?(:missing)).to be(false)
+      expect(response.fetch('count')).to eq(0)
+      expect(response.fetch('missing', 'fallback')).to eq('fallback')
+      expect { response.fetch('missing') }.to raise_error(KeyError)
+      expect(response.dig('user', 'teams', 0, 'name')).to eq('red')
+      expect(response.dig('missing', 'id')).to be_nil
+
+    end
+
+    it 'raises NoMethodError for calls that cannot be a field read' do
+
+      expect(response.missing_field).to be_nil
+      expect { response.missing_field? }.to raise_error(NoMethodError)
+      expect { response.missing_field('arg') }.to raise_error(NoMethodError)
+
+    end
+
+  end
+
 end
