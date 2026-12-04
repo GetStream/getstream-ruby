@@ -30,6 +30,9 @@ module GetStream
         # @!attribute delete_reactions
         #   @return [Boolean] Whether to delete reactions by the banned user on other users' messages
         attr_accessor :delete_reactions
+        # @!attribute feed_fid
+        #   @return [String] Feed where the ban applies, in group:id format. Cannot be combined with channel scope, shadow, IP bans or message/reaction deletion.
+        attr_accessor :feed_fid
         # @!attribute ip_ban
         #   @return [Boolean] Whether to ban the user's IP address
         attr_accessor :ip_ban
@@ -56,6 +59,7 @@ module GetStream
           @channel_type = attributes.fetch(:channel_type) { attributes.fetch('channel_type', nil) }
           @delete_messages = attributes.fetch(:delete_messages) { attributes.fetch('delete_messages', nil) }
           @delete_reactions = attributes.fetch(:delete_reactions) { attributes.fetch('delete_reactions', nil) }
+          @feed_fid = attributes.fetch(:feed_fid) { attributes.fetch('feed_fid', nil) }
           @ip_ban = attributes.fetch(:ip_ban) { attributes.fetch('ip_ban', nil) }
           @reason = attributes.fetch(:reason) { attributes.fetch('reason', nil) }
           @shadow = attributes.fetch(:shadow) { attributes.fetch('shadow', nil) }
@@ -73,6 +77,7 @@ module GetStream
             channel_type: 'channel_type',
             delete_messages: 'delete_messages',
             delete_reactions: 'delete_reactions',
+            feed_fid: 'feed_fid',
             ip_ban: 'ip_ban',
             reason: 'reason',
             shadow: 'shadow',
