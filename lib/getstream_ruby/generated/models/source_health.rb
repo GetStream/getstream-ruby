@@ -21,6 +21,9 @@ module GetStream
         # @!attribute publisher_sessions
         #   @return [Array<PublisherSession>]
         attr_accessor :publisher_sessions
+        # @!attribute screenshare_used
+        #   @return [Boolean]
+        attr_accessor :screenshare_used
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -29,6 +32,7 @@ module GetStream
           @dead_air_s = attributes.fetch(:dead_air_s) { attributes.fetch('dead_air_s', nil) }
           @interruptions = attributes.fetch(:interruptions) { attributes.fetch('interruptions', nil) }
           @publisher_sessions = attributes.fetch(:publisher_sessions) { attributes.fetch('publisher_sessions', nil) }
+          @screenshare_used = attributes.fetch(:screenshare_used) { attributes.fetch('screenshare_used', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -37,7 +41,8 @@ module GetStream
             co_host_peak: 'co_host_peak',
             dead_air_s: 'dead_air_s',
             interruptions: 'interruptions',
-            publisher_sessions: 'publisher_sessions'
+            publisher_sessions: 'publisher_sessions',
+            screenshare_used: 'screenshare_used'
           }
         end
       end
