@@ -115,14 +115,24 @@ RSpec.describe GetStreamRuby::StreamResponse do
       expect { response.fetch('missing') }.to raise_error(KeyError)
       expect(response.dig('user', 'teams', 0, 'name')).to eq('red')
       expect(response.dig('missing', 'id')).to be_nil
+      expect(response[0]).to be_nil
+      expect(response.key?(0)).to be(false)
+      expect { response.dig('count', 'id') }.to raise_error(TypeError)
 
     end
 
-    it 'raises NoMethodError for calls that cannot be a field read' do
+    it 'reads plain names as nil when the body is not a Hash' do
+
+      expect(described_class.new(nil).duration).to be_nil
+      expect(described_class.new('').duration).to be_nil
+
+    end
+
+    it 'raises NoMethodError for names that cannot be a field' do
 
       expect(response.missing_field).to be_nil
       expect { response.missing_field? }.to raise_error(NoMethodError)
-      expect { response.missing_field('arg') }.to raise_error(NoMethodError)
+      expect { response.missing_field! }.to raise_error(NoMethodError)
 
     end
 

@@ -9,9 +9,9 @@ module GetStreamRuby
     end
 
     # An unknown plain name reads as nil because the API omits empty optional fields.
-    # A call with arguments, a block or a ?/!/= suffix is a real NoMethodError.
-    def method_missing(method_name, *args, &block)
-      return super unless args.empty? && block.nil? && @data.is_a?(Hash) && method_name.to_s.match?(/\A\w+\z/)
+    # A name with a ?/!/= suffix is a real NoMethodError.
+    def method_missing(method_name, *_args)
+      return super unless method_name.to_s.match?(/\A\w+\z/)
 
       self[method_name]
     end
@@ -21,7 +21,7 @@ module GetStreamRuby
     end
 
     def key?(key)
-      @data.is_a?(Hash) && (@data.key?(key.to_s) || @data.key?(key.to_sym))
+      @data.is_a?(Hash) && (@data.key?(key.to_s) || @data.key?(key.to_s.to_sym))
     end
 
     def fetch(key, *default)
@@ -34,7 +34,10 @@ module GetStreamRuby
 
     def dig(key, *rest)
       value = self[key]
-      rest.empty? || value.nil? ? value : value.dig(*rest)
+      return value if rest.empty? || value.nil?
+      raise TypeError, "#{value.class} does not have #dig method" unless value.respond_to?(:dig)
+
+      value.dig(*rest)
     end
 
     def respond_to_missing?(method_name, include_private = false)
@@ -59,7 +62,7 @@ module GetStreamRuby
     def raw(key)
       return unless @data.is_a?(Hash)
 
-      @data.key?(key.to_s) ? @data[key.to_s] : @data[key.to_sym]
+      @data.key?(key.to_s) ? @data[key.to_s] : @data[key.to_s.to_sym]
     end
 
     def wrap(value)
