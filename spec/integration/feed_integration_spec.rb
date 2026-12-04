@@ -770,13 +770,12 @@ RSpec.describe 'Feed Integration Tests', type: :integration do
 
       # Vote on poll
       if poll_response.poll.options && !poll_response.poll.options.empty?
-        option_id = poll_response.poll.options.first['id'] || poll_response.poll.options.first
+        option_id = poll_response.poll.options.first['id']
 
-        puts option_id.inspect
         vote_request = GetStream::Generated::Models::CastPollVoteRequest.new(
           user_id: test_user_id_1,
           vote: GetStream::Generated::Models::VoteData.new(
-            option_id: option_id.id,
+            option_id: option_id,
           ),
         )
 
