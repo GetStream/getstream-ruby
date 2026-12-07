@@ -30,6 +30,9 @@ module GetStream
         # @!attribute min_user_rating
         #   @return [Integer]
         attr_accessor :min_user_rating
+        # @!attribute quality_grade
+        #   @return [String]
+        attr_accessor :quality_grade
         # @!attribute quality_score
         #   @return [Integer]
         attr_accessor :quality_score
@@ -44,6 +47,7 @@ module GetStream
           @first_stats_time = attributes.fetch(:first_stats_time) { attributes.fetch('first_stats_time', nil) }
           @created_at = attributes.fetch(:created_at) { attributes.fetch('created_at', nil) }
           @min_user_rating = attributes.fetch(:min_user_rating) { attributes.fetch('min_user_rating', nil) }
+          @quality_grade = attributes.fetch(:quality_grade) { attributes.fetch('quality_grade', nil) }
           @quality_score = attributes.fetch(:quality_score) { attributes.fetch('quality_score', nil) }
         end
 
@@ -57,6 +61,7 @@ module GetStream
             first_stats_time: 'first_stats_time',
             created_at: 'created_at',
             min_user_rating: 'min_user_rating',
+            quality_grade: 'quality_grade',
             quality_score: 'quality_score'
           }
         end

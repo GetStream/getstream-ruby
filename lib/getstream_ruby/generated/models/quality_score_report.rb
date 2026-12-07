@@ -9,6 +9,9 @@ module GetStream
       class QualityScoreReport < GetStream::BaseModel
 
         # Model attributes
+        # @!attribute scheme
+        #   @return [String]
+        attr_accessor :scheme
         # @!attribute histogram
         #   @return [Array<ReportByHistogramBucket>]
         attr_accessor :histogram
@@ -16,12 +19,14 @@ module GetStream
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
+          @scheme = attributes.fetch(:scheme) { attributes.fetch('scheme', nil) }
           @histogram = attributes.fetch(:histogram) { attributes.fetch('histogram', nil) }
         end
 
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
+            scheme: 'scheme',
             histogram: 'histogram'
           }
         end
