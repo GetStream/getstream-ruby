@@ -1476,7 +1476,7 @@ module GetStream
         )
       end
 
-      # Transcribes the voice recordings of a message that have no transcript yet. Transcription runs in the background: the transcript arrives in the attachment's voice_transcript field with message.updated. A recording that already has a transcript, or is already being transcribed, is not transcribed againSends events:- message.updated
+      # Transcribes the voice recordings of a message that have no transcript yet. Transcription runs in the background: the attachment's voice_transcript field gets status pending, then the transcript, each arriving with message.updated. A recording that already has a transcript, or is already being transcribed, is not transcribed againSends events:- message.updated
       #
       # @param _id [String]
       # @return [Models::TranscribeMessageResponse]
