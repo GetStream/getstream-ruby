@@ -19,8 +19,12 @@ module GetStream
         #   @return [Integer]
         attr_accessor :peak_concurrent_viewers
         # @!attribute poor_pct
-        #   @return [Float]
+        # @deprecated This field is deprecated.
+        #   @return [Float] Share of the broadcast's scored connections under 70. Deprecated: Use unstable_pct, the same value.
         attr_accessor :poor_pct
+        # @!attribute unstable_pct
+        #   @return [Float] Share of the broadcast's scored connections under 70 (below grade B).
+        attr_accessor :unstable_pct
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -29,6 +33,7 @@ module GetStream
           @hours_watched = attributes.fetch(:hours_watched) { attributes.fetch('hours_watched', nil) }
           @peak_concurrent_viewers = attributes.fetch(:peak_concurrent_viewers) { attributes.fetch('peak_concurrent_viewers', nil) }
           @poor_pct = attributes.fetch(:poor_pct) { attributes.fetch('poor_pct', nil) }
+          @unstable_pct = attributes.fetch(:unstable_pct) { attributes.fetch('unstable_pct', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -37,7 +42,8 @@ module GetStream
             call_cid: 'call_cid',
             hours_watched: 'hours_watched',
             peak_concurrent_viewers: 'peak_concurrent_viewers',
-            poor_pct: 'poor_pct'
+            poor_pct: 'poor_pct',
+            unstable_pct: 'unstable_pct'
           }
         end
       end

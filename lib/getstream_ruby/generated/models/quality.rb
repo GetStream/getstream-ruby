@@ -13,7 +13,8 @@ module GetStream
         #   @return [String]
         attr_accessor :viewer_interruption_note
         # @!attribute interruption_incidents
-        #   @return [Array<Incident>]
+        # @deprecated This field is deprecated.
+        #   @return [Array<Incident>] Windows where many viewers were interrupted at once, host-side restarts included. Deprecated: Use delivery_incidents and source_incidents, which split these incidents in two.
         attr_accessor :interruption_incidents
         # @!attribute connection_avg_jitter_ms
         #   @return [Percentiles]
@@ -22,9 +23,11 @@ module GetStream
         #   @return [Percentiles]
         attr_accessor :connection_avg_latency_ms
         # @!attribute score_bands_by_connection_pct
+        # @deprecated This field is deprecated.
         #   @return [ScoreBands]
         attr_accessor :score_bands_by_connection_pct
         # @!attribute score_bands_by_watch_time_pct
+        # @deprecated This field is deprecated.
         #   @return [ScoreBands]
         attr_accessor :score_bands_by_watch_time_pct
         # @!attribute p50_quality_score
@@ -36,6 +39,18 @@ module GetStream
         # @!attribute viewer_interruption_rate_pct
         #   @return [Float]
         attr_accessor :viewer_interruption_rate_pct
+        # @!attribute delivery_incidents
+        #   @return [Array<Incident>] The interruption incidents not caused by the host: viewers interrupted at once by delivery.
+        attr_accessor :delivery_incidents
+        # @!attribute source_incidents
+        #   @return [Array<Incident>] The interruption incidents caused by the host's own restart: viewers rejoined in sync while the host's stream restarted on an SFU that stayed up.
+        attr_accessor :source_incidents
+        # @!attribute grade_shares_by_connection_pct
+        #   @return [GradeShares]
+        attr_accessor :grade_shares_by_connection_pct
+        # @!attribute grade_shares_by_watch_time_pct
+        #   @return [GradeShares]
+        attr_accessor :grade_shares_by_watch_time_pct
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -49,6 +64,10 @@ module GetStream
           @p50_quality_score = attributes.fetch(:p50_quality_score) { attributes.fetch('p50_quality_score', nil) }
           @p5_quality_score = attributes.fetch(:p5_quality_score) { attributes.fetch('p5_quality_score', nil) }
           @viewer_interruption_rate_pct = attributes.fetch(:viewer_interruption_rate_pct) { attributes.fetch('viewer_interruption_rate_pct', nil) }
+          @delivery_incidents = attributes.fetch(:delivery_incidents) { attributes.fetch('delivery_incidents', nil) }
+          @source_incidents = attributes.fetch(:source_incidents) { attributes.fetch('source_incidents', nil) }
+          @grade_shares_by_connection_pct = attributes.fetch(:grade_shares_by_connection_pct) { attributes.fetch('grade_shares_by_connection_pct', nil) }
+          @grade_shares_by_watch_time_pct = attributes.fetch(:grade_shares_by_watch_time_pct) { attributes.fetch('grade_shares_by_watch_time_pct', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -62,7 +81,11 @@ module GetStream
             score_bands_by_watch_time_pct: 'score_bands_by_watch_time_pct',
             p50_quality_score: 'p50_quality_score',
             p5_quality_score: 'p5_quality_score',
-            viewer_interruption_rate_pct: 'viewer_interruption_rate_pct'
+            viewer_interruption_rate_pct: 'viewer_interruption_rate_pct',
+            delivery_incidents: 'delivery_incidents',
+            source_incidents: 'source_incidents',
+            grade_shares_by_connection_pct: 'grade_shares_by_connection_pct',
+            grade_shares_by_watch_time_pct: 'grade_shares_by_watch_time_pct'
           }
         end
       end

@@ -22,7 +22,8 @@ module GetStream
         #   @return [Float]
         attr_accessor :hours_watched
         # @!attribute incident_windows
-        #   @return [Integer]
+        # @deprecated This field is deprecated.
+        #   @return [Integer] Number of the day's interruption incidents, host-side restarts included. Deprecated: Use delivery_incident_windows and source_incident_windows, which split this count in two.
         attr_accessor :incident_windows
         # @!attribute max_peak_concurrent_viewers
         #   @return [Integer]
@@ -43,14 +44,24 @@ module GetStream
         #   @return [Array<TopBroadcast>]
         attr_accessor :top_broadcasts
         # @!attribute poor_viewers_by_cause
+        # @deprecated This field is deprecated.
         #   @return [PoorByCause]
         attr_accessor :poor_viewers_by_cause
         # @!attribute broadcasts_with_screenshare
         #   @return [Integer]
         attr_accessor :broadcasts_with_screenshare
+        # @!attribute delivery_incident_windows
+        #   @return [Integer] Number of the day's quality.delivery_incidents.
+        attr_accessor :delivery_incident_windows
+        # @!attribute source_incident_windows
+        #   @return [Integer] Number of the day's quality.source_incidents.
+        attr_accessor :source_incident_windows
         # @!attribute received_resolution
         #   @return [RollupReceivedResolution]
         attr_accessor :received_resolution
+        # @!attribute unstable_viewers_by_cause
+        #   @return [UnstableByCause]
+        attr_accessor :unstable_viewers_by_cause
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -68,7 +79,10 @@ module GetStream
           @top_broadcasts = attributes.fetch(:top_broadcasts) { attributes.fetch('top_broadcasts', nil) }
           @poor_viewers_by_cause = attributes.fetch(:poor_viewers_by_cause) { attributes.fetch('poor_viewers_by_cause', nil) }
           @broadcasts_with_screenshare = attributes.fetch(:broadcasts_with_screenshare) { attributes.fetch('broadcasts_with_screenshare', nil) }
+          @delivery_incident_windows = attributes.fetch(:delivery_incident_windows) { attributes.fetch('delivery_incident_windows', nil) }
+          @source_incident_windows = attributes.fetch(:source_incident_windows) { attributes.fetch('source_incident_windows', nil) }
           @received_resolution = attributes.fetch(:received_resolution) { attributes.fetch('received_resolution', nil) }
+          @unstable_viewers_by_cause = attributes.fetch(:unstable_viewers_by_cause) { attributes.fetch('unstable_viewers_by_cause', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -87,7 +101,10 @@ module GetStream
             top_broadcasts: 'top_broadcasts',
             poor_viewers_by_cause: 'poor_viewers_by_cause',
             broadcasts_with_screenshare: 'broadcasts_with_screenshare',
-            received_resolution: 'received_resolution'
+            delivery_incident_windows: 'delivery_incident_windows',
+            source_incident_windows: 'source_incident_windows',
+            received_resolution: 'received_resolution',
+            unstable_viewers_by_cause: 'unstable_viewers_by_cause'
           }
         end
       end

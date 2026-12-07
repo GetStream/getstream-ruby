@@ -54,6 +54,9 @@ module GetStream
         # @!attribute simulcast_layers
         #   @return [Integer]
         attr_accessor :simulcast_layers
+        # @!attribute video
+        #   @return [String]
+        attr_accessor :video
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -73,6 +76,7 @@ module GetStream
           @power_efficient = attributes.fetch(:power_efficient) { attributes.fetch('power_efficient', nil) }
           @resolution = attributes.fetch(:resolution) { attributes.fetch('resolution', nil) }
           @simulcast_layers = attributes.fetch(:simulcast_layers) { attributes.fetch('simulcast_layers', nil) }
+          @video = attributes.fetch(:video) { attributes.fetch('video', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -92,7 +96,8 @@ module GetStream
             ladder_type: 'ladder_type',
             power_efficient: 'power_efficient',
             resolution: 'resolution',
-            simulcast_layers: 'simulcast_layers'
+            simulcast_layers: 'simulcast_layers',
+            video: 'video'
           }
         end
       end
