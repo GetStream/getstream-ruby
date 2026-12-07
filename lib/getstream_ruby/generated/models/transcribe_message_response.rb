@@ -12,17 +12,22 @@ module GetStream
         # @!attribute duration
         #   @return [String] Duration of the request in milliseconds
         attr_accessor :duration
+        # @!attribute message
+        #   @return [MessageResponse] Represents any chat message
+        attr_accessor :message
 
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
           @duration = attributes.fetch(:duration) { attributes.fetch('duration', nil) }
+          @message = attributes.fetch(:message) { attributes.fetch('message', nil) }
         end
 
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
-            duration: 'duration'
+            duration: 'duration',
+            message: 'message'
           }
         end
       end
