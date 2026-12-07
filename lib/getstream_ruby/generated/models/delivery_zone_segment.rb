@@ -25,11 +25,15 @@ module GetStream
         #   @return [Float]
         attr_accessor :p5_quality_score
         # @!attribute poor_pct
-        #   @return [Float]
+        # @deprecated This field is deprecated.
+        #   @return [Float] Share of the bucket's scored connections under 70. Deprecated: Use unstable_pct, the same value.
         attr_accessor :poor_pct
         # @!attribute share_pct
         #   @return [Float]
         attr_accessor :share_pct
+        # @!attribute unstable_pct
+        #   @return [Float] Share of the bucket's scored connections under 70 (below grade B).
+        attr_accessor :unstable_pct
         # @!attribute watch_share_pct
         #   @return [Float]
         attr_accessor :watch_share_pct
@@ -44,6 +48,7 @@ module GetStream
           @p5_quality_score = attributes.fetch(:p5_quality_score) { attributes.fetch('p5_quality_score', nil) }
           @poor_pct = attributes.fetch(:poor_pct) { attributes.fetch('poor_pct', nil) }
           @share_pct = attributes.fetch(:share_pct) { attributes.fetch('share_pct', nil) }
+          @unstable_pct = attributes.fetch(:unstable_pct) { attributes.fetch('unstable_pct', nil) }
           @watch_share_pct = attributes.fetch(:watch_share_pct) { attributes.fetch('watch_share_pct', nil) }
         end
 
@@ -57,6 +62,7 @@ module GetStream
             p5_quality_score: 'p5_quality_score',
             poor_pct: 'poor_pct',
             share_pct: 'share_pct',
+            unstable_pct: 'unstable_pct',
             watch_share_pct: 'watch_share_pct'
           }
         end

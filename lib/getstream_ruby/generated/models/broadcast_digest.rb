@@ -25,6 +25,7 @@ module GetStream
         #   @return [Joins]
         attr_accessor :joins
         # @!attribute poor_tail
+        # @deprecated This field is deprecated.
         #   @return [PoorTail]
         attr_accessor :poor_tail
         # @!attribute quality
@@ -42,6 +43,9 @@ module GetStream
         # @!attribute received_resolution
         #   @return [ReceivedResolution]
         attr_accessor :received_resolution
+        # @!attribute unstable_tail
+        #   @return [UnstableTail]
+        attr_accessor :unstable_tail
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -57,6 +61,7 @@ module GetStream
           @source = attributes.fetch(:source) { attributes.fetch('source', nil) }
           @viewers = attributes.fetch(:viewers) { attributes.fetch('viewers', nil) }
           @received_resolution = attributes.fetch(:received_resolution) { attributes.fetch('received_resolution', nil) }
+          @unstable_tail = attributes.fetch(:unstable_tail) { attributes.fetch('unstable_tail', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -72,7 +77,8 @@ module GetStream
             segments: 'segments',
             source: 'source',
             viewers: 'viewers',
-            received_resolution: 'received_resolution'
+            received_resolution: 'received_resolution',
+            unstable_tail: 'unstable_tail'
           }
         end
       end

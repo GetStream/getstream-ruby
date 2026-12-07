@@ -27,6 +27,9 @@ module GetStream
         # @!attribute cq_grade
         #   @return [String]
         attr_accessor :cq_grade
+        # @!attribute cq_network_score
+        #   @return [Integer]
+        attr_accessor :cq_network_score
         # @!attribute cq_score
         #   @return [Integer]
         attr_accessor :cq_score
@@ -75,6 +78,9 @@ module GetStream
         # @!attribute webrtc_version
         #   @return [String]
         attr_accessor :webrtc_version
+        # @!attribute cq_affected_by
+        #   @return [Array<String>]
+        attr_accessor :cq_affected_by
         # @!attribute location
         #   @return [CallStatsLocation]
         attr_accessor :location
@@ -88,6 +94,7 @@ module GetStream
           @browser = attributes.fetch(:browser) { attributes.fetch('browser', nil) }
           @browser_version = attributes.fetch(:browser_version) { attributes.fetch('browser_version', nil) }
           @cq_grade = attributes.fetch(:cq_grade) { attributes.fetch('cq_grade', nil) }
+          @cq_network_score = attributes.fetch(:cq_network_score) { attributes.fetch('cq_network_score', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
           @current_ip = attributes.fetch(:current_ip) { attributes.fetch('current_ip', nil) }
           @current_sfu = attributes.fetch(:current_sfu) { attributes.fetch('current_sfu', nil) }
@@ -104,6 +111,7 @@ module GetStream
           @started_at = attributes.fetch(:started_at) { attributes.fetch('started_at', nil) }
           @unified_session_id = attributes.fetch(:unified_session_id) { attributes.fetch('unified_session_id', nil) }
           @webrtc_version = attributes.fetch(:webrtc_version) { attributes.fetch('webrtc_version', nil) }
+          @cq_affected_by = attributes.fetch(:cq_affected_by) { attributes.fetch('cq_affected_by', nil) }
           @location = attributes.fetch(:location) { attributes.fetch('location', nil) }
         end
 
@@ -116,6 +124,7 @@ module GetStream
             browser: 'browser',
             browser_version: 'browser_version',
             cq_grade: 'cq_grade',
+            cq_network_score: 'cq_network_score',
             cq_score: 'cq_score',
             current_ip: 'current_ip',
             current_sfu: 'current_sfu',
@@ -132,6 +141,7 @@ module GetStream
             started_at: 'started_at',
             unified_session_id: 'unified_session_id',
             webrtc_version: 'webrtc_version',
+            cq_affected_by: 'cq_affected_by',
             location: 'location'
           }
         end

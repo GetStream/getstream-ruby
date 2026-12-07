@@ -45,9 +45,15 @@ module GetStream
         # @!attribute cq_grade
         #   @return [String]
         attr_accessor :cq_grade
+        # @!attribute cq_network_score
+        #   @return [Integer]
+        attr_accessor :cq_network_score
         # @!attribute cq_score
         #   @return [Integer]
         attr_accessor :cq_score
+        # @!attribute cq_stable_pct
+        #   @return [Integer]
+        attr_accessor :cq_stable_pct
         # @!attribute max_freezes_duration_ms
         #   @return [Integer]
         attr_accessor :max_freezes_duration_ms
@@ -57,6 +63,9 @@ module GetStream
         # @!attribute total_participant_duration
         #   @return [Integer]
         attr_accessor :total_participant_duration
+        # @!attribute cq_affected_by
+        #   @return [Array<String>]
+        attr_accessor :cq_affected_by
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -73,10 +82,13 @@ module GetStream
           @avg_user_rating = attributes.fetch(:avg_user_rating) { attributes.fetch('avg_user_rating', nil) }
           @call_event_count = attributes.fetch(:call_event_count) { attributes.fetch('call_event_count', nil) }
           @cq_grade = attributes.fetch(:cq_grade) { attributes.fetch('cq_grade', nil) }
+          @cq_network_score = attributes.fetch(:cq_network_score) { attributes.fetch('cq_network_score', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
+          @cq_stable_pct = attributes.fetch(:cq_stable_pct) { attributes.fetch('cq_stable_pct', nil) }
           @max_freezes_duration_ms = attributes.fetch(:max_freezes_duration_ms) { attributes.fetch('max_freezes_duration_ms', nil) }
           @min_user_rating = attributes.fetch(:min_user_rating) { attributes.fetch('min_user_rating', nil) }
           @total_participant_duration = attributes.fetch(:total_participant_duration) { attributes.fetch('total_participant_duration', nil) }
+          @cq_affected_by = attributes.fetch(:cq_affected_by) { attributes.fetch('cq_affected_by', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -94,10 +106,13 @@ module GetStream
             avg_user_rating: 'avg_user_rating',
             call_event_count: 'call_event_count',
             cq_grade: 'cq_grade',
+            cq_network_score: 'cq_network_score',
             cq_score: 'cq_score',
+            cq_stable_pct: 'cq_stable_pct',
             max_freezes_duration_ms: 'max_freezes_duration_ms',
             min_user_rating: 'min_user_rating',
-            total_participant_duration: 'total_participant_duration'
+            total_participant_duration: 'total_participant_duration',
+            cq_affected_by: 'cq_affected_by'
           }
         end
       end
