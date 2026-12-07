@@ -22,17 +22,17 @@ permissions:
 jobs:
   integration-chat:
     name: 🧪 Chat integration tests
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment: ci
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.1'
           bundler-cache: true
@@ -52,17 +52,17 @@ jobs:
     # success(), so a red chat no longer hides whether feed passes.
     needs: integration-chat
     if: ${{ !cancelled() }}
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment: ci
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.1'
           bundler-cache: true
@@ -76,17 +76,17 @@ jobs:
 
   integration-video:
     name: 🧪 Video integration tests
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment: ci
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.1'
           bundler-cache: true
@@ -100,17 +100,17 @@ jobs:
 
   integration-gcp-lb:
     name: 🧪 GCP load balancer keep-alive
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment: ci
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.1'
           bundler-cache: true
