@@ -24,6 +24,9 @@ module GetStream
         # @!attribute browser_version
         #   @return [String]
         attr_accessor :browser_version
+        # @!attribute cq_grade
+        #   @return [String]
+        attr_accessor :cq_grade
         # @!attribute cq_score
         #   @return [Integer]
         attr_accessor :cq_score
@@ -84,6 +87,7 @@ module GetStream
           @published_tracks = attributes.fetch(:published_tracks) { attributes.fetch('published_tracks', nil) }
           @browser = attributes.fetch(:browser) { attributes.fetch('browser', nil) }
           @browser_version = attributes.fetch(:browser_version) { attributes.fetch('browser_version', nil) }
+          @cq_grade = attributes.fetch(:cq_grade) { attributes.fetch('cq_grade', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
           @current_ip = attributes.fetch(:current_ip) { attributes.fetch('current_ip', nil) }
           @current_sfu = attributes.fetch(:current_sfu) { attributes.fetch('current_sfu', nil) }
@@ -111,6 +115,7 @@ module GetStream
             published_tracks: 'published_tracks',
             browser: 'browser',
             browser_version: 'browser_version',
+            cq_grade: 'cq_grade',
             cq_score: 'cq_score',
             current_ip: 'current_ip',
             current_sfu: 'current_sfu',

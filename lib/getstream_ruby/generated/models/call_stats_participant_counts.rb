@@ -42,6 +42,9 @@ module GetStream
         # @!attribute call_event_count
         #   @return [Integer]
         attr_accessor :call_event_count
+        # @!attribute cq_grade
+        #   @return [String]
+        attr_accessor :cq_grade
         # @!attribute cq_score
         #   @return [Integer]
         attr_accessor :cq_score
@@ -69,6 +72,7 @@ module GetStream
           @average_latency_ms = attributes.fetch(:average_latency_ms) { attributes.fetch('average_latency_ms', nil) }
           @avg_user_rating = attributes.fetch(:avg_user_rating) { attributes.fetch('avg_user_rating', nil) }
           @call_event_count = attributes.fetch(:call_event_count) { attributes.fetch('call_event_count', nil) }
+          @cq_grade = attributes.fetch(:cq_grade) { attributes.fetch('cq_grade', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
           @max_freezes_duration_ms = attributes.fetch(:max_freezes_duration_ms) { attributes.fetch('max_freezes_duration_ms', nil) }
           @min_user_rating = attributes.fetch(:min_user_rating) { attributes.fetch('min_user_rating', nil) }
@@ -89,6 +93,7 @@ module GetStream
             average_latency_ms: 'average_latency_ms',
             avg_user_rating: 'avg_user_rating',
             call_event_count: 'call_event_count',
+            cq_grade: 'cq_grade',
             cq_score: 'cq_score',
             max_freezes_duration_ms: 'max_freezes_duration_ms',
             min_user_rating: 'min_user_rating',
