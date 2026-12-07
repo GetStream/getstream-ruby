@@ -80,6 +80,16 @@ RSpec.describe 'CHA-2956 connection pooling' do
 
     end
 
+    it 'keeps fractional timeouts' do
+
+      client = GetStreamRuby.manual(api_key: 'k', api_secret: 's',
+                                    request_timeout: 2.5, connect_timeout: 0.5, idle_timeout: 1.5)
+      expect(client.configuration.request_timeout).to eq(2.5)
+      expect(client.configuration.connect_timeout).to eq(0.5)
+      expect(client.configuration.idle_timeout).to eq(1.5)
+
+    end
+
     it 'keeps timeout: as a backwards-compat alias for request_timeout:' do
 
       client = GetStreamRuby.manual(api_key: 'k', api_secret: 's', timeout: 11)

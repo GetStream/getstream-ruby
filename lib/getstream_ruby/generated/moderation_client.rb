@@ -261,7 +261,7 @@ module GetStream
         )
       end
 
-      # Ban a user from a channel or the entire app
+      # Ban a user from a feed, channel or the entire app
       #
       # @param ban_request [BanRequest]
       # @return [Models::ModerationBanResponse]
@@ -1107,7 +1107,7 @@ module GetStream
         )
       end
 
-      # Unban a user from a channel or globally.
+      # Unban a user from a feed, channel or globally.
       #
       # @param unban_request [UnbanRequest]
       # @param target_user_id [String]
@@ -1115,8 +1115,9 @@ module GetStream
       # @param created_by [String]
       # @param remove_future_channels_ban [Boolean]
       # @param channel_type [String]
+      # @param feed_fid [String]
       # @return [Models::UnbanResponse]
-      def unban(unban_request, target_user_id, channel_cid = nil, created_by = nil, remove_future_channels_ban = nil, channel_type = nil)
+      def unban(unban_request, target_user_id, channel_cid = nil, created_by = nil, remove_future_channels_ban = nil, channel_type = nil, feed_fid = nil)
         path = '/api/v2/moderation/unban'
         # Build query parameters
         query_params = {}
@@ -1125,6 +1126,7 @@ module GetStream
         query_params['created_by'] = created_by unless created_by.nil?
         query_params['remove_future_channels_ban'] = remove_future_channels_ban unless remove_future_channels_ban.nil?
         query_params['channel_type'] = channel_type unless channel_type.nil?
+        query_params['feed_fid'] = feed_fid unless feed_fid.nil?
         # Build request body
         body = unban_request
 

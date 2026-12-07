@@ -48,6 +48,9 @@ module GetStream
         # @!attribute broadcasts_with_screenshare
         #   @return [Integer]
         attr_accessor :broadcasts_with_screenshare
+        # @!attribute received_resolution
+        #   @return [RollupReceivedResolution]
+        attr_accessor :received_resolution
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -65,6 +68,7 @@ module GetStream
           @top_broadcasts = attributes.fetch(:top_broadcasts) { attributes.fetch('top_broadcasts', nil) }
           @poor_viewers_by_cause = attributes.fetch(:poor_viewers_by_cause) { attributes.fetch('poor_viewers_by_cause', nil) }
           @broadcasts_with_screenshare = attributes.fetch(:broadcasts_with_screenshare) { attributes.fetch('broadcasts_with_screenshare', nil) }
+          @received_resolution = attributes.fetch(:received_resolution) { attributes.fetch('received_resolution', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -82,7 +86,8 @@ module GetStream
             unique_viewers_sum: 'unique_viewers_sum',
             top_broadcasts: 'top_broadcasts',
             poor_viewers_by_cause: 'poor_viewers_by_cause',
-            broadcasts_with_screenshare: 'broadcasts_with_screenshare'
+            broadcasts_with_screenshare: 'broadcasts_with_screenshare',
+            received_resolution: 'received_resolution'
           }
         end
       end
