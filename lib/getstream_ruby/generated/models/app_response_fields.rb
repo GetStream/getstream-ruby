@@ -73,7 +73,8 @@ module GetStream
         #   @return [Boolean]
         attr_accessor :moderation_enabled
         # @!attribute moderation_keyframe_video_enabled
-        #   @return [Boolean]
+        # @deprecated This field is deprecated.
+        #   @return [Boolean] The app's stored keyframe video moderation setting. Deprecated: no longer affects video moderation; keyframe runs wherever the shard has a keyframe worker, AWS Rekognition elsewhere
         attr_accessor :moderation_keyframe_video_enabled
         # @!attribute moderation_llm_configurability_enabled
         #   @return [Boolean]
