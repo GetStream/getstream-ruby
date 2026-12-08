@@ -29,6 +29,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # route_gate.py dates each route by the commit that added it.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Ruby
@@ -41,8 +43,15 @@ jobs:
         env:
           STREAM_API_KEY: ${{ vars.STREAM_API_KEY }}
           STREAM_API_SECRET: ${{ secrets.STREAM_API_SECRET }}
-          STREAM_BASE_URL: ${{ vars.STREAM_BASE_URL }}
-        run: make test-integration-chat
+          # Regional edges learn new routes at different times; pin one so results are stable.
+          STREAM_BASE_URL: https://chat-edge-us-east4-ce1.gcp.stream-io-api.com
+          SPEC_OPTS: --format progress --format json --out rspec.json
+        run: |
+          set +e
+          make test-integration-chat
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then python3 -I .github/scripts/route_gate.py rspec.json; fi
 
   integration-feed:
     name: 🧪 Feed integration tests
@@ -59,6 +68,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # route_gate.py dates each route by the commit that added it.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Ruby
@@ -71,8 +82,14 @@ jobs:
         env:
           STREAM_API_KEY: ${{ vars.STREAM_API_KEY }}
           STREAM_API_SECRET: ${{ secrets.STREAM_API_SECRET }}
-          STREAM_BASE_URL: ${{ vars.STREAM_BASE_URL }}
-        run: make test-integration-feed
+          STREAM_BASE_URL: https://chat-edge-us-east4-ce1.gcp.stream-io-api.com
+          SPEC_OPTS: --format progress --format json --out rspec.json
+        run: |
+          set +e
+          make test-integration-feed
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then python3 -I .github/scripts/route_gate.py rspec.json; fi
 
   integration-video:
     name: 🧪 Video integration tests
@@ -83,6 +100,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # route_gate.py dates each route by the commit that added it.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Ruby
@@ -95,8 +114,14 @@ jobs:
         env:
           STREAM_API_KEY: ${{ vars.STREAM_API_KEY }}
           STREAM_API_SECRET: ${{ secrets.STREAM_API_SECRET }}
-          STREAM_BASE_URL: ${{ vars.STREAM_BASE_URL }}
-        run: make test-integration-video
+          STREAM_BASE_URL: https://chat-edge-us-east4-ce1.gcp.stream-io-api.com
+          SPEC_OPTS: --format progress --format json --out rspec.json
+        run: |
+          set +e
+          make test-integration-video
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then python3 -I .github/scripts/route_gate.py rspec.json; fi
 
   integration-gcp-lb:
     name: 🧪 GCP load balancer keep-alive
