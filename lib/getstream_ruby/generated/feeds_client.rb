@@ -1082,7 +1082,7 @@ module GetStream
         )
       end
 
-      # Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. The comment and all its descendants are restored. Deleted comments can be restored client-side. Moderation-blocked comments can only be restored server-side.
+      # Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. Deleted comments can be restored client-side; that undeletes the comment and its descendants without undoing moderation on replies. Moderation-blocked comments can only be restored server-side, which also clears moderation on descendants.
       #
       # @param _id [String]
       # @param restore_comment_request [RestoreCommentRequest]
