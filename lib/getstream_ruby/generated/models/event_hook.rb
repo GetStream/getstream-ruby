@@ -92,6 +92,9 @@ module GetStream
         # @!attribute webhook_url
         #   @return [String]
         attr_accessor :webhook_url
+        # @!attribute channel_types
+        #   @return [Array<String>]
+        attr_accessor :channel_types
         # @!attribute event_types
         #   @return [Array<String>]
         attr_accessor :event_types
@@ -132,6 +135,7 @@ module GetStream
           @timeout_ms = attributes.fetch(:timeout_ms) { attributes.fetch('timeout_ms', nil) }
           @updated_at = attributes.fetch(:updated_at) { attributes.fetch('updated_at', nil) }
           @webhook_url = attributes.fetch(:webhook_url) { attributes.fetch('webhook_url', nil) }
+          @channel_types = attributes.fetch(:channel_types) { attributes.fetch('channel_types', nil) }
           @event_types = attributes.fetch(:event_types) { attributes.fetch('event_types', nil) }
           @callback = attributes.fetch(:callback) { attributes.fetch('callback', nil) }
           @failover_config = attributes.fetch(:failover_config) { attributes.fetch('failover_config', nil) }
@@ -167,6 +171,7 @@ module GetStream
             timeout_ms: 'timeout_ms',
             updated_at: 'updated_at',
             webhook_url: 'webhook_url',
+            channel_types: 'channel_types',
             event_types: 'event_types',
             callback: 'callback',
             failover_config: 'failover_config'
