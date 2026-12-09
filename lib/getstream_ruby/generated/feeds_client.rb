@@ -363,8 +363,9 @@ module GetStream
       # @param _id [String]
       # @param hard_delete [Boolean]
       # @param delete_notification_activity [Boolean]
+      # @param user_id [String]
       # @return [Models::DeleteActivityResponse]
-      def delete_activity(_id, hard_delete = nil, delete_notification_activity = nil)
+      def delete_activity(_id, hard_delete = nil, delete_notification_activity = nil, user_id = nil)
         path = '/api/v2/feeds/activities/{id}'
         # Replace path parameters
         path = path.gsub('{id}', _id.to_s)
@@ -372,6 +373,7 @@ module GetStream
         query_params = {}
         query_params['hard_delete'] = hard_delete unless hard_delete.nil?
         query_params['delete_notification_activity'] = delete_notification_activity unless delete_notification_activity.nil?
+        query_params['user_id'] = user_id unless user_id.nil?
 
         # Make the API request
         @client.make_request(
@@ -460,7 +462,7 @@ module GetStream
         )
       end
 
-      # Restores a soft-deleted, moderation-removed, or shadow-blocked activity by its ID. Deleted activities can be restored by the owner (client-side). Moderation-blocked activities can only be restored server-side.
+      # Restores a soft-deleted, moderation-removed, or shadow-blocked activity by its ID. Client-side, a soft-deleted activity can be restored only by the user who deleted it (for a server-side delete, the user_id it was made for); activities deleted before deleters were recorded can be restored by their author. Moderation-blocked activities can only be restored server-side.
       #
       # @param _id [String]
       # @param restore_activity_request [RestoreActivityRequest]
@@ -875,8 +877,9 @@ module GetStream
       # @param _id [String]
       # @param hard_delete [Boolean]
       # @param delete_notification_activity [Boolean]
+      # @param user_id [String]
       # @return [Models::DeleteCommentResponse]
-      def delete_comment(_id, hard_delete = nil, delete_notification_activity = nil)
+      def delete_comment(_id, hard_delete = nil, delete_notification_activity = nil, user_id = nil)
         path = '/api/v2/feeds/comments/{id}'
         # Replace path parameters
         path = path.gsub('{id}', _id.to_s)
@@ -884,6 +887,7 @@ module GetStream
         query_params = {}
         query_params['hard_delete'] = hard_delete unless hard_delete.nil?
         query_params['delete_notification_activity'] = delete_notification_activity unless delete_notification_activity.nil?
+        query_params['user_id'] = user_id unless user_id.nil?
 
         # Make the API request
         @client.make_request(
@@ -1082,7 +1086,7 @@ module GetStream
         )
       end
 
-      # Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. Deleted comments can be restored client-side; that undeletes the comment and its descendants without undoing moderation on replies. Moderation-blocked comments can only be restored server-side, which also clears moderation on descendants.
+      # Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. Client-side, a soft-deleted comment can be restored only by the user who deleted it (for a server-side delete, the user_id it was made for); comments deleted before deleters were recorded can be restored by their author. A client-side restore undeletes the comment and the descendants removed by the same delete, without undoing moderation on replies. Moderation-blocked comments can only be restored server-side, which also clears moderation on descendants.
       #
       # @param _id [String]
       # @param restore_comment_request [RestoreCommentRequest]

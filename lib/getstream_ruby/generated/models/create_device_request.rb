@@ -18,6 +18,9 @@ module GetStream
         # @!attribute hardware_id
         #   @return [String] Stable physical device identifier used to deduplicate pushes across push providers (e.g. APNs VoIP and Firebase on the same iOS device). Distinct from 'id', which is the push token.
         attr_accessor :hardware_id
+        # @!attribute id_type
+        #   @return [String] What 'id' holds for a firebase device: 'token' (an FCM registration token, the default) or 'fid' (a Firebase Installation ID). Only firebase push providers accept 'fid'. When omitted on re-registration, the stored value is kept.
+        attr_accessor :id_type
         # @!attribute push_provider_name
         #   @return [String] Push provider name
         attr_accessor :push_provider_name
@@ -37,6 +40,7 @@ module GetStream
           @id = attributes.fetch(:id) { attributes.fetch('id', nil) }
           @push_provider = attributes.fetch(:push_provider) { attributes.fetch('push_provider', nil) }
           @hardware_id = attributes.fetch(:hardware_id) { attributes.fetch('hardware_id', nil) }
+          @id_type = attributes.fetch(:id_type) { attributes.fetch('id_type', nil) }
           @push_provider_name = attributes.fetch(:push_provider_name) { attributes.fetch('push_provider_name', nil) }
           @user_id = attributes.fetch(:user_id) { attributes.fetch('user_id', nil) }
           @voip_token = attributes.fetch(:voip_token) { attributes.fetch('voip_token', nil) }
@@ -49,6 +53,7 @@ module GetStream
             id: 'id',
             push_provider: 'push_provider',
             hardware_id: 'hardware_id',
+            id_type: 'id_type',
             push_provider_name: 'push_provider_name',
             user_id: 'user_id',
             voip_token: 'voip_token',

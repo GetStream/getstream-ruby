@@ -54,6 +54,9 @@ module GetStream
         # @!attribute cq_stable_pct
         #   @return [Integer]
         attr_accessor :cq_stable_pct
+        # @!attribute failed_join_attempts
+        #   @return [Integer]
+        attr_accessor :failed_join_attempts
         # @!attribute max_freezes_duration_ms
         #   @return [Integer]
         attr_accessor :max_freezes_duration_ms
@@ -63,6 +66,9 @@ module GetStream
         # @!attribute total_participant_duration
         #   @return [Integer]
         attr_accessor :total_participant_duration
+        # @!attribute users_failed_to_join
+        #   @return [Integer]
+        attr_accessor :users_failed_to_join
         # @!attribute cq_affected_by
         #   @return [Array<String>]
         attr_accessor :cq_affected_by
@@ -85,9 +91,11 @@ module GetStream
           @cq_network_score = attributes.fetch(:cq_network_score) { attributes.fetch('cq_network_score', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
           @cq_stable_pct = attributes.fetch(:cq_stable_pct) { attributes.fetch('cq_stable_pct', nil) }
+          @failed_join_attempts = attributes.fetch(:failed_join_attempts) { attributes.fetch('failed_join_attempts', nil) }
           @max_freezes_duration_ms = attributes.fetch(:max_freezes_duration_ms) { attributes.fetch('max_freezes_duration_ms', nil) }
           @min_user_rating = attributes.fetch(:min_user_rating) { attributes.fetch('min_user_rating', nil) }
           @total_participant_duration = attributes.fetch(:total_participant_duration) { attributes.fetch('total_participant_duration', nil) }
+          @users_failed_to_join = attributes.fetch(:users_failed_to_join) { attributes.fetch('users_failed_to_join', nil) }
           @cq_affected_by = attributes.fetch(:cq_affected_by) { attributes.fetch('cq_affected_by', nil) }
         end
 
@@ -109,9 +117,11 @@ module GetStream
             cq_network_score: 'cq_network_score',
             cq_score: 'cq_score',
             cq_stable_pct: 'cq_stable_pct',
+            failed_join_attempts: 'failed_join_attempts',
             max_freezes_duration_ms: 'max_freezes_duration_ms',
             min_user_rating: 'min_user_rating',
             total_participant_duration: 'total_participant_duration',
+            users_failed_to_join: 'users_failed_to_join',
             cq_affected_by: 'cq_affected_by'
           }
         end

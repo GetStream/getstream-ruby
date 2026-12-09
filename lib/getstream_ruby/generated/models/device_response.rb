@@ -30,6 +30,9 @@ module GetStream
         # @!attribute hardware_id
         #   @return [String] Stable physical device identifier used to deduplicate pushes across push providers
         attr_accessor :hardware_id
+        # @!attribute id_type
+        #   @return [String] What 'id' holds for a firebase device: 'token' (an FCM registration token) or 'fid' (a Firebase Installation ID). Omitted means 'token'.
+        attr_accessor :id_type
         # @!attribute push_provider_name
         #   @return [String] Push provider name
         attr_accessor :push_provider_name
@@ -47,6 +50,7 @@ module GetStream
           @disabled = attributes.fetch(:disabled) { attributes.fetch('disabled', nil) }
           @disabled_reason = attributes.fetch(:disabled_reason) { attributes.fetch('disabled_reason', nil) }
           @hardware_id = attributes.fetch(:hardware_id) { attributes.fetch('hardware_id', nil) }
+          @id_type = attributes.fetch(:id_type) { attributes.fetch('id_type', nil) }
           @push_provider_name = attributes.fetch(:push_provider_name) { attributes.fetch('push_provider_name', nil) }
           @voip = attributes.fetch(:voip) { attributes.fetch('voip', nil) }
         end
@@ -61,6 +65,7 @@ module GetStream
             disabled: 'disabled',
             disabled_reason: 'disabled_reason',
             hardware_id: 'hardware_id',
+            id_type: 'id_type',
             push_provider_name: 'push_provider_name',
             voip: 'voip'
           }
