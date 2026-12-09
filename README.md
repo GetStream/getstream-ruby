@@ -1,6 +1,6 @@
-# GetStream Ruby SDK this
+# GetStream Ruby SDK
 
-Official Ruby SDK for GetStream's activity feeds and chat APIs.
+Official Ruby server-side SDK for Stream Chat, Video, Activity Feeds and Moderation.
 
 ## Installation
 
@@ -190,6 +190,31 @@ follow_response = client.feed.follow("user:123", "user:456", {
 # Unfollow a user
 unfollow_response = client.feed.unfollow("user:123", "user:456")
 ```
+
+### Moderate content
+
+Stream Moderation is a standalone product: it checks content from any app, such as posts, comments, profiles or reviews, and does not need Stream Chat. Send the content with your own `entity_type` and the key of a [policy](https://getstream.io/moderation/docs/ruby/configuration/policies/) you created in the dashboard:
+
+```ruby
+response = client.moderation.check(
+  GetStream::Generated::Models::CheckRequest.new(
+    entity_type: 'forum:post', # your own content type
+    entity_id: 'post-123',
+    entity_creator_id: 'user-42',
+    config_key: 'custom:my-policy',
+    moderation_payload: GetStream::Generated::Models::ModerationPayload.new(
+      texts: ['I will hurt you, you idiot']
+    )
+  )
+)
+
+# "keep", "flag" (needs review) or "remove"
+if response.recommended_action != 'keep'
+  # hide or hold the post; it is also in the review queue on the dashboard
+end
+```
+
+See the [Moderation getting started guide](https://getstream.io/moderation/docs/ruby/) and the [Check API docs](https://getstream.io/moderation/docs/ruby/content-moderation/check/).
 
 ## Error Handling
 

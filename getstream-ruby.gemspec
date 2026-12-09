@@ -9,8 +9,9 @@ Gem::Specification.new do |spec|
   spec.authors       = ['GetStream']
   spec.email         = ['support@getstream.io']
 
-  spec.summary       = 'Ruby SDK for GetStream'
-  spec.description   = "Official Ruby SDK for GetStream's activity feeds and chat APIs"
+  spec.summary       = 'Official Ruby server-side SDK for Stream Chat, Video, Feeds and Moderation'
+  spec.description   = 'Official Ruby server-side SDK for Stream Chat, Video, Activity Feeds and Moderation ' \
+                       '(content moderation, trust and safety).'
   spec.homepage      = 'https://getstream.io'
   spec.license       = 'MIT'
 
