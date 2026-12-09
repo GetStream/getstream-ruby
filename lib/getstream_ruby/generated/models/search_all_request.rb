@@ -9,9 +9,15 @@ module GetStream
       class SearchAllRequest < GetStream::BaseModel
 
         # Model attributes
+        # @!attribute channels_match_member_names
+        #   @return [Boolean] Also match the query as a prefix of a member's name, so a channel without a name, such as a one-to-one conversation, can be found by who is in it. Any member's name counts, the caller's included. Defaults to false
+        attr_accessor :channels_match_member_names
         # @!attribute limit
         #   @return [Integer] Number of results per section, 1-30. Defaults to 10. Applies to every requested section; there is no per-section limit
         attr_accessor :limit
+        # @!attribute messages_include_members
+        #   @return [Boolean] Include the first members of each result's channel, oldest first, the same members the channels section returns. Defaults to false, which returns each result's channel without members
+        attr_accessor :messages_include_members
         # @!attribute query
         #   @return [String] Free-text search phrase, 1-80 characters after trimming whitespace. Required. Matched as a prefix of a user's name or username and of a channel's name, and as full-text against message text
         attr_accessor :query
@@ -25,7 +31,9 @@ module GetStream
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
+          @channels_match_member_names = attributes.fetch(:channels_match_member_names) { attributes.fetch('channels_match_member_names', nil) }
           @limit = attributes.fetch(:limit) { attributes.fetch('limit', nil) }
+          @messages_include_members = attributes.fetch(:messages_include_members) { attributes.fetch('messages_include_members', nil) }
           @query = attributes.fetch(:query) { attributes.fetch('query', nil) }
           @entities = attributes.fetch(:entities) { attributes.fetch('entities', nil) }
           @next = attributes.fetch(:next) { attributes.fetch('next', nil) }
@@ -34,7 +42,9 @@ module GetStream
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
+            channels_match_member_names: 'channels_match_member_names',
             limit: 'limit',
+            messages_include_members: 'messages_include_members',
             query: 'query',
             entities: 'entities',
             next: 'next'
