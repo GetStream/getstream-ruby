@@ -19,7 +19,7 @@ module GetStream
         #   @return [Boolean] Whether to permanently delete the activities
         attr_accessor :hard_delete
         # @!attribute user_id
-        #   @return [String]
+        #   @return [String] Server-side only. The user the delete is made for (user.id works too; if both are set they must match). A soft delete records this user as the deleter, so they can restore the activities client-side; without it, no client can restore a server-side delete.
         attr_accessor :user_id
         # @!attribute user
         #   @return [UserRequest] User request object
