@@ -30,6 +30,9 @@ module GetStream
         # @!attribute settings
         #   @return [ImportV2TaskSettings]
         attr_accessor :settings
+        # @!attribute validation_errors
+        #   @return [Array<ImportV2FileValidationErrors>]
+        attr_accessor :validation_errors
         # @!attribute result
         #   @return [Object]
         attr_accessor :result
@@ -44,6 +47,7 @@ module GetStream
           @state = attributes.fetch(:state) { attributes.fetch('state', nil) }
           @updated_at = attributes.fetch(:updated_at) { attributes.fetch('updated_at', nil) }
           @settings = attributes.fetch(:settings) { attributes.fetch('settings', nil) }
+          @validation_errors = attributes.fetch(:validation_errors) { attributes.fetch('validation_errors', nil) }
           @result = attributes.fetch(:result) { attributes.fetch('result', nil) }
         end
 
@@ -57,6 +61,7 @@ module GetStream
             state: 'state',
             updated_at: 'updated_at',
             settings: 'settings',
+            validation_errors: 'validation_errors',
             result: 'result'
           }
         end
