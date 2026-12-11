@@ -15,6 +15,9 @@ module GetStream
         # @!attribute target
         #   @return [String] Fully qualified ID of the target feed
         attr_accessor :target
+        # @!attribute activity_copy_after
+        #   @return [DateTime] Only activities created at or after this time are copied from the target feed when the follow is first materialized. An older activity that is later restored, re-tagged, given a new visibility or added to the target feed can still appear. Combined with activity_copy_limit, the later bound wins. Must be after 1970-01-01T00:00:00Z and not in the future. Applies to new follows only.
+        attr_accessor :activity_copy_after
         # @!attribute activity_copy_limit
         #   @return [Integer] Maximum number of historical activities to copy from the target feed when the follow is first materialized. Not set = unlimited (default). 0 = copy nothing. Range: 0-1000.
         attr_accessor :activity_copy_limit
@@ -49,6 +52,7 @@ module GetStream
           super(attributes)
           @source = attributes.fetch(:source) { attributes.fetch('source', nil) }
           @target = attributes.fetch(:target) { attributes.fetch('target', nil) }
+          @activity_copy_after = attributes.fetch(:activity_copy_after) { attributes.fetch('activity_copy_after', nil) }
           @activity_copy_limit = attributes.fetch(:activity_copy_limit) { attributes.fetch('activity_copy_limit', nil) }
           @copy_custom_to_notification = attributes.fetch(:copy_custom_to_notification) { attributes.fetch('copy_custom_to_notification', nil) }
           @create_notification_activity = attributes.fetch(:create_notification_activity) { attributes.fetch('create_notification_activity', nil) }
@@ -65,6 +69,7 @@ module GetStream
           {
             source: 'source',
             target: 'target',
+            activity_copy_after: 'activity_copy_after',
             activity_copy_limit: 'activity_copy_limit',
             copy_custom_to_notification: 'copy_custom_to_notification',
             create_notification_activity: 'create_notification_activity',
