@@ -281,3 +281,75 @@ jobs:
         run: |
           gem build getstream-ruby.gemspec
           gem push "getstream-ruby-${VERSION}.gem"
+
+  # A CycloneDX SBOM of the gem's runtime dependencies on the GitHub Release, so a
+  # compromised dependency can be traced to the releases that carry it. A pilot: it runs
+  # after the tag and the release exist and can neither hold up nor fail a release.
+  sbom:
+    name: 📋 Attach the SBOM
+    needs: release
+    if: needs.release.outputs.release_created == 'true'
+    continue-on-error: true
+    runs-on: { group: github-public-amd64 }
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.release.outputs.tag_name }}
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
+        with:
+          ruby-version: '3.3'
+
+      # The released cyclonedx-ruby (1.1.0) writes only CycloneDX 1.1 XML, so the SBOM is
+      # written here from a lockfile that resolves the gemspec's runtime dependencies alone:
+      # the repository's Gemfile also holds the development gems.
+      - name: Generate the SBOM
+        env:
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/sbom"
+          export BUNDLE_GEMFILE="${RUNNER_TEMP}/sbom/Gemfile"
+          printf "source 'https://rubygems.org'\ngem 'getstream-ruby', path: '%s'\n" "$GITHUB_WORKSPACE" > "$BUNDLE_GEMFILE"
+          bundle lock
+          ruby - "${BUNDLE_GEMFILE}.lock" "${TAG#v}" "${RUNNER_TEMP}/getstream-ruby-${TAG#v}.cdx.json" <<'RUBY'
+          require 'bundler'
+          require 'json'
+          require 'securerandom'
+          require 'time'
+
+          lockfile, version, output = ARGV
+          specs = Bundler::LockfileParser.new(File.read(lockfile)).specs.uniq { |spec| [spec.name, spec.version] }
+          gem_purl = ->(name, gem_version) { "pkg:gem/#{name}@#{gem_version}" }
+          refs = specs.to_h { |spec| [spec.name, gem_purl.call(spec.name, spec.version)] }
+          root = gem_purl.call('getstream-ruby', version)
+          refs['getstream-ruby'] = root
+          libraries = specs.reject { |spec| spec.name == 'getstream-ruby' }.sort_by(&:name)
+          depends_on = ->(spec) { spec.dependencies.map { |dependency| refs[dependency.name] }.compact.uniq.sort }
+          bom = {
+            'bomFormat' => 'CycloneDX',
+            'specVersion' => '1.6',
+            'serialNumber' => "urn:uuid:#{SecureRandom.uuid}",
+            'version' => 1,
+            'metadata' => {
+              'timestamp' => Time.now.utc.iso8601,
+              'component' => { 'type' => 'library', 'bom-ref' => root, 'name' => 'getstream-ruby', 'version' => version, 'purl' => root }
+            },
+            'components' => libraries.map do |spec|
+              { 'type' => 'library', 'bom-ref' => refs[spec.name], 'name' => spec.name, 'version' => spec.version.to_s, 'purl' => refs[spec.name] }
+            end,
+            'dependencies' => specs.sort_by(&:name).map { |spec| { 'ref' => refs[spec.name], 'dependsOn' => depends_on.call(spec) } }
+          }
+          File.write(output, "#{JSON.pretty_generate(bom)}\n")
+          puts "SBOM with #{libraries.size} components: #{output}"
+          RUBY
+
+      - name: Attach the SBOM to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: gh release upload "$TAG" "${RUNNER_TEMP}/getstream-ruby-${TAG#v}.cdx.json" --repo "$GITHUB_REPOSITORY" --clobber
