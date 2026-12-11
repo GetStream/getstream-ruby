@@ -169,6 +169,7 @@ require_relative 'models/reminder_created_event'
 require_relative 'models/reminder_deleted_event'
 require_relative 'models/reminder_notification_event'
 require_relative 'models/reminder_updated_event'
+require_relative 'models/retention_channels_deleted_event'
 require_relative 'models/review_queue_item_new_event'
 require_relative 'models/review_queue_item_updated_event'
 require_relative 'models/scheduled_activity_failed_event'
@@ -423,6 +424,7 @@ module StreamChat
     EVENT_TYPE_REMINDER_CREATED = 'reminder.created'
     EVENT_TYPE_REMINDER_DELETED = 'reminder.deleted'
     EVENT_TYPE_REMINDER_UPDATED = 'reminder.updated'
+    EVENT_TYPE_RETENTION_CHANNELS_DELETED = 'retention.channels.deleted'
     EVENT_TYPE_REVIEW_QUEUE_ITEM_NEW = 'review_queue_item.new'
     EVENT_TYPE_REVIEW_QUEUE_ITEM_UPDATED = 'review_queue_item.updated'
     EVENT_TYPE_SCHEDULED_MESSAGE_FAILED = 'scheduled_message.failed'
@@ -841,6 +843,8 @@ module StreamChat
         GetStream::Generated::Models::ReminderDeletedEvent
       when 'reminder.updated'
         GetStream::Generated::Models::ReminderUpdatedEvent
+      when 'retention.channels.deleted'
+        GetStream::Generated::Models::RetentionChannelsDeletedEvent
       when 'review_queue_item.new'
         GetStream::Generated::Models::ReviewQueueItemNewEvent
       when 'review_queue_item.updated'

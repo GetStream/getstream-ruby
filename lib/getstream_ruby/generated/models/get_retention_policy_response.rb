@@ -18,6 +18,9 @@ module GetStream
         # @!attribute channel_type_rules
         #   @return [Array<ChannelTypeRuleResponse>]
         attr_accessor :channel_type_rules
+        # @!attribute old_messages_channel_type_rules
+        #   @return [Array<ChannelTypeRuleResponse>]
+        attr_accessor :old_messages_channel_type_rules
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -25,6 +28,7 @@ module GetStream
           @duration = attributes.fetch(:duration) { attributes.fetch('duration', nil) }
           @policies = attributes.fetch(:policies) { attributes.fetch('policies', nil) }
           @channel_type_rules = attributes.fetch(:channel_type_rules) { attributes.fetch('channel_type_rules', nil) }
+          @old_messages_channel_type_rules = attributes.fetch(:old_messages_channel_type_rules) { attributes.fetch('old_messages_channel_type_rules', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -32,7 +36,8 @@ module GetStream
           {
             duration: 'duration',
             policies: 'policies',
-            channel_type_rules: 'channel_type_rules'
+            channel_type_rules: 'channel_type_rules',
+            old_messages_channel_type_rules: 'old_messages_channel_type_rules'
           }
         end
       end

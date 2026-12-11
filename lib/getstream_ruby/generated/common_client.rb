@@ -404,6 +404,23 @@ module GetStream
         )
       end
 
+      # Renews a guest access token (accepted up to 7 days past expiry when sent in the JSON `token` body field) for the same guest user id
+      #
+      # @param refresh_guest_request [RefreshGuestRequest]
+      # @return [Models::CreateGuestResponse]
+      def refresh_guest(refresh_guest_request = nil)
+        path = '/api/v2/guest/refresh'
+        # Build request body
+        body = refresh_guest_request || {}
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
       # 
       #
       # @param product [Array<String>]

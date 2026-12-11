@@ -45,6 +45,9 @@ module GetStream
         # @!attribute team
         #   @return [String] The team ID
         attr_accessor :team
+        # @!attribute hidden_ranges
+        #   @return [Array<HiddenRangeResponse>] The channel's merged hidden created_at ranges after the rewind, every earlier rewind's included, sorted by `from`, at most 100. `to` is always hidden, `from` only when `from_inclusive` is true. Ranges only grow and events can arrive out of order, so union them with the ranges already held
+        attr_accessor :hidden_ranges
         # @!attribute channel_custom
         #   @return [Object]
         attr_accessor :channel_custom
@@ -67,6 +70,7 @@ module GetStream
           @cid = attributes.fetch(:cid) { attributes.fetch('cid', nil) }
           @received_at = attributes.fetch(:received_at) { attributes.fetch('received_at', nil) }
           @team = attributes.fetch(:team) { attributes.fetch('team', nil) }
+          @hidden_ranges = attributes.fetch(:hidden_ranges) { attributes.fetch('hidden_ranges', nil) }
           @channel_custom = attributes.fetch(:channel_custom) { attributes.fetch('channel_custom', nil) }
           @user = attributes.fetch(:user) { attributes.fetch('user', nil) }
         end
@@ -86,6 +90,7 @@ module GetStream
             cid: 'cid',
             received_at: 'received_at',
             team: 'team',
+            hidden_ranges: 'hidden_ranges',
             channel_custom: 'channel_custom',
             user: 'user'
           }
