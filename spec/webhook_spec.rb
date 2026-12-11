@@ -1311,6 +1311,13 @@ RSpec.describe 'Webhook' do
 
     end
 
+    it 'parses retention.channels.deleted' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"retention.channels.deleted"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::RetentionChannelsDeletedEvent')
+
+    end
+
     it 'parses review_queue_item.new' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"review_queue_item.new"}')
