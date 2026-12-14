@@ -19,7 +19,7 @@ module GetStream
         #   @return [Boolean] Include the first members of each result's channel, oldest first, the same members the channels section returns. Defaults to false, which returns each result's channel without members
         attr_accessor :messages_include_members
         # @!attribute query
-        #   @return [String] Free-text search phrase, 1-80 characters after trimming whitespace. Required. Matched as a prefix of a user's name or username and of a channel's name, and as full-text against message text
+        #   @return [String] Free-text search phrase, 1-80 characters after trimming whitespace. Required. Matched as a prefix of a user's name and of a channel's name, and as full-text against message text
         attr_accessor :query
         # @!attribute entities
         #   @return [Array<String>] Which sections to search: any subset of messages, users and channels. Defaults to all three when omitted; must not be empty when provided. Response sections always appear in the order messages, users, channels
