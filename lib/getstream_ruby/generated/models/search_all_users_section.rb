@@ -13,7 +13,7 @@ module GetStream
         #   @return [String] Opaque cursor for the next page of this section, present only when more results exist. Pass it back under next.users with the same query
         attr_accessor :next
         # @!attribute users
-        #   @return [Array<FullUserResponse>] Users whose name or username starts with the query, in the same shape as the query users endpoint's results
+        #   @return [Array<FullUserResponse>] Users whose name starts with the query, in the same shape as the query users endpoint's results
         attr_accessor :users
         # @!attribute error
         #   @return [SearchAllSectionError]
