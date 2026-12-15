@@ -1214,8 +1214,9 @@ module GetStream
       # @param hard [Boolean]
       # @param deleted_by [String]
       # @param delete_for_me [Boolean]
+      # @param unless_read [Boolean]
       # @return [Models::DeleteMessageResponse]
-      def delete_message(_id, hard = nil, deleted_by = nil, delete_for_me = nil)
+      def delete_message(_id, hard = nil, deleted_by = nil, delete_for_me = nil, unless_read = nil)
         path = '/api/v2/chat/messages/{id}'
         # Replace path parameters
         path = path.gsub('{id}', _id.to_s)
@@ -1224,6 +1225,7 @@ module GetStream
         query_params['hard'] = hard unless hard.nil?
         query_params['deleted_by'] = deleted_by unless deleted_by.nil?
         query_params['delete_for_me'] = delete_for_me unless delete_for_me.nil?
+        query_params['unless_read'] = unless_read unless unless_read.nil?
 
         # Make the API request
         @client.make_request(

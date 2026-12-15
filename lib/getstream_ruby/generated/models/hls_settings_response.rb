@@ -15,6 +15,9 @@ module GetStream
         # @!attribute enabled
         #   @return [Boolean]
         attr_accessor :enabled
+        # @!attribute follow_recording
+        #   @return [Boolean] Whether HLS is the live version of the composite recording: it renders with the recording's layout and starts and stops with the recording
+        attr_accessor :follow_recording
         # @!attribute quality_tracks
         #   @return [Array<String>]
         attr_accessor :quality_tracks
@@ -27,6 +30,7 @@ module GetStream
           super(attributes)
           @auto_on = attributes.fetch(:auto_on) { attributes.fetch('auto_on', nil) }
           @enabled = attributes.fetch(:enabled) { attributes.fetch('enabled', nil) }
+          @follow_recording = attributes.fetch(:follow_recording) { attributes.fetch('follow_recording', nil) }
           @quality_tracks = attributes.fetch(:quality_tracks) { attributes.fetch('quality_tracks', nil) }
           @layout = attributes.fetch(:layout) { attributes.fetch('layout', nil) }
         end
@@ -36,6 +40,7 @@ module GetStream
           {
             auto_on: 'auto_on',
             enabled: 'enabled',
+            follow_recording: 'follow_recording',
             quality_tracks: 'quality_tracks',
             layout: 'layout'
           }
