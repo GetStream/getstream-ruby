@@ -54,6 +54,9 @@ module GetStream
         # @!attribute moderation_payload
         #   @return [ModerationPayloadResponse] Content payload for moderation
         attr_accessor :moderation_payload
+        # @!attribute review_context
+        #   @return [ModerationReviewContextResponse]
+        attr_accessor :review_context
         # @!attribute review_queue_item
         #   @return [ReviewQueueItemResponse]
         attr_accessor :review_queue_item
@@ -79,6 +82,7 @@ module GetStream
           @labels = attributes.fetch(:labels) { attributes.fetch('labels', nil) }
           @custom = attributes.fetch(:custom) { attributes.fetch('custom', nil) }
           @moderation_payload = attributes.fetch(:moderation_payload) { attributes.fetch('moderation_payload', nil) }
+          @review_context = attributes.fetch(:review_context) { attributes.fetch('review_context', nil) }
           @review_queue_item = attributes.fetch(:review_queue_item) { attributes.fetch('review_queue_item', nil) }
           @user = attributes.fetch(:user) { attributes.fetch('user', nil) }
         end
@@ -101,6 +105,7 @@ module GetStream
             labels: 'labels',
             custom: 'custom',
             moderation_payload: 'moderation_payload',
+            review_context: 'review_context',
             review_queue_item: 'review_queue_item',
             user: 'user'
           }

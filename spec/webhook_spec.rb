@@ -1178,6 +1178,13 @@ RSpec.describe 'Webhook' do
 
     end
 
+    it 'parses moderation.nora_insight' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"moderation.nora_insight"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::NoraInsightEvent')
+
+    end
+
     it 'parses moderation.text_analysis.complete' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"moderation.text_analysis.complete"}')

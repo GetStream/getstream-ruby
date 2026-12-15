@@ -150,6 +150,7 @@ require_relative 'models/moderation_image_analysis_complete_event'
 require_relative 'models/moderation_mark_reviewed_event'
 require_relative 'models/moderation_rules_triggered_event'
 require_relative 'models/moderation_text_analysis_complete_event'
+require_relative 'models/nora_insight_event'
 require_relative 'models/notification_feed_updated_event'
 require_relative 'models/notification_mark_unread_event'
 require_relative 'models/notification_thread_message_new_event'
@@ -405,6 +406,7 @@ module StreamChat
     EVENT_TYPE_MODERATION_FLAGGED = 'moderation.flagged'
     EVENT_TYPE_MODERATION_IMAGE_ANALYSIS_COMPLETE = 'moderation.image_analysis.complete'
     EVENT_TYPE_MODERATION_MARK_REVIEWED = 'moderation.mark_reviewed'
+    EVENT_TYPE_MODERATION_NORA_INSIGHT = 'moderation.nora_insight'
     EVENT_TYPE_MODERATION_TEXT_ANALYSIS_COMPLETE = 'moderation.text_analysis.complete'
     EVENT_TYPE_MODERATION_CHECK_COMPLETED = 'moderation_check.completed'
     EVENT_TYPE_MODERATION_RULE_TRIGGERED = 'moderation_rule.triggered'
@@ -805,6 +807,8 @@ module StreamChat
         GetStream::Generated::Models::ModerationImageAnalysisCompleteEvent
       when 'moderation.mark_reviewed'
         GetStream::Generated::Models::ModerationMarkReviewedEvent
+      when 'moderation.nora_insight'
+        GetStream::Generated::Models::NoraInsightEvent
       when 'moderation.text_analysis.complete'
         GetStream::Generated::Models::ModerationTextAnalysisCompleteEvent
       when 'moderation_check.completed'

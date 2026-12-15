@@ -12,37 +12,87 @@ module GetStream
         # @!attribute applied
         #   @return [Integer] Actions Nora took in the last 7 days
         attr_accessor :applied
+        # @!attribute clean
+        #   @return [Integer] Label reviews in the last 7 days that Nora would have let through
+        attr_accessor :clean
         # @!attribute duration
         #   @return [String]
         attr_accessor :duration
         # @!attribute escalated
         #   @return [Integer] Items Nora escalated in the last 7 days
         attr_accessor :escalated
+        # @!attribute failed
+        #   @return [Integer] Reviews that failed permanently in the last 7 UTC days
+        attr_accessor :failed
+        # @!attribute false_positive
+        #   @return [Integer] Queue and call-fire reviews in the last 7 days that Nora called a false positive
+        attr_accessor :false_positive
+        # @!attribute missed_harm
+        #   @return [Integer] Label reviews in the last 7 days that Nora called missed harm
+        attr_accessor :missed_harm
+        # @!attribute possible_false_negatives
+        #   @return [Integer] Distinct queue items Nora flagged from unflagged messages in the last 7 UTC days
+        attr_accessor :possible_false_negatives
         # @!attribute reviewed
         #   @return [Integer] Reviews that finished in the last 7 days
         attr_accessor :reviewed
+        # @!attribute skipped
+        #   @return [Integer] Reviews skipped without a verdict in the last 7 UTC days
+        attr_accessor :skipped
+        # @!attribute uncertain
+        #   @return [Integer] Queue and call-fire reviews in the last 7 days that Nora was not sure about
+        attr_accessor :uncertain
+        # @!attribute violation
+        #   @return [Integer] Queue and call-fire reviews in the last 7 days that Nora confirmed
+        attr_accessor :violation
         # @!attribute last_error
         #   @return [String] Why the latest review failed. Absent unless that review failed
         attr_accessor :last_error
+        # @!attribute tasks
+        #   @return [Array<AgentReviewTaskStatusResponse>] Reviewed per agent_review task, one entry per task type. Absent while the agent reviewer is off
+        attr_accessor :tasks
+        # @!attribute review_agreement
+        #   @return [AgentReviewAgreementResponse]
+        attr_accessor :review_agreement
 
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
           @applied = attributes.fetch(:applied) { attributes.fetch('applied', nil) }
+          @clean = attributes.fetch(:clean) { attributes.fetch('clean', nil) }
           @duration = attributes.fetch(:duration) { attributes.fetch('duration', nil) }
           @escalated = attributes.fetch(:escalated) { attributes.fetch('escalated', nil) }
+          @failed = attributes.fetch(:failed) { attributes.fetch('failed', nil) }
+          @false_positive = attributes.fetch(:false_positive) { attributes.fetch('false_positive', nil) }
+          @missed_harm = attributes.fetch(:missed_harm) { attributes.fetch('missed_harm', nil) }
+          @possible_false_negatives = attributes.fetch(:possible_false_negatives) { attributes.fetch('possible_false_negatives', nil) }
           @reviewed = attributes.fetch(:reviewed) { attributes.fetch('reviewed', nil) }
+          @skipped = attributes.fetch(:skipped) { attributes.fetch('skipped', nil) }
+          @uncertain = attributes.fetch(:uncertain) { attributes.fetch('uncertain', nil) }
+          @violation = attributes.fetch(:violation) { attributes.fetch('violation', nil) }
           @last_error = attributes.fetch(:last_error) { attributes.fetch('last_error', nil) }
+          @tasks = attributes.fetch(:tasks) { attributes.fetch('tasks', nil) }
+          @review_agreement = attributes.fetch(:review_agreement) { attributes.fetch('review_agreement', nil) }
         end
 
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
             applied: 'applied',
+            clean: 'clean',
             duration: 'duration',
             escalated: 'escalated',
+            failed: 'failed',
+            false_positive: 'false_positive',
+            missed_harm: 'missed_harm',
+            possible_false_negatives: 'possible_false_negatives',
             reviewed: 'reviewed',
-            last_error: 'last_error'
+            skipped: 'skipped',
+            uncertain: 'uncertain',
+            violation: 'violation',
+            last_error: 'last_error',
+            tasks: 'tasks',
+            review_agreement: 'review_agreement'
           }
         end
       end

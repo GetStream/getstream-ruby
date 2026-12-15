@@ -13,7 +13,7 @@ module GetStream
         #   @return [Boolean] True when the agent did not have the full context it needed
         attr_accessor :context_incomplete
         # @!attribute created_at
-        #   @return [DateTime] When this review was recorded
+        #   @return [DateTime] When this review was queued
         attr_accessor :created_at
         # @!attribute status
         #   @return [String] Lifecycle status of the review
@@ -27,9 +27,21 @@ module GetStream
         # @!attribute flag_assessment
         #   @return [String] Whether the flag is supported, a likely false positive, or uncertain
         attr_accessor :flag_assessment
+        # @!attribute full_context
+        #   @return [Boolean] True when Nora saw the full context of the item. Set once the review is done
+        attr_accessor :full_context
         # @!attribute model_route
         #   @return [String] Model route that produced this review
         attr_accessor :model_route
+        # @!attribute moderator_agreement
+        #   @return [String] Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
+        attr_accessor :moderator_agreement
+        # @!attribute moderator_verdict_agreement
+        #   @return [String] Whether the moderator’s decisive content action agrees with Nora’s verdict
+        attr_accessor :moderator_verdict_agreement
+        # @!attribute outcome
+        #   @return [String] What Nora did on the item. closed means Nora marked it reviewed
+        attr_accessor :outcome
         # @!attribute reason
         #   @return [String] Why Nora chose the recommended action
         attr_accessor :reason
@@ -42,9 +54,15 @@ module GetStream
         # @!attribute summary
         #   @return [String] Short summary of the review
         attr_accessor :summary
+        # @!attribute verdict
+        #   @return [String] What Nora concluded about the item. Set once the review is done
+        attr_accessor :verdict
         # @!attribute judgments
         #   @return [Array<AgentReviewJudgmentResponse>] Per-label judgments, with the evidence the agent quoted
         attr_accessor :judgments
+        # @!attribute skip_details
+        #   @return [NoraSkipDetailsResponse]
+        attr_accessor :skip_details
         # @!attribute usage
         #   @return [Object] Token usage reported for this review
         attr_accessor :usage
@@ -58,12 +76,18 @@ module GetStream
           @agent_session_id = attributes.fetch(:agent_session_id) { attributes.fetch('agent_session_id', nil) }
           @confidence = attributes.fetch(:confidence) { attributes.fetch('confidence', nil) }
           @flag_assessment = attributes.fetch(:flag_assessment) { attributes.fetch('flag_assessment', nil) }
+          @full_context = attributes.fetch(:full_context) { attributes.fetch('full_context', nil) }
           @model_route = attributes.fetch(:model_route) { attributes.fetch('model_route', nil) }
+          @moderator_agreement = attributes.fetch(:moderator_agreement) { attributes.fetch('moderator_agreement', nil) }
+          @moderator_verdict_agreement = attributes.fetch(:moderator_verdict_agreement) { attributes.fetch('moderator_verdict_agreement', nil) }
+          @outcome = attributes.fetch(:outcome) { attributes.fetch('outcome', nil) }
           @reason = attributes.fetch(:reason) { attributes.fetch('reason', nil) }
           @recommended_action = attributes.fetch(:recommended_action) { attributes.fetch('recommended_action', nil) }
           @skip_reason = attributes.fetch(:skip_reason) { attributes.fetch('skip_reason', nil) }
           @summary = attributes.fetch(:summary) { attributes.fetch('summary', nil) }
+          @verdict = attributes.fetch(:verdict) { attributes.fetch('verdict', nil) }
           @judgments = attributes.fetch(:judgments) { attributes.fetch('judgments', nil) }
+          @skip_details = attributes.fetch(:skip_details) { attributes.fetch('skip_details', nil) }
           @usage = attributes.fetch(:usage) { attributes.fetch('usage', nil) }
         end
 
@@ -76,12 +100,18 @@ module GetStream
             agent_session_id: 'agent_session_id',
             confidence: 'confidence',
             flag_assessment: 'flag_assessment',
+            full_context: 'full_context',
             model_route: 'model_route',
+            moderator_agreement: 'moderator_agreement',
+            moderator_verdict_agreement: 'moderator_verdict_agreement',
+            outcome: 'outcome',
             reason: 'reason',
             recommended_action: 'recommended_action',
             skip_reason: 'skip_reason',
             summary: 'summary',
+            verdict: 'verdict',
             judgments: 'judgments',
+            skip_details: 'skip_details',
             usage: 'usage'
           }
         end
