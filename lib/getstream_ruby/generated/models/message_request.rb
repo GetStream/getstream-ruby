@@ -60,6 +60,9 @@ module GetStream
         # @!attribute attachments
         #   @return [Array<Attachment>] Array of message attachments
         attr_accessor :attachments
+        # @!attribute collection_refs
+        #   @return [Array<String>] Feeds collections this message references, as name:id. Each is returned with its current data in the message's collections when the message is read. Max 10
+        attr_accessor :collection_refs
         # @!attribute mentioned_group_ids
         #   @return [Array<String>] List of user group IDs to mention. Group members who are also channel members will receive push notifications. Max 10 groups
         attr_accessor :mentioned_group_ids
@@ -102,6 +105,7 @@ module GetStream
           @type = attributes.fetch(:type) { attributes.fetch('type', nil) }
           @user_id = attributes.fetch(:user_id) { attributes.fetch('user_id', nil) }
           @attachments = attributes.fetch(:attachments) { attributes.fetch('attachments', nil) }
+          @collection_refs = attributes.fetch(:collection_refs) { attributes.fetch('collection_refs', nil) }
           @mentioned_group_ids = attributes.fetch(:mentioned_group_ids) { attributes.fetch('mentioned_group_ids', nil) }
           @mentioned_roles = attributes.fetch(:mentioned_roles) { attributes.fetch('mentioned_roles', nil) }
           @mentioned_users = attributes.fetch(:mentioned_users) { attributes.fetch('mentioned_users', nil) }
@@ -131,6 +135,7 @@ module GetStream
             type: 'type',
             user_id: 'user_id',
             attachments: 'attachments',
+            collection_refs: 'collection_refs',
             mentioned_group_ids: 'mentioned_group_ids',
             mentioned_roles: 'mentioned_roles',
             mentioned_users: 'mentioned_users',

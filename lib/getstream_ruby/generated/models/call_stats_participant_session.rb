@@ -45,6 +45,12 @@ module GetStream
         # @!attribute ended_at
         #   @return [DateTime]
         attr_accessor :ended_at
+        # @!attribute estimated_listening_quality
+        #   @return [Float] Estimated listening quality of the audio this session received, on the 1-5 MOS scale. An estimate from the client's received-audio statistics (concealment and jitter-buffer delay), calibrated against a perceptual reference; time in which the session should have received audio and got none scores 1. It covers the network and the receiver's jitter buffer only, not echo, noise, the microphone, the device or the delay. Missing with less than 10 s of received audio.
+        attr_accessor :estimated_listening_quality
+        # @!attribute estimated_mouth_to_ear_ms
+        #   @return [Integer] Estimated delay from the publisher's microphone to this session's speaker, in milliseconds: half of each side's round trip to its SFU, the receiver's jitter-buffer delay and a fixed 30 ms. A lower bound: it leaves out the link between SFUs and the devices' own audio buffers.
+        attr_accessor :estimated_mouth_to_ear_ms
         # @!attribute freezes_duration_ms
         #   @return [Integer]
         attr_accessor :freezes_duration_ms
@@ -57,6 +63,9 @@ module GetStream
         # @!attribute latency_ms
         #   @return [Integer]
         attr_accessor :latency_ms
+        # @!attribute listening_no_audio_seconds
+        #   @return [Integer] Seconds in which the session should have received audio and got none, scored as 1 in estimated_listening_quality.
+        attr_accessor :listening_no_audio_seconds
         # @!attribute os
         #   @return [String]
         attr_accessor :os
@@ -81,6 +90,9 @@ module GetStream
         # @!attribute cq_affected_by
         #   @return [Array<String>]
         attr_accessor :cq_affected_by
+        # @!attribute listening_streams
+        #   @return [Array<CallStatsListeningStream>] Estimated listening quality per received audio stream, after the session has left.
+        attr_accessor :listening_streams
         # @!attribute location
         #   @return [CallStatsLocation]
         attr_accessor :location
@@ -100,10 +112,13 @@ module GetStream
           @current_sfu = attributes.fetch(:current_sfu) { attributes.fetch('current_sfu', nil) }
           @distance_to_sfu_kilometers = attributes.fetch(:distance_to_sfu_kilometers) { attributes.fetch('distance_to_sfu_kilometers', nil) }
           @ended_at = attributes.fetch(:ended_at) { attributes.fetch('ended_at', nil) }
+          @estimated_listening_quality = attributes.fetch(:estimated_listening_quality) { attributes.fetch('estimated_listening_quality', nil) }
+          @estimated_mouth_to_ear_ms = attributes.fetch(:estimated_mouth_to_ear_ms) { attributes.fetch('estimated_mouth_to_ear_ms', nil) }
           @freezes_duration_ms = attributes.fetch(:freezes_duration_ms) { attributes.fetch('freezes_duration_ms', nil) }
           @ingress = attributes.fetch(:ingress) { attributes.fetch('ingress', nil) }
           @jitter_ms = attributes.fetch(:jitter_ms) { attributes.fetch('jitter_ms', nil) }
           @latency_ms = attributes.fetch(:latency_ms) { attributes.fetch('latency_ms', nil) }
+          @listening_no_audio_seconds = attributes.fetch(:listening_no_audio_seconds) { attributes.fetch('listening_no_audio_seconds', nil) }
           @os = attributes.fetch(:os) { attributes.fetch('os', nil) }
           @publisher_type = attributes.fetch(:publisher_type) { attributes.fetch('publisher_type', nil) }
           @sdk = attributes.fetch(:sdk) { attributes.fetch('sdk', nil) }
@@ -112,6 +127,7 @@ module GetStream
           @unified_session_id = attributes.fetch(:unified_session_id) { attributes.fetch('unified_session_id', nil) }
           @webrtc_version = attributes.fetch(:webrtc_version) { attributes.fetch('webrtc_version', nil) }
           @cq_affected_by = attributes.fetch(:cq_affected_by) { attributes.fetch('cq_affected_by', nil) }
+          @listening_streams = attributes.fetch(:listening_streams) { attributes.fetch('listening_streams', nil) }
           @location = attributes.fetch(:location) { attributes.fetch('location', nil) }
         end
 
@@ -130,10 +146,13 @@ module GetStream
             current_sfu: 'current_sfu',
             distance_to_sfu_kilometers: 'distance_to_sfu_kilometers',
             ended_at: 'ended_at',
+            estimated_listening_quality: 'estimated_listening_quality',
+            estimated_mouth_to_ear_ms: 'estimated_mouth_to_ear_ms',
             freezes_duration_ms: 'freezes_duration_ms',
             ingress: 'ingress',
             jitter_ms: 'jitter_ms',
             latency_ms: 'latency_ms',
+            listening_no_audio_seconds: 'listening_no_audio_seconds',
             os: 'os',
             publisher_type: 'publisher_type',
             sdk: 'sdk',
@@ -142,6 +161,7 @@ module GetStream
             unified_session_id: 'unified_session_id',
             webrtc_version: 'webrtc_version',
             cq_affected_by: 'cq_affected_by',
+            listening_streams: 'listening_streams',
             location: 'location'
           }
         end

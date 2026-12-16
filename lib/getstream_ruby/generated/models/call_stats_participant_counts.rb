@@ -54,9 +54,21 @@ module GetStream
         # @!attribute cq_stable_pct
         #   @return [Integer]
         attr_accessor :cq_stable_pct
+        # @!attribute estimated_listening_quality
+        #   @return [Float] Listening-time-weighted mean of the users' estimated listening quality, 1-5. It covers the network and the receiver's jitter buffer only, not echo, noise, the microphone, the device or the delay.
+        attr_accessor :estimated_listening_quality
         # @!attribute failed_join_attempts
         #   @return [Integer]
         attr_accessor :failed_join_attempts
+        # @!attribute listening_quality_below_fair_pct
+        #   @return [Integer] Share (0-100) of the scored listening time made of time without audio, plus the received audio of users whose received audio as a whole was estimated below fair (3.6). It is not the share of time in which audio was below fair: a user whose audio was estimated fair or better overall adds only their time without audio.
+        attr_accessor :listening_quality_below_fair_pct
+        # @!attribute listening_quality_below_fair_users
+        #   @return [Integer] Number of users whose estimated listening quality was below fair (3.6).
+        attr_accessor :listening_quality_below_fair_users
+        # @!attribute listening_quality_users
+        #   @return [Integer] Number of users with an estimated listening quality.
+        attr_accessor :listening_quality_users
         # @!attribute max_freezes_duration_ms
         #   @return [Integer]
         attr_accessor :max_freezes_duration_ms
@@ -91,7 +103,11 @@ module GetStream
           @cq_network_score = attributes.fetch(:cq_network_score) { attributes.fetch('cq_network_score', nil) }
           @cq_score = attributes.fetch(:cq_score) { attributes.fetch('cq_score', nil) }
           @cq_stable_pct = attributes.fetch(:cq_stable_pct) { attributes.fetch('cq_stable_pct', nil) }
+          @estimated_listening_quality = attributes.fetch(:estimated_listening_quality) { attributes.fetch('estimated_listening_quality', nil) }
           @failed_join_attempts = attributes.fetch(:failed_join_attempts) { attributes.fetch('failed_join_attempts', nil) }
+          @listening_quality_below_fair_pct = attributes.fetch(:listening_quality_below_fair_pct) { attributes.fetch('listening_quality_below_fair_pct', nil) }
+          @listening_quality_below_fair_users = attributes.fetch(:listening_quality_below_fair_users) { attributes.fetch('listening_quality_below_fair_users', nil) }
+          @listening_quality_users = attributes.fetch(:listening_quality_users) { attributes.fetch('listening_quality_users', nil) }
           @max_freezes_duration_ms = attributes.fetch(:max_freezes_duration_ms) { attributes.fetch('max_freezes_duration_ms', nil) }
           @min_user_rating = attributes.fetch(:min_user_rating) { attributes.fetch('min_user_rating', nil) }
           @total_participant_duration = attributes.fetch(:total_participant_duration) { attributes.fetch('total_participant_duration', nil) }
@@ -117,7 +133,11 @@ module GetStream
             cq_network_score: 'cq_network_score',
             cq_score: 'cq_score',
             cq_stable_pct: 'cq_stable_pct',
+            estimated_listening_quality: 'estimated_listening_quality',
             failed_join_attempts: 'failed_join_attempts',
+            listening_quality_below_fair_pct: 'listening_quality_below_fair_pct',
+            listening_quality_below_fair_users: 'listening_quality_below_fair_users',
+            listening_quality_users: 'listening_quality_users',
             max_freezes_duration_ms: 'max_freezes_duration_ms',
             min_user_rating: 'min_user_rating',
             total_participant_duration: 'total_participant_duration',

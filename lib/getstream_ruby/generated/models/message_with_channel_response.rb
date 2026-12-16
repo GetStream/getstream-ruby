@@ -114,6 +114,9 @@ module GetStream
         # @!attribute show_in_channel
         #   @return [Boolean] Whether thread reply should be shown in the channel as well
         attr_accessor :show_in_channel
+        # @!attribute collection_refs
+        #   @return [Array<String>] Feeds collections this message references, as name:id
+        attr_accessor :collection_refs
         # @!attribute mentioned_group_ids
         #   @return [Array<String>] List of user group IDs mentioned in the message. Group members who are also channel members will receive push notifications based on their push preferences. Max 10 groups
         attr_accessor :mentioned_group_ids
@@ -129,6 +132,9 @@ module GetStream
         # @!attribute thread_participants
         #   @return [Array<UserResponse>] List of users who participate in thread
         attr_accessor :thread_participants
+        # @!attribute collections
+        #   @return [Hash<String, EnrichedCollectionResponse>] The collections in collection_refs with their current data, keyed by reference. A reference that does not resolve has status notfound
+        attr_accessor :collections
         # @!attribute deleted_by
         #   @return [UserResponse] User response object
         attr_accessor :deleted_by
@@ -210,11 +216,13 @@ module GetStream
           @poll_id = attributes.fetch(:poll_id) { attributes.fetch('poll_id', nil) }
           @quoted_message_id = attributes.fetch(:quoted_message_id) { attributes.fetch('quoted_message_id', nil) }
           @show_in_channel = attributes.fetch(:show_in_channel) { attributes.fetch('show_in_channel', nil) }
+          @collection_refs = attributes.fetch(:collection_refs) { attributes.fetch('collection_refs', nil) }
           @mentioned_group_ids = attributes.fetch(:mentioned_group_ids) { attributes.fetch('mentioned_group_ids', nil) }
           @mentioned_groups = attributes.fetch(:mentioned_groups) { attributes.fetch('mentioned_groups', nil) }
           @mentioned_roles = attributes.fetch(:mentioned_roles) { attributes.fetch('mentioned_roles', nil) }
           @own_marks = attributes.fetch(:own_marks) { attributes.fetch('own_marks', nil) }
           @thread_participants = attributes.fetch(:thread_participants) { attributes.fetch('thread_participants', nil) }
+          @collections = attributes.fetch(:collections) { attributes.fetch('collections', nil) }
           @deleted_by = attributes.fetch(:deleted_by) { attributes.fetch('deleted_by', nil) }
           @draft = attributes.fetch(:draft) { attributes.fetch('draft', nil) }
           @i18n = attributes.fetch(:i18n) { attributes.fetch('i18n', nil) }
@@ -269,11 +277,13 @@ module GetStream
             poll_id: 'poll_id',
             quoted_message_id: 'quoted_message_id',
             show_in_channel: 'show_in_channel',
+            collection_refs: 'collection_refs',
             mentioned_group_ids: 'mentioned_group_ids',
             mentioned_groups: 'mentioned_groups',
             mentioned_roles: 'mentioned_roles',
             own_marks: 'own_marks',
             thread_participants: 'thread_participants',
+            collections: 'collections',
             deleted_by: 'deleted_by',
             draft: 'draft',
             i18n: 'i18n',
