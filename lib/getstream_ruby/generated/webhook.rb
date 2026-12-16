@@ -26,6 +26,7 @@ require_relative 'models/async_export_channels_event'
 require_relative 'models/async_export_error_event'
 require_relative 'models/async_export_feeds_success_event'
 require_relative 'models/async_export_label_results_event'
+require_relative 'models/async_export_messages_success_event'
 require_relative 'models/async_export_moderation_logs_event'
 require_relative 'models/async_export_review_queue_event'
 require_relative 'models/async_export_users_event'
@@ -333,6 +334,8 @@ module StreamChat
     EVENT_TYPE_EXPORT_CHANNELS_SUCCESS = 'export.channels.success'
     EVENT_TYPE_EXPORT_LABEL_RESULTS_ERROR = 'export.label_results.error'
     EVENT_TYPE_EXPORT_LABEL_RESULTS_SUCCESS = 'export.label_results.success'
+    EVENT_TYPE_EXPORT_MESSAGES_ERROR = 'export.messages.error'
+    EVENT_TYPE_EXPORT_MESSAGES_SUCCESS = 'export.messages.success'
     EVENT_TYPE_EXPORT_MODERATION_LOGS_ERROR = 'export.moderation_logs.error'
     EVENT_TYPE_EXPORT_MODERATION_LOGS_SUCCESS = 'export.moderation_logs.success'
     EVENT_TYPE_EXPORT_REVIEW_QUEUE_ERROR = 'export.review_queue.error'
@@ -661,6 +664,10 @@ module StreamChat
         GetStream::Generated::Models::AsyncExportErrorEvent
       when 'export.label_results.success'
         GetStream::Generated::Models::AsyncExportLabelResultsEvent
+      when 'export.messages.error'
+        GetStream::Generated::Models::AsyncExportErrorEvent
+      when 'export.messages.success'
+        GetStream::Generated::Models::AsyncExportMessagesSuccessEvent
       when 'export.moderation_logs.error'
         GetStream::Generated::Models::AsyncExportErrorEvent
       when 'export.moderation_logs.success'
