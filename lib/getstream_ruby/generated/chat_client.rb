@@ -1109,6 +1109,23 @@ module GetStream
         )
       end
 
+      # Exports every message of the app in a time window to CSV files. The window is half-open: `since` is included and `until` is excluded, and it spans at most 7 days. One export per app runs at a time; a second request while one is pending or running gets a 400 that names the running task. Read the status and the result files through `GET /tasks/{id}`.
+      #
+      # @param export_messages_request [ExportMessagesRequest]
+      # @return [Models::ExportMessagesResponse]
+      def export_messages(export_messages_request)
+        path = '/api/v2/chat/export/messages'
+        # Build request body
+        body = export_messages_request
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
       # Exports channel data to a JSON or CSV file (CSV requires version=v2)
       #
       # @param export_channels_request [ExportChannelsRequest]
