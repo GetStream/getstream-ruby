@@ -21,6 +21,9 @@ module GetStream
         # @!attribute deliveries
         #   @return [Array<RingDeliveryResponse>] The dispatches of this ring to the target's devices
         attr_accessor :deliveries
+        # @!attribute joined_at
+        #   @return [DateTime] When the target first joined the call naming this ring as its ring_id; empty when no join named it
+        attr_accessor :joined_at
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -29,6 +32,7 @@ module GetStream
           @state = attributes.fetch(:state) { attributes.fetch('state', nil) }
           @state_at = attributes.fetch(:state_at) { attributes.fetch('state_at', nil) }
           @deliveries = attributes.fetch(:deliveries) { attributes.fetch('deliveries', nil) }
+          @joined_at = attributes.fetch(:joined_at) { attributes.fetch('joined_at', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -37,7 +41,8 @@ module GetStream
             reason: 'reason',
             state: 'state',
             state_at: 'state_at',
-            deliveries: 'deliveries'
+            deliveries: 'deliveries',
+            joined_at: 'joined_at'
           }
         end
       end

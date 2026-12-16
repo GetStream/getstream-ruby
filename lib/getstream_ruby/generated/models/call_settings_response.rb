@@ -54,6 +54,9 @@ module GetStream
         # @!attribute thumbnails
         #   @return [ThumbnailsSettingsResponse]
         attr_accessor :thumbnails
+        # @!attribute transcoding
+        #   @return [TranscodingSettingsResponse] TranscodingSettings is the payload for server-side WebRTC transcoding settings
+        attr_accessor :transcoding
         # @!attribute transcription
         #   @return [TranscriptionSettingsResponse]
         attr_accessor :transcription
@@ -85,6 +88,7 @@ module GetStream
           @screensharing = attributes.fetch(:screensharing) { attributes.fetch('screensharing', nil) }
           @session = attributes.fetch(:session) { attributes.fetch('session', nil) }
           @thumbnails = attributes.fetch(:thumbnails) { attributes.fetch('thumbnails', nil) }
+          @transcoding = attributes.fetch(:transcoding) { attributes.fetch('transcoding', nil) }
           @transcription = attributes.fetch(:transcription) { attributes.fetch('transcription', nil) }
           @video = attributes.fetch(:video) { attributes.fetch('video', nil) }
           @extra_opts = attributes.fetch(:extra_opts) { attributes.fetch('extra_opts', nil) }
@@ -109,6 +113,7 @@ module GetStream
             screensharing: 'screensharing',
             session: 'session',
             thumbnails: 'thumbnails',
+            transcoding: 'transcoding',
             transcription: 'transcription',
             video: 'video',
             extra_opts: 'extra_opts',
