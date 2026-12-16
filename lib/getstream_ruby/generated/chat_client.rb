@@ -1109,6 +1109,23 @@ module GetStream
         )
       end
 
+      # Exports every message of the app in a time window to CSV files. The window is half-open: `since` is included and `until` is excluded, and it spans at most 7 days. One export per app runs at a time; a second request while one is pending or running gets a 400 that names the running task. Read the status and the result files through `GET /tasks/{id}`.
+      #
+      # @param export_messages_request [ExportMessagesRequest]
+      # @return [Models::ExportMessagesResponse]
+      def export_messages(export_messages_request)
+        path = '/api/v2/chat/export/messages'
+        # Build request body
+        body = export_messages_request
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
       # Exports channel data to a JSON or CSV file (CSV requires version=v2)
       #
       # @param export_channels_request [ExportChannelsRequest]
@@ -1214,8 +1231,9 @@ module GetStream
       # @param hard [Boolean]
       # @param deleted_by [String]
       # @param delete_for_me [Boolean]
+      # @param unless_read [Boolean]
       # @return [Models::DeleteMessageResponse]
-      def delete_message(_id, hard = nil, deleted_by = nil, delete_for_me = nil)
+      def delete_message(_id, hard = nil, deleted_by = nil, delete_for_me = nil, unless_read = nil)
         path = '/api/v2/chat/messages/{id}'
         # Replace path parameters
         path = path.gsub('{id}', _id.to_s)
@@ -1224,6 +1242,7 @@ module GetStream
         query_params['hard'] = hard unless hard.nil?
         query_params['deleted_by'] = deleted_by unless deleted_by.nil?
         query_params['delete_for_me'] = delete_for_me unless delete_for_me.nil?
+        query_params['unless_read'] = unless_read unless unless_read.nil?
 
         # Make the API request
         @client.make_request(

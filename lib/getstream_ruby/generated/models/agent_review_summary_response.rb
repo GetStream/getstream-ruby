@@ -13,14 +13,35 @@ module GetStream
         #   @return [Float] Verdict confidence from 0 to 1
         attr_accessor :confidence
         # @!attribute status
-        #   @return [String] pending, processing, done, failed, or skipped
+        #   @return [String] done, failed, or skipped
         attr_accessor :status
         # @!attribute flag_assessment
         #   @return [String] Whether the flag matches the content. Set once the review is done
         attr_accessor :flag_assessment
+        # @!attribute full_context
+        #   @return [Boolean] True when Nora saw the full context of the item. Set once the review is done
+        attr_accessor :full_context
+        # @!attribute moderator_agreement
+        #   @return [String] Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
+        attr_accessor :moderator_agreement
+        # @!attribute moderator_verdict_agreement
+        #   @return [String] Whether the moderator’s decisive content action agrees with Nora’s verdict
+        attr_accessor :moderator_verdict_agreement
+        # @!attribute outcome
+        #   @return [String] What Nora did on the item. closed means Nora marked it reviewed
+        attr_accessor :outcome
         # @!attribute recommended_action
         #   @return [String] The action Nora recommends. Set once the review is done
         attr_accessor :recommended_action
+        # @!attribute skip_reason
+        #   @return [String] Why the review was skipped or failed. Set when status is skipped or failed
+        attr_accessor :skip_reason
+        # @!attribute verdict
+        #   @return [String] What Nora concluded about the item. Set once the review is done
+        attr_accessor :verdict
+        # @!attribute skip_details
+        #   @return [NoraSkipDetailsResponse]
+        attr_accessor :skip_details
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -28,7 +49,14 @@ module GetStream
           @confidence = attributes.fetch(:confidence) { attributes.fetch('confidence', nil) }
           @status = attributes.fetch(:status) { attributes.fetch('status', nil) }
           @flag_assessment = attributes.fetch(:flag_assessment) { attributes.fetch('flag_assessment', nil) }
+          @full_context = attributes.fetch(:full_context) { attributes.fetch('full_context', nil) }
+          @moderator_agreement = attributes.fetch(:moderator_agreement) { attributes.fetch('moderator_agreement', nil) }
+          @moderator_verdict_agreement = attributes.fetch(:moderator_verdict_agreement) { attributes.fetch('moderator_verdict_agreement', nil) }
+          @outcome = attributes.fetch(:outcome) { attributes.fetch('outcome', nil) }
           @recommended_action = attributes.fetch(:recommended_action) { attributes.fetch('recommended_action', nil) }
+          @skip_reason = attributes.fetch(:skip_reason) { attributes.fetch('skip_reason', nil) }
+          @verdict = attributes.fetch(:verdict) { attributes.fetch('verdict', nil) }
+          @skip_details = attributes.fetch(:skip_details) { attributes.fetch('skip_details', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -37,7 +65,14 @@ module GetStream
             confidence: 'confidence',
             status: 'status',
             flag_assessment: 'flag_assessment',
-            recommended_action: 'recommended_action'
+            full_context: 'full_context',
+            moderator_agreement: 'moderator_agreement',
+            moderator_verdict_agreement: 'moderator_verdict_agreement',
+            outcome: 'outcome',
+            recommended_action: 'recommended_action',
+            skip_reason: 'skip_reason',
+            verdict: 'verdict',
+            skip_details: 'skip_details'
           }
         end
       end

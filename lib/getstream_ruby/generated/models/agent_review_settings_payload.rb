@@ -10,10 +10,11 @@ module GetStream
 
         # Model attributes
         # @!attribute agent_config_id
-        #   @return [String] The app's Accelerate agent config with role agent_moderator.
+        #   @return [String] Deprecated identifier kept for compatibility; it does not configure or enable Nora.
         attr_accessor :agent_config_id
         # @!attribute auto_act_min_confidence
-        #   @return [Float] Minimum verdict confidence (0-1) for auto_act to apply an action. Defaults to 0.9.
+        # @deprecated This field is deprecated.
+        #   @return [Float] Deprecated: Update App rejects auto_act_min_confidence with HTTP 400. Use min_confidence only on a review_queue task with when_sure set to close.
         attr_accessor :auto_act_min_confidence
         # @!attribute context_days
         #   @return [Integer] Days of the user's moderation history given to the agent. Defaults to 7, at most 30.
@@ -21,27 +22,45 @@ module GetStream
         # @!attribute context_messages
         #   @return [Integer] Surrounding items given to the agent on each side of the reviewed one: chat messages, Feeds comments, or the author's other Feeds activities. Defaults to 20, at most 100.
         attr_accessor :context_messages
+        # @!attribute daily_limit
+        #   @return [Integer] The most reviews per app per UTC day, all tasks together, at most 10000000. Review queue items and call rule fires are reviewed first; label results get an hourly share of what is left. Defaults to 100000.
+        attr_accessor :daily_limit
         # @!attribute enabled
-        #   @return [Boolean] Turns the agent reviewer on. It only runs when agent_config_id is set too.
+        #   @return [Boolean] Read-only. Derived from organization access, configuration and enabled tasks. Set individual tasks to pause or resume them.
         attr_accessor :enabled
+        # @!attribute insights_available
+        #   @return [Boolean] Read only, on effective_agent_review: whether insights are available to the app, so the insights task can be turned on.
+        attr_accessor :insights_available
         # @!attribute max_concurrency
-        #   @return [Integer] Maximum reviews in flight for the app. Defaults to 10, at most 100.
+        #   @return [Integer] Read-only Stream limit on concurrent reviews. Defaults to 10, at most 100.
         attr_accessor :max_concurrency
         # @!attribute mode
-        #   @return [String] approve_first records the verdict for a moderator to approve; auto_act applies it when its confidence reaches auto_act_min_confidence; export_only changes nothing on the review queue and only exports each verdict for evaluation. Defaults to approve_first.
+        # @deprecated This field is deprecated.
+        #   @return [String] Deprecated: Update App rejects mode with HTTP 400. Configure individual tasks instead.
         attr_accessor :mode
         # @!attribute review_images
         #   @return [Boolean] Sends the images of the content under review to the agent, so it can judge them alongside the text. The agent config must run on a model that sees images. Defaults to false.
         attr_accessor :review_images
         # @!attribute sample_rate
-        #   @return [Float] Fraction (0-1) of checks reviewed with scope all_checks. Defaults to 1.
+        # @deprecated This field is deprecated.
+        #   @return [Float] Deprecated: Update App rejects sample_rate with HTTP 400. Omit it. Stream manages sampling.
         attr_accessor :sample_rate
         # @!attribute scope
-        #   @return [String] Which checks are reviewed: flagged ones only, or all_checks sampled by sample_rate. Defaults to flagged.
+        # @deprecated This field is deprecated.
+        #   @return [String] Deprecated: Update App rejects scope with HTTP 400. Use tasks, policies and rule_ids instead.
         attr_accessor :scope
+        # @!attribute policies
+        #   @return [Array<String>] Policy keys whose review queue items, call rule fires and label results are reviewed, at most 50. Empty means every policy.
+        attr_accessor :policies
         # @!attribute rule_ids
-        #   @return [Array<String>] Moderation rule IDs: only items flagged by one of these rules are reviewed, and items flagged only by other sources are left to moderators. Empty reviews every flagged item. Only used with scope flagged; at most 100.
+        #   @return [Array<String>] Moderation rule IDs of the app, of any rule type, whose flagged review queue items and call rule fires are reviewed, at most 100. Empty means every rule. Label results are not filtered by rule.
         attr_accessor :rule_ids
+        # @!attribute tasks
+        #   @return [Array<AgentReviewTaskPayload>] What the agent reviewer does, at most one task per type. With no enabled review_queue task, review queue review is off.
+        attr_accessor :tasks
+        # @!attribute config
+        #   @return [NoraGuidancePayload]
+        attr_accessor :config
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -50,13 +69,18 @@ module GetStream
           @auto_act_min_confidence = attributes.fetch(:auto_act_min_confidence) { attributes.fetch('auto_act_min_confidence', nil) }
           @context_days = attributes.fetch(:context_days) { attributes.fetch('context_days', nil) }
           @context_messages = attributes.fetch(:context_messages) { attributes.fetch('context_messages', nil) }
+          @daily_limit = attributes.fetch(:daily_limit) { attributes.fetch('daily_limit', nil) }
           @enabled = attributes.fetch(:enabled) { attributes.fetch('enabled', nil) }
+          @insights_available = attributes.fetch(:insights_available) { attributes.fetch('insights_available', nil) }
           @max_concurrency = attributes.fetch(:max_concurrency) { attributes.fetch('max_concurrency', nil) }
           @mode = attributes.fetch(:mode) { attributes.fetch('mode', nil) }
           @review_images = attributes.fetch(:review_images) { attributes.fetch('review_images', nil) }
           @sample_rate = attributes.fetch(:sample_rate) { attributes.fetch('sample_rate', nil) }
           @scope = attributes.fetch(:scope) { attributes.fetch('scope', nil) }
+          @policies = attributes.fetch(:policies) { attributes.fetch('policies', nil) }
           @rule_ids = attributes.fetch(:rule_ids) { attributes.fetch('rule_ids', nil) }
+          @tasks = attributes.fetch(:tasks) { attributes.fetch('tasks', nil) }
+          @config = attributes.fetch(:config) { attributes.fetch('config', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -66,13 +90,18 @@ module GetStream
             auto_act_min_confidence: 'auto_act_min_confidence',
             context_days: 'context_days',
             context_messages: 'context_messages',
+            daily_limit: 'daily_limit',
             enabled: 'enabled',
+            insights_available: 'insights_available',
             max_concurrency: 'max_concurrency',
             mode: 'mode',
             review_images: 'review_images',
             sample_rate: 'sample_rate',
             scope: 'scope',
-            rule_ids: 'rule_ids'
+            policies: 'policies',
+            rule_ids: 'rule_ids',
+            tasks: 'tasks',
+            config: 'config'
           }
         end
       end

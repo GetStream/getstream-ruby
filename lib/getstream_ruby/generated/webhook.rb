@@ -26,6 +26,7 @@ require_relative 'models/async_export_channels_event'
 require_relative 'models/async_export_error_event'
 require_relative 'models/async_export_feeds_success_event'
 require_relative 'models/async_export_label_results_event'
+require_relative 'models/async_export_messages_success_event'
 require_relative 'models/async_export_moderation_logs_event'
 require_relative 'models/async_export_review_queue_event'
 require_relative 'models/async_export_users_event'
@@ -150,6 +151,7 @@ require_relative 'models/moderation_image_analysis_complete_event'
 require_relative 'models/moderation_mark_reviewed_event'
 require_relative 'models/moderation_rules_triggered_event'
 require_relative 'models/moderation_text_analysis_complete_event'
+require_relative 'models/nora_insight_event'
 require_relative 'models/notification_feed_updated_event'
 require_relative 'models/notification_mark_unread_event'
 require_relative 'models/notification_thread_message_new_event'
@@ -332,6 +334,8 @@ module StreamChat
     EVENT_TYPE_EXPORT_CHANNELS_SUCCESS = 'export.channels.success'
     EVENT_TYPE_EXPORT_LABEL_RESULTS_ERROR = 'export.label_results.error'
     EVENT_TYPE_EXPORT_LABEL_RESULTS_SUCCESS = 'export.label_results.success'
+    EVENT_TYPE_EXPORT_MESSAGES_ERROR = 'export.messages.error'
+    EVENT_TYPE_EXPORT_MESSAGES_SUCCESS = 'export.messages.success'
     EVENT_TYPE_EXPORT_MODERATION_LOGS_ERROR = 'export.moderation_logs.error'
     EVENT_TYPE_EXPORT_MODERATION_LOGS_SUCCESS = 'export.moderation_logs.success'
     EVENT_TYPE_EXPORT_REVIEW_QUEUE_ERROR = 'export.review_queue.error'
@@ -405,6 +409,7 @@ module StreamChat
     EVENT_TYPE_MODERATION_FLAGGED = 'moderation.flagged'
     EVENT_TYPE_MODERATION_IMAGE_ANALYSIS_COMPLETE = 'moderation.image_analysis.complete'
     EVENT_TYPE_MODERATION_MARK_REVIEWED = 'moderation.mark_reviewed'
+    EVENT_TYPE_MODERATION_NORA_INSIGHT = 'moderation.nora_insight'
     EVENT_TYPE_MODERATION_TEXT_ANALYSIS_COMPLETE = 'moderation.text_analysis.complete'
     EVENT_TYPE_MODERATION_CHECK_COMPLETED = 'moderation_check.completed'
     EVENT_TYPE_MODERATION_RULE_TRIGGERED = 'moderation_rule.triggered'
@@ -659,6 +664,10 @@ module StreamChat
         GetStream::Generated::Models::AsyncExportErrorEvent
       when 'export.label_results.success'
         GetStream::Generated::Models::AsyncExportLabelResultsEvent
+      when 'export.messages.error'
+        GetStream::Generated::Models::AsyncExportErrorEvent
+      when 'export.messages.success'
+        GetStream::Generated::Models::AsyncExportMessagesSuccessEvent
       when 'export.moderation_logs.error'
         GetStream::Generated::Models::AsyncExportErrorEvent
       when 'export.moderation_logs.success'
@@ -805,6 +814,8 @@ module StreamChat
         GetStream::Generated::Models::ModerationImageAnalysisCompleteEvent
       when 'moderation.mark_reviewed'
         GetStream::Generated::Models::ModerationMarkReviewedEvent
+      when 'moderation.nora_insight'
+        GetStream::Generated::Models::NoraInsightEvent
       when 'moderation.text_analysis.complete'
         GetStream::Generated::Models::ModerationTextAnalysisCompleteEvent
       when 'moderation_check.completed'

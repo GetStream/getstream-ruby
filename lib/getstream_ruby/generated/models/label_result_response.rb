@@ -57,6 +57,9 @@ module GetStream
         # @!attribute user_id
         #   @return [String] Customer-supplied user identifier for the content author
         attr_accessor :user_id
+        # @!attribute agent_review
+        #   @return [LabelResultAgentReviewResponse]
+        attr_accessor :agent_review
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -77,6 +80,7 @@ module GetStream
           @masked_content = attributes.fetch(:masked_content) { attributes.fetch('masked_content', nil) }
           @policy = attributes.fetch(:policy) { attributes.fetch('policy', nil) }
           @user_id = attributes.fetch(:user_id) { attributes.fetch('user_id', nil) }
+          @agent_review = attributes.fetch(:agent_review) { attributes.fetch('agent_review', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -97,7 +101,8 @@ module GetStream
             fully_masked_content: 'fully_masked_content',
             masked_content: 'masked_content',
             policy: 'policy',
-            user_id: 'user_id'
+            user_id: 'user_id',
+            agent_review: 'agent_review'
           }
         end
       end
