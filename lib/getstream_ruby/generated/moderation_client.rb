@@ -779,6 +779,76 @@ module GetStream
         )
       end
 
+      # List Nora's insight cards for this app, newest created first. Filter with kind or kinds. available_kinds is every insight type the app can filter to, apart from user findings
+      #
+      # @param query_nora_insights_request [QueryNoraInsightsRequest]
+      # @return [Models::QueryNoraInsightsResponse]
+      def query_nora_insights(query_nora_insights_request = nil)
+        path = '/api/v2/moderation/nora/insights'
+        # Build request body
+        body = query_nora_insights_request || {}
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
+      # Dismiss up to 100 open Nora insight cards. Cards that are missing, already closed, or of a kind this app cannot see are left as they are
+      #
+      # @param bulk_dismiss_nora_insights_request [BulkDismissNoraInsightsRequest]
+      # @return [Models::BulkDismissNoraInsightsResponse]
+      def bulk_dismiss_nora_insights(bulk_dismiss_nora_insights_request)
+        path = '/api/v2/moderation/nora/insights/dismiss'
+        # Build request body
+        body = bulk_dismiss_nora_insights_request
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
+      # Mark one of Nora's insight cards as done. It reopens only when new evidence after this crosses the bar again
+      #
+      # @param _id [String]
+      # @return [Models::NoraInsightCardResponse]
+      def mark_nora_insight_applied(_id)
+        path = '/api/v2/moderation/nora/insights/{id}/applied'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path
+        )
+      end
+
+      # Dismiss one of Nora's insight cards. A dismissed card reopens only at twice its evidence, and never with never_again
+      #
+      # @param _id [String]
+      # @param dismiss_nora_insight_request [DismissNoraInsightRequest]
+      # @return [Models::NoraInsightCardResponse]
+      def dismiss_nora_insight(_id, dismiss_nora_insight_request = nil)
+        path = '/api/v2/moderation/nora/insights/{id}/dismiss'
+        # Replace path parameters
+        path = path.gsub('{id}', _id.to_s)
+        # Build request body
+        body = dismiss_nora_insight_request || {}
+
+        # Make the API request
+        @client.make_request(
+          :post,
+          path,
+          body: body
+        )
+      end
+
       # 
       #
       # @param _id [String]

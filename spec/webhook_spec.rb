@@ -667,6 +667,20 @@ RSpec.describe 'Webhook' do
 
     end
 
+    it 'parses export.messages.error' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"export.messages.error"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::AsyncExportErrorEvent')
+
+    end
+
+    it 'parses export.messages.success' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"export.messages.success"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::AsyncExportMessagesSuccessEvent')
+
+    end
+
     it 'parses export.moderation_logs.error' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"export.moderation_logs.error"}')
@@ -1175,6 +1189,13 @@ RSpec.describe 'Webhook' do
 
       event = StreamChat::Webhook.parse_webhook_event('{"type":"moderation.mark_reviewed"}')
       expect(event.class.name).to eq('GetStream::Generated::Models::ModerationMarkReviewedEvent')
+
+    end
+
+    it 'parses moderation.nora_insight' do
+
+      event = StreamChat::Webhook.parse_webhook_event('{"type":"moderation.nora_insight"}')
+      expect(event.class.name).to eq('GetStream::Generated::Models::NoraInsightEvent')
 
     end
 

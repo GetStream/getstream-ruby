@@ -18,6 +18,9 @@ module GetStream
         # @!attribute quality_tracks
         #   @return [Array<String>]
         attr_accessor :quality_tracks
+        # @!attribute follow_recording
+        #   @return [Boolean]
+        attr_accessor :follow_recording
         # @!attribute layout
         #   @return [LayoutSettings]
         attr_accessor :layout
@@ -28,6 +31,7 @@ module GetStream
           @auto_on = attributes.fetch(:auto_on) { attributes.fetch('auto_on', nil) }
           @enabled = attributes.fetch(:enabled) { attributes.fetch('enabled', nil) }
           @quality_tracks = attributes.fetch(:quality_tracks) { attributes.fetch('quality_tracks', nil) }
+          @follow_recording = attributes.fetch(:follow_recording) { attributes.fetch('follow_recording', nil) }
           @layout = attributes.fetch(:layout) { attributes.fetch('layout', nil) }
         end
 
@@ -37,6 +41,7 @@ module GetStream
             auto_on: 'auto_on',
             enabled: 'enabled',
             quality_tracks: 'quality_tracks',
+            follow_recording: 'follow_recording',
             layout: 'layout'
           }
         end

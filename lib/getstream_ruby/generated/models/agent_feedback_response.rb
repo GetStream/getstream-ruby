@@ -48,6 +48,9 @@ module GetStream
         # @!attribute labels
         #   @return [Array<String>] Labels Nora matched on this review
         attr_accessor :labels
+        # @!attribute nora_verdict
+        #   @return [String] What Nora concluded about the item in the corrected review
+        attr_accessor :nora_verdict
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -65,6 +68,7 @@ module GetStream
           @reason = attributes.fetch(:reason) { attributes.fetch('reason', nil) }
           @updated_at = attributes.fetch(:updated_at) { attributes.fetch('updated_at', nil) }
           @labels = attributes.fetch(:labels) { attributes.fetch('labels', nil) }
+          @nora_verdict = attributes.fetch(:nora_verdict) { attributes.fetch('nora_verdict', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -82,7 +86,8 @@ module GetStream
             nora_action: 'nora_action',
             reason: 'reason',
             updated_at: 'updated_at',
-            labels: 'labels'
+            labels: 'labels',
+            nora_verdict: 'nora_verdict'
           }
         end
       end
