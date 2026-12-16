@@ -24,6 +24,9 @@ module GetStream
         # @!attribute call
         #   @return [CallResponse] Represents a call
         attr_accessor :call
+        # @!attribute ring_id
+        #   @return [String] The ring this request sent, when it had ring: true and a ring went out. Send it back as ring_id on join, accept and reject
+        attr_accessor :ring_id
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -33,6 +36,7 @@ module GetStream
           @members = attributes.fetch(:members) { attributes.fetch('members', nil) }
           @own_capabilities = attributes.fetch(:own_capabilities) { attributes.fetch('own_capabilities', nil) }
           @call = attributes.fetch(:call) { attributes.fetch('call', nil) }
+          @ring_id = attributes.fetch(:ring_id) { attributes.fetch('ring_id', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -42,7 +46,8 @@ module GetStream
             duration: 'duration',
             members: 'members',
             own_capabilities: 'own_capabilities',
-            call: 'call'
+            call: 'call',
+            ring_id: 'ring_id'
           }
         end
       end
