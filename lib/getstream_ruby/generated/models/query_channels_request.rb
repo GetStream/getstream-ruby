@@ -21,12 +21,21 @@ module GetStream
         # @!attribute message_limit
         #   @return [Integer] Number of messages to limit
         attr_accessor :message_limit
+        # @!attribute next
+        #   @return [String] Cursor returned as next by a previous cursor-paginated response; fetches the following page. Cannot be combined with prev or offset
+        attr_accessor :next
         # @!attribute offset
         #   @return [Integer] Channel pagination offset
         attr_accessor :offset
+        # @!attribute pagination
+        #   @return [String] Set to "cursor" to page with keyset cursors (next and prev) instead of offset. Passing next or prev implies it. Cannot be combined with offset
+        attr_accessor :pagination
         # @!attribute predefined_filter
         #   @return [String] ID of a predefined filter to use instead of filter_conditions
         attr_accessor :predefined_filter
+        # @!attribute prev
+        #   @return [String] Cursor returned as prev by a previous cursor-paginated response; fetches the preceding page. Cannot be combined with next or offset
+        attr_accessor :prev
         # @!attribute state
         #   @return [Boolean] Whether to update channel state or not
         attr_accessor :state
@@ -59,8 +68,11 @@ module GetStream
           @limit = attributes.fetch(:limit) { attributes.fetch('limit', nil) }
           @member_limit = attributes.fetch(:member_limit) { attributes.fetch('member_limit', nil) }
           @message_limit = attributes.fetch(:message_limit) { attributes.fetch('message_limit', nil) }
+          @next = attributes.fetch(:next) { attributes.fetch('next', nil) }
           @offset = attributes.fetch(:offset) { attributes.fetch('offset', nil) }
+          @pagination = attributes.fetch(:pagination) { attributes.fetch('pagination', nil) }
           @predefined_filter = attributes.fetch(:predefined_filter) { attributes.fetch('predefined_filter', nil) }
+          @prev = attributes.fetch(:prev) { attributes.fetch('prev', nil) }
           @state = attributes.fetch(:state) { attributes.fetch('state', nil) }
           @user_id = attributes.fetch(:user_id) { attributes.fetch('user_id', nil) }
           @member_custom_include = attributes.fetch(:member_custom_include) { attributes.fetch('member_custom_include', nil) }
@@ -78,8 +90,11 @@ module GetStream
             limit: 'limit',
             member_limit: 'member_limit',
             message_limit: 'message_limit',
+            next: 'next',
             offset: 'offset',
+            pagination: 'pagination',
             predefined_filter: 'predefined_filter',
+            prev: 'prev',
             state: 'state',
             user_id: 'user_id',
             member_custom_include: 'member_custom_include',
