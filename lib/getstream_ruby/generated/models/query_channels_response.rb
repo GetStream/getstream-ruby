@@ -15,6 +15,12 @@ module GetStream
         # @!attribute channels
         #   @return [Array<ChannelStateResponseFields>] List of channels
         attr_accessor :channels
+        # @!attribute next
+        #   @return [String] Cursor for the following page; absent on the last page. Only for cursor-paginated requests
+        attr_accessor :next
+        # @!attribute prev
+        #   @return [String] Cursor for the preceding page; absent on the first page. Only for cursor-paginated requests
+        attr_accessor :prev
         # @!attribute predefined_filter
         #   @return [ParsedPredefinedFilterResponse]
         attr_accessor :predefined_filter
@@ -24,6 +30,8 @@ module GetStream
           super(attributes)
           @duration = attributes.fetch(:duration) { attributes.fetch('duration', nil) }
           @channels = attributes.fetch(:channels) { attributes.fetch('channels', nil) }
+          @next = attributes.fetch(:next) { attributes.fetch('next', nil) }
+          @prev = attributes.fetch(:prev) { attributes.fetch('prev', nil) }
           @predefined_filter = attributes.fetch(:predefined_filter) { attributes.fetch('predefined_filter', nil) }
         end
 
@@ -32,6 +40,8 @@ module GetStream
           {
             duration: 'duration',
             channels: 'channels',
+            next: 'next',
+            prev: 'prev',
             predefined_filter: 'predefined_filter'
           }
         end
