@@ -1186,8 +1186,9 @@ module GetStream
       # @param remove_future_channels_ban [Boolean]
       # @param channel_type [String]
       # @param feed_fid [String]
+      # @param reason [String]
       # @return [Models::UnbanResponse]
-      def unban(unban_request, target_user_id, channel_cid = nil, created_by = nil, remove_future_channels_ban = nil, channel_type = nil, feed_fid = nil)
+      def unban(unban_request, target_user_id, channel_cid = nil, created_by = nil, remove_future_channels_ban = nil, channel_type = nil, feed_fid = nil, reason = nil)
         path = '/api/v2/moderation/unban'
         # Build query parameters
         query_params = {}
@@ -1197,6 +1198,7 @@ module GetStream
         query_params['remove_future_channels_ban'] = remove_future_channels_ban unless remove_future_channels_ban.nil?
         query_params['channel_type'] = channel_type unless channel_type.nil?
         query_params['feed_fid'] = feed_fid unless feed_fid.nil?
+        query_params['reason'] = reason unless reason.nil?
         # Build request body
         body = unban_request
 

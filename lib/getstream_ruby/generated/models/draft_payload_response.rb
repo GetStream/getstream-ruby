@@ -45,6 +45,9 @@ module GetStream
         # @!attribute attachments
         #   @return [Array<Attachment>] Array of message attachments
         attr_accessor :attachments
+        # @!attribute collection_refs
+        #   @return [Array<String>] Feeds collections this message references, as name:id
+        attr_accessor :collection_refs
         # @!attribute mentioned_users
         #   @return [Array<UserResponse>] List of mentioned users
         attr_accessor :mentioned_users
@@ -64,6 +67,7 @@ module GetStream
           @silent = attributes.fetch(:silent) { attributes.fetch('silent', nil) }
           @type = attributes.fetch(:type) { attributes.fetch('type', nil) }
           @attachments = attributes.fetch(:attachments) { attributes.fetch('attachments', nil) }
+          @collection_refs = attributes.fetch(:collection_refs) { attributes.fetch('collection_refs', nil) }
           @mentioned_users = attributes.fetch(:mentioned_users) { attributes.fetch('mentioned_users', nil) }
         end
 
@@ -82,6 +86,7 @@ module GetStream
             silent: 'silent',
             type: 'type',
             attachments: 'attachments',
+            collection_refs: 'collection_refs',
             mentioned_users: 'mentioned_users'
           }
         end
