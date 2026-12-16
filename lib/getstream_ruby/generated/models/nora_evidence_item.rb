@@ -21,6 +21,9 @@ module GetStream
         # @!attribute channel_id
         #   @return [String]
         attr_accessor :channel_id
+        # @!attribute content_sha256
+        #   @return [String]
+        attr_accessor :content_sha256
         # @!attribute entity_type
         #   @return [String]
         attr_accessor :entity_type
@@ -59,6 +62,7 @@ module GetStream
           @account_created_at = attributes.fetch(:account_created_at) { attributes.fetch('account_created_at', nil) }
           @author_id = attributes.fetch(:author_id) { attributes.fetch('author_id', nil) }
           @channel_id = attributes.fetch(:channel_id) { attributes.fetch('channel_id', nil) }
+          @content_sha256 = attributes.fetch(:content_sha256) { attributes.fetch('content_sha256', nil) }
           @entity_type = attributes.fetch(:entity_type) { attributes.fetch('entity_type', nil) }
           @label_result_id = attributes.fetch(:label_result_id) { attributes.fetch('label_result_id', nil) }
           @native_message_id = attributes.fetch(:native_message_id) { attributes.fetch('native_message_id', nil) }
@@ -78,6 +82,7 @@ module GetStream
             account_created_at: 'account_created_at',
             author_id: 'author_id',
             channel_id: 'channel_id',
+            content_sha256: 'content_sha256',
             entity_type: 'entity_type',
             label_result_id: 'label_result_id',
             native_message_id: 'native_message_id',
