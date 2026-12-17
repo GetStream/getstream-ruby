@@ -19,7 +19,7 @@ module GetStream
         #   @return [Boolean] Whether HLS broadcasting is enabled
         attr_accessor :enabled
         # @!attribute follow_recording
-        #   @return [Boolean] Whether HLS is the live version of the composite recording. When true, HLS renders with the recording's layout, starts and stops with the recording (a recording started in backstage starts HLS at go live), and cannot be started or stopped on its own. Requires auto_on false, broadcasting and HLS enabled, a video recording that is not disabled, and the highest quality track matching the recording quality
+        #   @return [Boolean] Whether HLS is the live version of the composite recording. When true, HLS renders with the recording's layout, starts and stops with the recording (also in backstage: a stop live that keeps the recording running keeps HLS running too), and cannot be started or stopped on its own. Requires auto_on false, broadcasting and HLS enabled, a video recording that is not disabled, and the highest quality track matching the recording quality
         attr_accessor :follow_recording
         # @!attribute layout
         #   @return [LayoutSettingsRequest]
