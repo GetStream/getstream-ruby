@@ -658,7 +658,7 @@ module GetStream
         )
       end
 
-      # Insert new collections or update existing ones in a batch operation. Only the custom data field is updatable for existing collections.
+      # Insert new collections or update existing ones in a batch operation. A deleted collection is created again from the request. Only the custom data field is updatable for existing collections.
       #
       # @param upsert_collections_request [UpsertCollectionsRequest]
       # @return [Models::UpsertCollectionsResponse]
