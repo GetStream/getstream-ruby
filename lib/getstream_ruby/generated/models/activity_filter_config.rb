@@ -12,17 +12,22 @@ module GetStream
         # @!attribute exclude_owner_activities
         #   @return [Boolean] When true, activities authored by the feed owner are excluded from feed reads
         attr_accessor :exclude_owner_activities
+        # @!attribute include_viewer_hidden
+        #   @return [Boolean] When true, activities the requesting user hid are kept in this group's feed reads and returned with hidden: true
+        attr_accessor :include_viewer_hidden
 
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
           @exclude_owner_activities = attributes.fetch(:exclude_owner_activities) { attributes.fetch('exclude_owner_activities', nil) }
+          @include_viewer_hidden = attributes.fetch(:include_viewer_hidden) { attributes.fetch('include_viewer_hidden', nil) }
         end
 
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
-            exclude_owner_activities: 'exclude_owner_activities'
+            exclude_owner_activities: 'exclude_owner_activities',
+            include_viewer_hidden: 'include_viewer_hidden'
           }
         end
       end
