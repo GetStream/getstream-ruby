@@ -132,6 +132,9 @@ module GetStream
         # @!attribute user_response_time_enabled
         #   @return [Boolean]
         attr_accessor :user_response_time_enabled
+        # @!attribute video_daily_digest_enabled
+        #   @return [Boolean] Turns the daily livestream digest on or off. Turning it on needs video_daily_digest_call_types
+        attr_accessor :video_daily_digest_enabled
         # @!attribute video_primary_use_case
         #   @return [String]
         attr_accessor :video_primary_use_case
@@ -153,6 +156,9 @@ module GetStream
         # @!attribute user_search_disallowed_roles
         #   @return [Array<String>]
         attr_accessor :user_search_disallowed_roles
+        # @!attribute video_daily_digest_call_types
+        #   @return [Array<String>] The call types the daily livestream digest covers: names of the app's call types, without duplicates. Replaces the stored list as a whole. Cannot be empty while the digest is on
+        attr_accessor :video_daily_digest_call_types
         # @!attribute webhook_events
         #   @return [Array<String>]
         attr_accessor :webhook_events
@@ -246,6 +252,7 @@ module GetStream
           @sqs_url = attributes.fetch(:sqs_url) { attributes.fetch('sqs_url', nil) }
           @two_way_block_effect_enabled = attributes.fetch(:two_way_block_effect_enabled) { attributes.fetch('two_way_block_effect_enabled', nil) }
           @user_response_time_enabled = attributes.fetch(:user_response_time_enabled) { attributes.fetch('user_response_time_enabled', nil) }
+          @video_daily_digest_enabled = attributes.fetch(:video_daily_digest_enabled) { attributes.fetch('video_daily_digest_enabled', nil) }
           @video_primary_use_case = attributes.fetch(:video_primary_use_case) { attributes.fetch('video_primary_use_case', nil) }
           @webhook_url = attributes.fetch(:webhook_url) { attributes.fetch('webhook_url', nil) }
           @allowed_flag_reasons = attributes.fetch(:allowed_flag_reasons) { attributes.fetch('allowed_flag_reasons', nil) }
@@ -253,6 +260,7 @@ module GetStream
           @image_moderation_block_labels = attributes.fetch(:image_moderation_block_labels) { attributes.fetch('image_moderation_block_labels', nil) }
           @image_moderation_labels = attributes.fetch(:image_moderation_labels) { attributes.fetch('image_moderation_labels', nil) }
           @user_search_disallowed_roles = attributes.fetch(:user_search_disallowed_roles) { attributes.fetch('user_search_disallowed_roles', nil) }
+          @video_daily_digest_call_types = attributes.fetch(:video_daily_digest_call_types) { attributes.fetch('video_daily_digest_call_types', nil) }
           @webhook_events = attributes.fetch(:webhook_events) { attributes.fetch('webhook_events', nil) }
           @activity_metrics_config = attributes.fetch(:activity_metrics_config) { attributes.fetch('activity_metrics_config', nil) }
           @agent_review = attributes.fetch(:agent_review) { attributes.fetch('agent_review', nil) }
@@ -315,6 +323,7 @@ module GetStream
             sqs_url: 'sqs_url',
             two_way_block_effect_enabled: 'two_way_block_effect_enabled',
             user_response_time_enabled: 'user_response_time_enabled',
+            video_daily_digest_enabled: 'video_daily_digest_enabled',
             video_primary_use_case: 'video_primary_use_case',
             webhook_url: 'webhook_url',
             allowed_flag_reasons: 'allowed_flag_reasons',
@@ -322,6 +331,7 @@ module GetStream
             image_moderation_block_labels: 'image_moderation_block_labels',
             image_moderation_labels: 'image_moderation_labels',
             user_search_disallowed_roles: 'user_search_disallowed_roles',
+            video_daily_digest_call_types: 'video_daily_digest_call_types',
             webhook_events: 'webhook_events',
             activity_metrics_config: 'activity_metrics_config',
             agent_review: 'agent_review',

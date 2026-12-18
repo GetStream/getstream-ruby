@@ -36,6 +36,9 @@ module GetStream
         # @!attribute call_sessions
         #   @return [Array<DailyDigestCallSessionSummary>]
         attr_accessor :call_sessions
+        # @!attribute call_types
+        #   @return [Array<String>]
+        attr_accessor :call_types
         # @!attribute digest_kinds
         #   @return [Array<String>]
         attr_accessor :digest_kinds
@@ -55,6 +58,7 @@ module GetStream
           @schema_version = attributes.fetch(:schema_version) { attributes.fetch('schema_version', nil) }
           @broadcasts = attributes.fetch(:broadcasts) { attributes.fetch('broadcasts', nil) }
           @call_sessions = attributes.fetch(:call_sessions) { attributes.fetch('call_sessions', nil) }
+          @call_types = attributes.fetch(:call_types) { attributes.fetch('call_types', nil) }
           @digest_kinds = attributes.fetch(:digest_kinds) { attributes.fetch('digest_kinds', nil) }
           @broadcast_rollup = attributes.fetch(:broadcast_rollup) { attributes.fetch('broadcast_rollup', nil) }
         end
@@ -71,6 +75,7 @@ module GetStream
             schema_version: 'schema_version',
             broadcasts: 'broadcasts',
             call_sessions: 'call_sessions',
+            call_types: 'call_types',
             digest_kinds: 'digest_kinds',
             broadcast_rollup: 'broadcast_rollup'
           }

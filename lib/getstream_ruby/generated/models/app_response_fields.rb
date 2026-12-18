@@ -139,6 +139,9 @@ module GetStream
         # @!attribute user_response_time_enabled
         #   @return [Boolean]
         attr_accessor :user_response_time_enabled
+        # @!attribute video_daily_digest_enabled
+        #   @return [Boolean] Whether the daily livestream digest is on for the app.
+        attr_accessor :video_daily_digest_enabled
         # @!attribute webhook_url
         #   @return [String]
         attr_accessor :webhook_url
@@ -205,6 +208,9 @@ module GetStream
         # @!attribute image_moderation_labels
         #   @return [Array<String>]
         attr_accessor :image_moderation_labels
+        # @!attribute video_daily_digest_call_types
+        #   @return [Array<String>] The call types the daily livestream digest covers. Omitted when the app has no list.
+        attr_accessor :video_daily_digest_call_types
         # @!attribute activity_metrics_config
         #   @return [Hash<String, Integer>]
         attr_accessor :activity_metrics_config
@@ -273,6 +279,7 @@ module GetStream
           @two_way_block_effect_enabled = attributes.fetch(:two_way_block_effect_enabled) { attributes.fetch('two_way_block_effect_enabled', nil) }
           @use_hook_v2 = attributes.fetch(:use_hook_v2) { attributes.fetch('use_hook_v2', nil) }
           @user_response_time_enabled = attributes.fetch(:user_response_time_enabled) { attributes.fetch('user_response_time_enabled', nil) }
+          @video_daily_digest_enabled = attributes.fetch(:video_daily_digest_enabled) { attributes.fetch('video_daily_digest_enabled', nil) }
           @webhook_url = attributes.fetch(:webhook_url) { attributes.fetch('webhook_url', nil) }
           @event_hooks = attributes.fetch(:event_hooks) { attributes.fetch('event_hooks', nil) }
           @user_search_disallowed_roles = attributes.fetch(:user_search_disallowed_roles) { attributes.fetch('user_search_disallowed_roles', nil) }
@@ -295,6 +302,7 @@ module GetStream
           @allowed_flag_reasons = attributes.fetch(:allowed_flag_reasons) { attributes.fetch('allowed_flag_reasons', nil) }
           @geofences = attributes.fetch(:geofences) { attributes.fetch('geofences', nil) }
           @image_moderation_labels = attributes.fetch(:image_moderation_labels) { attributes.fetch('image_moderation_labels', nil) }
+          @video_daily_digest_call_types = attributes.fetch(:video_daily_digest_call_types) { attributes.fetch('video_daily_digest_call_types', nil) }
           @activity_metrics_config = attributes.fetch(:activity_metrics_config) { attributes.fetch('activity_metrics_config', nil) }
           @agent_review = attributes.fetch(:agent_review) { attributes.fetch('agent_review', nil) }
           @datadog_info = attributes.fetch(:datadog_info) { attributes.fetch('datadog_info', nil) }
@@ -350,6 +358,7 @@ module GetStream
             two_way_block_effect_enabled: 'two_way_block_effect_enabled',
             use_hook_v2: 'use_hook_v2',
             user_response_time_enabled: 'user_response_time_enabled',
+            video_daily_digest_enabled: 'video_daily_digest_enabled',
             webhook_url: 'webhook_url',
             event_hooks: 'event_hooks',
             user_search_disallowed_roles: 'user_search_disallowed_roles',
@@ -372,6 +381,7 @@ module GetStream
             allowed_flag_reasons: 'allowed_flag_reasons',
             geofences: 'geofences',
             image_moderation_labels: 'image_moderation_labels',
+            video_daily_digest_call_types: 'video_daily_digest_call_types',
             activity_metrics_config: 'activity_metrics_config',
             agent_review: 'agent_review',
             datadog_info: 'datadog_info',
