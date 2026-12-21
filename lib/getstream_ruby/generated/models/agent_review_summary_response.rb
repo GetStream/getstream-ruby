@@ -15,6 +15,9 @@ module GetStream
         # @!attribute status
         #   @return [String] done, failed, or skipped
         attr_accessor :status
+        # @!attribute confidence_level
+        #   @return [String] Low, medium or high confidence in this recommendation.
+        attr_accessor :confidence_level
         # @!attribute flag_assessment
         #   @return [String] Whether the flag matches the content. Set once the review is done
         attr_accessor :flag_assessment
@@ -25,20 +28,32 @@ module GetStream
         #   @return [String] Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
         attr_accessor :moderator_agreement
         # @!attribute moderator_verdict_agreement
-        #   @return [String] Whether the moderator’s decisive content action agrees with Nora’s verdict
+        #   @return [String] Whether the moderator’s final content visibility matches Nora’s recommendation
         attr_accessor :moderator_verdict_agreement
+        # @!attribute original_visibility
+        #   @return [String] Visibility at review time.
+        attr_accessor :original_visibility
         # @!attribute outcome
         #   @return [String] What Nora did on the item. closed means Nora marked it reviewed
         attr_accessor :outcome
         # @!attribute recommended_action
-        #   @return [String] The action Nora recommends. Set once the review is done
+        #   @return [String] Content action for reviews without next_steps.
         attr_accessor :recommended_action
+        # @!attribute recommended_visibility
+        #   @return [String] allow, shadow_block or remove. Check next_steps before acting.
+        attr_accessor :recommended_visibility
         # @!attribute skip_reason
         #   @return [String] Why the review was skipped or failed. Set when status is skipped or failed
         attr_accessor :skip_reason
         # @!attribute verdict
         #   @return [String] What Nora concluded about the item. Set once the review is done
         attr_accessor :verdict
+        # @!attribute detection_assessments
+        #   @return [Array<NoraDetectionResponse>] Independent results for each supported classifier label. Excludes blocklists.
+        attr_accessor :detection_assessments
+        # @!attribute next_steps
+        #   @return [Array<String>] Recommended moderator steps. Investigation can accompany any step, including mark_reviewed when content should stay as it is.
+        attr_accessor :next_steps
         # @!attribute skip_details
         #   @return [NoraSkipDetailsResponse]
         attr_accessor :skip_details
@@ -48,14 +63,19 @@ module GetStream
           super(attributes)
           @confidence = attributes.fetch(:confidence) { attributes.fetch('confidence', nil) }
           @status = attributes.fetch(:status) { attributes.fetch('status', nil) }
+          @confidence_level = attributes.fetch(:confidence_level) { attributes.fetch('confidence_level', nil) }
           @flag_assessment = attributes.fetch(:flag_assessment) { attributes.fetch('flag_assessment', nil) }
           @full_context = attributes.fetch(:full_context) { attributes.fetch('full_context', nil) }
           @moderator_agreement = attributes.fetch(:moderator_agreement) { attributes.fetch('moderator_agreement', nil) }
           @moderator_verdict_agreement = attributes.fetch(:moderator_verdict_agreement) { attributes.fetch('moderator_verdict_agreement', nil) }
+          @original_visibility = attributes.fetch(:original_visibility) { attributes.fetch('original_visibility', nil) }
           @outcome = attributes.fetch(:outcome) { attributes.fetch('outcome', nil) }
           @recommended_action = attributes.fetch(:recommended_action) { attributes.fetch('recommended_action', nil) }
+          @recommended_visibility = attributes.fetch(:recommended_visibility) { attributes.fetch('recommended_visibility', nil) }
           @skip_reason = attributes.fetch(:skip_reason) { attributes.fetch('skip_reason', nil) }
           @verdict = attributes.fetch(:verdict) { attributes.fetch('verdict', nil) }
+          @detection_assessments = attributes.fetch(:detection_assessments) { attributes.fetch('detection_assessments', nil) }
+          @next_steps = attributes.fetch(:next_steps) { attributes.fetch('next_steps', nil) }
           @skip_details = attributes.fetch(:skip_details) { attributes.fetch('skip_details', nil) }
         end
 
@@ -64,14 +84,19 @@ module GetStream
           {
             confidence: 'confidence',
             status: 'status',
+            confidence_level: 'confidence_level',
             flag_assessment: 'flag_assessment',
             full_context: 'full_context',
             moderator_agreement: 'moderator_agreement',
             moderator_verdict_agreement: 'moderator_verdict_agreement',
+            original_visibility: 'original_visibility',
             outcome: 'outcome',
             recommended_action: 'recommended_action',
+            recommended_visibility: 'recommended_visibility',
             skip_reason: 'skip_reason',
             verdict: 'verdict',
+            detection_assessments: 'detection_assessments',
+            next_steps: 'next_steps',
             skip_details: 'skip_details'
           }
         end
