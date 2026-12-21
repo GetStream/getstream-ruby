@@ -27,6 +27,9 @@ module GetStream
         # @!attribute language
         #   @return [String]
         attr_accessor :language
+        # @!attribute model
+        #   @return [String]
+        attr_accessor :model
         # @!attribute translated
         #   @return [Boolean]
         attr_accessor :translated
@@ -40,6 +43,7 @@ module GetStream
           @start_time = attributes.fetch(:start_time) { attributes.fetch('start_time', nil) }
           @url = attributes.fetch(:url) { attributes.fetch('url', nil) }
           @language = attributes.fetch(:language) { attributes.fetch('language', nil) }
+          @model = attributes.fetch(:model) { attributes.fetch('model', nil) }
           @translated = attributes.fetch(:translated) { attributes.fetch('translated', nil) }
         end
 
@@ -52,6 +56,7 @@ module GetStream
             start_time: 'start_time',
             url: 'url',
             language: 'language',
+            model: 'model',
             translated: 'translated'
           }
         end
