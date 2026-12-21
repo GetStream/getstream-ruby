@@ -24,12 +24,18 @@ module GetStream
         # @!attribute confidence
         #   @return [Float] The agent's confidence in its recommended action, from 0 to 1
         attr_accessor :confidence
+        # @!attribute confidence_level
+        #   @return [String] Low, medium or high confidence in this recommendation.
+        attr_accessor :confidence_level
         # @!attribute flag_assessment
         #   @return [String] Whether the flag is supported, a likely false positive, or uncertain
         attr_accessor :flag_assessment
         # @!attribute full_context
         #   @return [Boolean] True when Nora saw the full context of the item. Set once the review is done
         attr_accessor :full_context
+        # @!attribute investigation
+        #   @return [String] What a moderator should check beyond handling this message.
+        attr_accessor :investigation
         # @!attribute model_route
         #   @return [String] Model route that produced this review
         attr_accessor :model_route
@@ -37,8 +43,11 @@ module GetStream
         #   @return [String] Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
         attr_accessor :moderator_agreement
         # @!attribute moderator_verdict_agreement
-        #   @return [String] Whether the moderator’s decisive content action agrees with Nora’s verdict
+        #   @return [String] Whether the moderator’s final content visibility matches Nora’s recommendation
         attr_accessor :moderator_verdict_agreement
+        # @!attribute original_visibility
+        #   @return [String] Visibility at review time.
+        attr_accessor :original_visibility
         # @!attribute outcome
         #   @return [String] What Nora did on the item. closed means Nora marked it reviewed
         attr_accessor :outcome
@@ -46,8 +55,11 @@ module GetStream
         #   @return [String] Why Nora chose the recommended action
         attr_accessor :reason
         # @!attribute recommended_action
-        #   @return [String] Action the agent recommends for the item
+        #   @return [String] Content action for reviews without next_steps.
         attr_accessor :recommended_action
+        # @!attribute recommended_visibility
+        #   @return [String] allow, shadow_block or remove. Check next_steps before acting.
+        attr_accessor :recommended_visibility
         # @!attribute skip_reason
         #   @return [String] Why the review was skipped or failed. Set when status is skipped or failed
         attr_accessor :skip_reason
@@ -57,9 +69,15 @@ module GetStream
         # @!attribute verdict
         #   @return [String] What Nora concluded about the item. Set once the review is done
         attr_accessor :verdict
+        # @!attribute detection_assessments
+        #   @return [Array<NoraDetectionResponse>] Independent results for each supported classifier label. Excludes blocklists.
+        attr_accessor :detection_assessments
         # @!attribute judgments
         #   @return [Array<AgentReviewJudgmentResponse>] Per-label judgments, with the evidence the agent quoted
         attr_accessor :judgments
+        # @!attribute next_steps
+        #   @return [Array<String>] Recommended moderator steps. Investigation can accompany any step, including mark_reviewed when content should stay as it is.
+        attr_accessor :next_steps
         # @!attribute skip_details
         #   @return [NoraSkipDetailsResponse]
         attr_accessor :skip_details
@@ -75,18 +93,24 @@ module GetStream
           @status = attributes.fetch(:status) { attributes.fetch('status', nil) }
           @agent_session_id = attributes.fetch(:agent_session_id) { attributes.fetch('agent_session_id', nil) }
           @confidence = attributes.fetch(:confidence) { attributes.fetch('confidence', nil) }
+          @confidence_level = attributes.fetch(:confidence_level) { attributes.fetch('confidence_level', nil) }
           @flag_assessment = attributes.fetch(:flag_assessment) { attributes.fetch('flag_assessment', nil) }
           @full_context = attributes.fetch(:full_context) { attributes.fetch('full_context', nil) }
+          @investigation = attributes.fetch(:investigation) { attributes.fetch('investigation', nil) }
           @model_route = attributes.fetch(:model_route) { attributes.fetch('model_route', nil) }
           @moderator_agreement = attributes.fetch(:moderator_agreement) { attributes.fetch('moderator_agreement', nil) }
           @moderator_verdict_agreement = attributes.fetch(:moderator_verdict_agreement) { attributes.fetch('moderator_verdict_agreement', nil) }
+          @original_visibility = attributes.fetch(:original_visibility) { attributes.fetch('original_visibility', nil) }
           @outcome = attributes.fetch(:outcome) { attributes.fetch('outcome', nil) }
           @reason = attributes.fetch(:reason) { attributes.fetch('reason', nil) }
           @recommended_action = attributes.fetch(:recommended_action) { attributes.fetch('recommended_action', nil) }
+          @recommended_visibility = attributes.fetch(:recommended_visibility) { attributes.fetch('recommended_visibility', nil) }
           @skip_reason = attributes.fetch(:skip_reason) { attributes.fetch('skip_reason', nil) }
           @summary = attributes.fetch(:summary) { attributes.fetch('summary', nil) }
           @verdict = attributes.fetch(:verdict) { attributes.fetch('verdict', nil) }
+          @detection_assessments = attributes.fetch(:detection_assessments) { attributes.fetch('detection_assessments', nil) }
           @judgments = attributes.fetch(:judgments) { attributes.fetch('judgments', nil) }
+          @next_steps = attributes.fetch(:next_steps) { attributes.fetch('next_steps', nil) }
           @skip_details = attributes.fetch(:skip_details) { attributes.fetch('skip_details', nil) }
           @usage = attributes.fetch(:usage) { attributes.fetch('usage', nil) }
         end
@@ -99,18 +123,24 @@ module GetStream
             status: 'status',
             agent_session_id: 'agent_session_id',
             confidence: 'confidence',
+            confidence_level: 'confidence_level',
             flag_assessment: 'flag_assessment',
             full_context: 'full_context',
+            investigation: 'investigation',
             model_route: 'model_route',
             moderator_agreement: 'moderator_agreement',
             moderator_verdict_agreement: 'moderator_verdict_agreement',
+            original_visibility: 'original_visibility',
             outcome: 'outcome',
             reason: 'reason',
             recommended_action: 'recommended_action',
+            recommended_visibility: 'recommended_visibility',
             skip_reason: 'skip_reason',
             summary: 'summary',
             verdict: 'verdict',
+            detection_assessments: 'detection_assessments',
             judgments: 'judgments',
+            next_steps: 'next_steps',
             skip_details: 'skip_details',
             usage: 'usage'
           }
