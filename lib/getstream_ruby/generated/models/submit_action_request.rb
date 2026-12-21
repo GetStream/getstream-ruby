@@ -10,7 +10,7 @@ module GetStream
 
         # Model attributes
         # @!attribute action_type
-        #   @return [String] Type of moderation action to perform. One of: mark_reviewed, delete_message, delete_activity, delete_comment, delete_reaction, delete_poll, delete_poll_option, delete_poll_answer, ban, custom, unban, restore, delete_user, delete_user_messages, unblock, block, shadow_block, unmask, kick_user, end_call, escalate, de_escalate, agent_recommendation
+        #   @return [String] Type of moderation action to perform. One of: mark_reviewed, delete_message, delete_activity, delete_comment, edit_activity, edit_comment, delete_reaction, delete_poll, delete_poll_option, delete_poll_answer, ban, custom, unban, restore, delete_user, delete_user_messages, unblock, block, shadow_block, unmask, kick_user, end_call, escalate, de_escalate, agent_recommendation
         attr_accessor :action_type
         # @!attribute appeal_id
         #   @return [String] UUID of the appeal to act on (required for reject_appeal, optional for other actions)
@@ -63,6 +63,12 @@ module GetStream
         # @!attribute delete_user_messages
         #   @return [DeleteUserMessagesRequestPayload] Configuration for deleting all of a user's chat messages without banning them or deleting their account
         attr_accessor :delete_user_messages
+        # @!attribute edit_activity
+        #   @return [EditContentRequestPayload] Configuration for editing the text of an activity or comment. Only text changes; author, custom data and attachments are kept.
+        attr_accessor :edit_activity
+        # @!attribute edit_comment
+        #   @return [EditContentRequestPayload] Configuration for editing the text of an activity or comment. Only text changes; author, custom data and attachments are kept.
+        attr_accessor :edit_comment
         # @!attribute escalate
         #   @return [EscalatePayload] Configuration for escalation action
         attr_accessor :escalate
@@ -113,6 +119,8 @@ module GetStream
           @delete_reaction = attributes.fetch(:delete_reaction) { attributes.fetch('delete_reaction', nil) }
           @delete_user = attributes.fetch(:delete_user) { attributes.fetch('delete_user', nil) }
           @delete_user_messages = attributes.fetch(:delete_user_messages) { attributes.fetch('delete_user_messages', nil) }
+          @edit_activity = attributes.fetch(:edit_activity) { attributes.fetch('edit_activity', nil) }
+          @edit_comment = attributes.fetch(:edit_comment) { attributes.fetch('edit_comment', nil) }
           @escalate = attributes.fetch(:escalate) { attributes.fetch('escalate', nil) }
           @flag = attributes.fetch(:flag) { attributes.fetch('flag', nil) }
           @mark_reviewed = attributes.fetch(:mark_reviewed) { attributes.fetch('mark_reviewed', nil) }
@@ -145,6 +153,8 @@ module GetStream
             delete_reaction: 'delete_reaction',
             delete_user: 'delete_user',
             delete_user_messages: 'delete_user_messages',
+            edit_activity: 'edit_activity',
+            edit_comment: 'edit_comment',
             escalate: 'escalate',
             flag: 'flag',
             mark_reviewed: 'mark_reviewed',
