@@ -98,6 +98,9 @@ module GetStream
         # @!attribute event_types
         #   @return [Array<String>]
         attr_accessor :event_types
+        # @!attribute feed_groups
+        #   @return [Array<String>]
+        attr_accessor :feed_groups
         # @!attribute callback
         #   @return [AsyncModerationCallbackConfig]
         attr_accessor :callback
@@ -137,6 +140,7 @@ module GetStream
           @webhook_url = attributes.fetch(:webhook_url) { attributes.fetch('webhook_url', nil) }
           @channel_types = attributes.fetch(:channel_types) { attributes.fetch('channel_types', nil) }
           @event_types = attributes.fetch(:event_types) { attributes.fetch('event_types', nil) }
+          @feed_groups = attributes.fetch(:feed_groups) { attributes.fetch('feed_groups', nil) }
           @callback = attributes.fetch(:callback) { attributes.fetch('callback', nil) }
           @failover_config = attributes.fetch(:failover_config) { attributes.fetch('failover_config', nil) }
         end
@@ -173,6 +177,7 @@ module GetStream
             webhook_url: 'webhook_url',
             channel_types: 'channel_types',
             event_types: 'event_types',
+            feed_groups: 'feed_groups',
             callback: 'callback',
             failover_config: 'failover_config'
           }
