@@ -18,6 +18,9 @@ module GetStream
         # @!attribute broadcasting
         #   @return [BroadcastSettingsRequest]
         attr_accessor :broadcasting
+        # @!attribute delivery
+        #   @return [DeliverySettingsRequest] Controls how viewers receive a livestream
+        attr_accessor :delivery
         # @!attribute encryption
         #   @return [EncryptionSettingsRequest]
         attr_accessor :encryption
@@ -73,6 +76,7 @@ module GetStream
           @audio = attributes.fetch(:audio) { attributes.fetch('audio', nil) }
           @backstage = attributes.fetch(:backstage) { attributes.fetch('backstage', nil) }
           @broadcasting = attributes.fetch(:broadcasting) { attributes.fetch('broadcasting', nil) }
+          @delivery = attributes.fetch(:delivery) { attributes.fetch('delivery', nil) }
           @encryption = attributes.fetch(:encryption) { attributes.fetch('encryption', nil) }
           @frame_recording = attributes.fetch(:frame_recording) { attributes.fetch('frame_recording', nil) }
           @geofencing = attributes.fetch(:geofencing) { attributes.fetch('geofencing', nil) }
@@ -97,6 +101,7 @@ module GetStream
             audio: 'audio',
             backstage: 'backstage',
             broadcasting: 'broadcasting',
+            delivery: 'delivery',
             encryption: 'encryption',
             frame_recording: 'frame_recording',
             geofencing: 'geofencing',

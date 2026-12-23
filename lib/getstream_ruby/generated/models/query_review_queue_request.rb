@@ -19,7 +19,7 @@ module GetStream
         #   @return [Integer] Number of items to lock (1-25)
         attr_accessor :lock_count
         # @!attribute lock_duration
-        #   @return [Integer] Duration for which items should be locked
+        #   @return [Integer] How long the items stay locked, in seconds. Defaults to 300 (5 minutes). Locks last at most 24 hours (86400), and longer durations are reduced to that. Numbers of 1,000,000 and above are read as nanoseconds (legacy).
         attr_accessor :lock_duration
         # @!attribute lock_items
         #   @return [Boolean] Whether to lock items for review (true), unlock items (false), or just fetch (nil)
