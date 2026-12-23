@@ -63,6 +63,9 @@ module GetStream
         # @!attribute video
         #   @return [VideoSettingsResponse]
         attr_accessor :video
+        # @!attribute delivery
+        #   @return [DeliverySettingsResponse] DeliverySettings is the payload for how viewers receive a livestream
+        attr_accessor :delivery
         # @!attribute extra_opts
         #   @return [Object]
         attr_accessor :extra_opts
@@ -91,6 +94,7 @@ module GetStream
           @transcoding = attributes.fetch(:transcoding) { attributes.fetch('transcoding', nil) }
           @transcription = attributes.fetch(:transcription) { attributes.fetch('transcription', nil) }
           @video = attributes.fetch(:video) { attributes.fetch('video', nil) }
+          @delivery = attributes.fetch(:delivery) { attributes.fetch('delivery', nil) }
           @extra_opts = attributes.fetch(:extra_opts) { attributes.fetch('extra_opts', nil) }
           @ingress = attributes.fetch(:ingress) { attributes.fetch('ingress', nil) }
         end
@@ -116,6 +120,7 @@ module GetStream
             transcoding: 'transcoding',
             transcription: 'transcription',
             video: 'video',
+            delivery: 'delivery',
             extra_opts: 'extra_opts',
             ingress: 'ingress'
           }
