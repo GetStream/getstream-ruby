@@ -24,6 +24,9 @@ module GetStream
         # @!attribute include_score_vars
         #   @return [Boolean] Default: false. When true, includes score_vars in activity responses containing variable values used at ranking time.
         attr_accessor :include_score_vars
+        # @!attribute include_visible_activity_count
+        #   @return [Boolean] Default: false. When true, the response includes visible_activity_count: the activities the user can see, which excludes other users' shadowed activities (client-side, the session user's own are kept; server-side, those of user_id; without a user, every shadowed activity is excluded). Costs one extra query when the feed has shadowed activities. First page only. Ignored with skip_all.
+        attr_accessor :include_visible_activity_count
         # @!attribute skip_activity
         #   @return [Boolean] Default: false. When true, skips all activity enrichments.
         attr_accessor :skip_activity
@@ -84,6 +87,7 @@ module GetStream
           @include_ranking_config = attributes.fetch(:include_ranking_config) { attributes.fetch('include_ranking_config', nil) }
           @include_reasons = attributes.fetch(:include_reasons) { attributes.fetch('include_reasons', nil) }
           @include_score_vars = attributes.fetch(:include_score_vars) { attributes.fetch('include_score_vars', nil) }
+          @include_visible_activity_count = attributes.fetch(:include_visible_activity_count) { attributes.fetch('include_visible_activity_count', nil) }
           @skip_activity = attributes.fetch(:skip_activity) { attributes.fetch('skip_activity', nil) }
           @skip_activity_collections = attributes.fetch(:skip_activity_collections) { attributes.fetch('skip_activity_collections', nil) }
           @skip_activity_comments = attributes.fetch(:skip_activity_comments) { attributes.fetch('skip_activity_comments', nil) }
@@ -111,6 +115,7 @@ module GetStream
             include_ranking_config: 'include_ranking_config',
             include_reasons: 'include_reasons',
             include_score_vars: 'include_score_vars',
+            include_visible_activity_count: 'include_visible_activity_count',
             skip_activity: 'skip_activity',
             skip_activity_collections: 'skip_activity_collections',
             skip_activity_comments: 'skip_activity_comments',

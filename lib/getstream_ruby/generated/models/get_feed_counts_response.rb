@@ -21,6 +21,9 @@ module GetStream
         # @!attribute total_count
         #   @return [Integer] Sum of activity_count and comment_count
         attr_accessor :total_count
+        # @!attribute visible_activity_count
+        #   @return [Integer] Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
+        attr_accessor :visible_activity_count
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -29,6 +32,7 @@ module GetStream
           @comment_count = attributes.fetch(:comment_count) { attributes.fetch('comment_count', nil) }
           @duration = attributes.fetch(:duration) { attributes.fetch('duration', nil) }
           @total_count = attributes.fetch(:total_count) { attributes.fetch('total_count', nil) }
+          @visible_activity_count = attributes.fetch(:visible_activity_count) { attributes.fetch('visible_activity_count', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -37,7 +41,8 @@ module GetStream
             activity_count: 'activity_count',
             comment_count: 'comment_count',
             duration: 'duration',
-            total_count: 'total_count'
+            total_count: 'total_count',
+            visible_activity_count: 'visible_activity_count'
           }
         end
       end

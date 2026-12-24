@@ -54,6 +54,9 @@ module GetStream
         # @!attribute visibility
         #   @return [FeedVisibility] Visibility setting for the feed
         attr_accessor :visibility
+        # @!attribute visible_activity_count
+        #   @return [Integer] Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
+        attr_accessor :visible_activity_count
         # @!attribute filter_tags
         #   @return [Array<String>] Tags used for filtering feeds
         attr_accessor :filter_tags
@@ -94,6 +97,7 @@ module GetStream
           @created_by = attributes.fetch(:created_by) { attributes.fetch('created_by', nil) }
           @deleted_at = attributes.fetch(:deleted_at) { attributes.fetch('deleted_at', nil) }
           @visibility = attributes.fetch(:visibility) { attributes.fetch('visibility', nil) }
+          @visible_activity_count = attributes.fetch(:visible_activity_count) { attributes.fetch('visible_activity_count', nil) }
           @filter_tags = attributes.fetch(:filter_tags) { attributes.fetch('filter_tags', nil) }
           @own_capabilities = attributes.fetch(:own_capabilities) { attributes.fetch('own_capabilities', nil) }
           @own_followings = attributes.fetch(:own_followings) { attributes.fetch('own_followings', nil) }
@@ -121,6 +125,7 @@ module GetStream
             created_by: 'created_by',
             deleted_at: 'deleted_at',
             visibility: 'visibility',
+            visible_activity_count: 'visible_activity_count',
             filter_tags: 'filter_tags',
             own_capabilities: 'own_capabilities',
             own_followings: 'own_followings',
