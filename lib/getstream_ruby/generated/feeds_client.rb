@@ -1407,21 +1407,28 @@ module GetStream
         )
       end
 
-      # Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. The comment total is cached for a few seconds on large feeds.
+      # Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. With include_visible_activity_count it also returns visible_activity_count. The comment total is cached for a few seconds on large feeds.
       #
       # @param feed_group_id [String]
       # @param feed_id [String]
+      # @param include_visible_activity_count [Boolean]
+      # @param user_id [String]
       # @return [Models::GetFeedCountsResponse]
-      def get_feed_counts(feed_group_id, feed_id)
+      def get_feed_counts(feed_group_id, feed_id, include_visible_activity_count = nil, user_id = nil)
         path = '/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/counts'
         # Replace path parameters
         path = path.gsub('{feed_group_id}', feed_group_id.to_s)
         path = path.gsub('{feed_id}', feed_id.to_s)
+        # Build query parameters
+        query_params = {}
+        query_params['include_visible_activity_count'] = include_visible_activity_count unless include_visible_activity_count.nil?
+        query_params['user_id'] = user_id unless user_id.nil?
 
         # Make the API request
         @client.make_request(
           :get,
-          path
+          path,
+          query_params: query_params
         )
       end
 

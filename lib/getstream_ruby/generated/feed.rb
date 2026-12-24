@@ -112,13 +112,19 @@ module GetStream
         @client.feeds.change_feed_visibility(@feed_group_id, @feed_id, change_feed_visibility_request)
       end
 
-      # Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. The comment total is cached for a few seconds on large feeds.
+      # Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. With include_visible_activity_count it also returns visible_activity_count. The comment total is cached for a few seconds on large feeds.
       #
+      # @param include_visible_activity_count [Boolean]
+      # @param user_id [String]
       # @return [Models::GetFeedCountsResponse]
-      def get_feed_counts()
+      def get_feed_counts(include_visible_activity_count = nil, user_id = nil)
+        # Build query parameters
+        query_params = {}
+        query_params['include_visible_activity_count'] = include_visible_activity_count unless include_visible_activity_count.nil?
+        query_params['user_id'] = user_id unless user_id.nil?
 
         # Delegate to the FeedsClient
-        @client.feeds.get_feed_counts(@feed_group_id, @feed_id)
+        @client.feeds.get_feed_counts(@feed_group_id, @feed_id, query_params)
       end
 
       # Add, remove, or set members for a feed
