@@ -27,6 +27,9 @@ module GetStream
         # @!attribute task_id
         #   @return [String] ID of the running moderation task
         attr_accessor :task_id
+        # @!attribute image_checks
+        #   @return [Array<ImageCheckResponse>] Whether each image in the payload was actually moderated, in request order. An image that could not be fetched or decoded does not change recommended_action, so check this list before treating keep as safe. Omitted when no image moderation applies: the policy does not moderate images, it only has text (OCR) rules and the app has no engine to run them, or the user has bypass_moderation
+        attr_accessor :image_checks
         # @!attribute intent_scores
         #   @return [Array<IntentScoreResponse>] Score (0-100) of each policy intent topic against this request's text, in policy order (test mode only; omitted when the policy has no topics or scoring failed)
         attr_accessor :intent_scores
@@ -50,6 +53,7 @@ module GetStream
           @llm_model = attributes.fetch(:llm_model) { attributes.fetch('llm_model', nil) }
           @llm_reasoning_effort = attributes.fetch(:llm_reasoning_effort) { attributes.fetch('llm_reasoning_effort', nil) }
           @task_id = attributes.fetch(:task_id) { attributes.fetch('task_id', nil) }
+          @image_checks = attributes.fetch(:image_checks) { attributes.fetch('image_checks', nil) }
           @intent_scores = attributes.fetch(:intent_scores) { attributes.fetch('intent_scores', nil) }
           @triggered_rules = attributes.fetch(:triggered_rules) { attributes.fetch('triggered_rules', nil) }
           @item = attributes.fetch(:item) { attributes.fetch('item', nil) }
@@ -65,6 +69,7 @@ module GetStream
             llm_model: 'llm_model',
             llm_reasoning_effort: 'llm_reasoning_effort',
             task_id: 'task_id',
+            image_checks: 'image_checks',
             intent_scores: 'intent_scores',
             triggered_rules: 'triggered_rules',
             item: 'item',

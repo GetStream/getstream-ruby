@@ -16,7 +16,7 @@ module GetStream
         #   @return [Array<String>] AI image moderation labels available as filter values. Reflects the app's effective image taxonomy: custom Bodyguard taxonomy when enabled, otherwise the standard L1 label set.
         attr_accessor :ai_image_labels
         # @!attribute ai_image_ocr_labels
-        #   @return [Array<String>] Labels the image OCR pipeline can flag, available as filter values on the `label` field under the ai_image category. The app's LLM labels when LLM configurability is enabled, otherwise the AI text labels. OCR and image-classification labels share the `label` field, so a name present in both matches either.
+        #   @return [Array<String>] Labels the image OCR pipeline can flag, available as filter values on the `label` field under the ai_image category. The app's LLM labels plus the labels of the policies' ai_image_config.llm_config when LLM configurability is enabled, otherwise the AI text labels. OCR and image-classification labels share the `label` field, so a name present in both matches either.
         attr_accessor :ai_image_ocr_labels
         # @!attribute ai_text_labels
         #   @return [Array<String>] AI text moderation labels available as filter values
