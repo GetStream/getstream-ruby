@@ -33,6 +33,9 @@ module GetStream
         # @!attribute received_at
         #   @return [DateTime]
         attr_accessor :received_at
+        # @!attribute image_checks
+        #   @return [Array<ImageCheckResponse>] Whether each image was actually moderated. Omitted when the policy does not moderate images, and when the images are still being moderated in the background: text and images, video and audio each send their own event, and the event for the images has this list
+        attr_accessor :image_checks
         # @!attribute moderation_payload
         #   @return [ModerationPayloadResponse] Content payload for moderation
         attr_accessor :moderation_payload
@@ -48,6 +51,7 @@ module GetStream
           @custom = attributes.fetch(:custom) { attributes.fetch('custom', nil) }
           @type = attributes.fetch(:type) { attributes.fetch('type', "moderation_check.completed") }
           @received_at = attributes.fetch(:received_at) { attributes.fetch('received_at', nil) }
+          @image_checks = attributes.fetch(:image_checks) { attributes.fetch('image_checks', nil) }
           @moderation_payload = attributes.fetch(:moderation_payload) { attributes.fetch('moderation_payload', nil) }
         end
 
@@ -62,6 +66,7 @@ module GetStream
             custom: 'custom',
             type: 'type',
             received_at: 'received_at',
+            image_checks: 'image_checks',
             moderation_payload: 'moderation_payload'
           }
         end
