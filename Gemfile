@@ -18,7 +18,6 @@ group :development, :test do
   gem 'rubocop-performance', '~> 1.17'
   gem 'rubocop-rake', '~> 0.6'
   gem 'rubocop-rspec', '~> 2.20'
-  gem 'simplecov', '~> 0.22'
   gem 'webmock'
   gem 'yard', '~> 0.9'
 
