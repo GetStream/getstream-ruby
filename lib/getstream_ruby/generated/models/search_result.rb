@@ -9,6 +9,9 @@ module GetStream
       class SearchResult < GetStream::BaseModel
 
         # Model attributes
+        # @!attribute matched_terms
+        #   @return [Array<String>] Lowercased, deduplicated terms from the message text that matched the search query. Clients should highlight whole-word occurrences ignoring case, treating punctuation (including `_`, but not apostrophes) as a separator, and use plain substring matching for languages written without spaces (Chinese, Japanese, Thai).
+        attr_accessor :matched_terms
         # @!attribute message
         #   @return [SearchResultMessage]
         attr_accessor :message
@@ -16,12 +19,14 @@ module GetStream
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
+          @matched_terms = attributes.fetch(:matched_terms) { attributes.fetch('matched_terms', nil) }
           @message = attributes.fetch(:message) { attributes.fetch('message', nil) }
         end
 
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
+            matched_terms: 'matched_terms',
             message: 'message'
           }
         end
