@@ -394,7 +394,6 @@ The project includes several development tools configured and ready to use:
 
 - **RuboCop** - Code style and quality enforcement
 - **RSpec** - Testing framework
-- **SimpleCov** - Code coverage reporting
 - **YARD** - Documentation generation
 - **Bundler Audit** - Security vulnerability scanning
 - **WebMock** - HTTP request mocking (disabled for integration tests)
