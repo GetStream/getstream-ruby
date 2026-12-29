@@ -12,11 +12,14 @@ module GetStream
         # @!attribute llm_labels
         #   @return [Array<String>] LLM moderation labels available as filter values
         attr_accessor :llm_labels
+        # @!attribute nora_manual_review_filter
+        #   @return [Boolean] Whether the queue supports manual_review in nora_recommended_visibility for reviews deferred to a moderator without a visibility recommendation.
+        attr_accessor :nora_manual_review_filter
         # @!attribute ai_image_labels
         #   @return [Array<String>] AI image moderation labels available as filter values. Reflects the app's effective image taxonomy: custom Bodyguard taxonomy when enabled, otherwise the standard L1 label set.
         attr_accessor :ai_image_labels
         # @!attribute ai_image_ocr_labels
-        #   @return [Array<String>] Labels the image OCR pipeline can flag, available as filter values on the `label` field under the ai_image category. The app's LLM labels when LLM configurability is enabled, otherwise the AI text labels. OCR and image-classification labels share the `label` field, so a name present in both matches either.
+        #   @return [Array<String>] Labels the image OCR pipeline can flag, available as filter values on the `label` field under the ai_image category. The app's LLM labels plus the labels of the policies' ai_image_config.llm_config when LLM configurability is enabled, otherwise the AI text labels. OCR and image-classification labels share the `label` field, so a name present in both matches either.
         attr_accessor :ai_image_ocr_labels
         # @!attribute ai_text_labels
         #   @return [Array<String>] AI text moderation labels available as filter values
@@ -38,6 +41,7 @@ module GetStream
         def initialize(attributes = {})
           super(attributes)
           @llm_labels = attributes.fetch(:llm_labels) { attributes.fetch('llm_labels', nil) }
+          @nora_manual_review_filter = attributes.fetch(:nora_manual_review_filter) { attributes.fetch('nora_manual_review_filter', nil) }
           @ai_image_labels = attributes.fetch(:ai_image_labels) { attributes.fetch('ai_image_labels', nil) }
           @ai_image_ocr_labels = attributes.fetch(:ai_image_ocr_labels) { attributes.fetch('ai_image_ocr_labels', nil) }
           @ai_text_labels = attributes.fetch(:ai_text_labels) { attributes.fetch('ai_text_labels', nil) }
@@ -51,6 +55,7 @@ module GetStream
         def self.json_field_mappings
           {
             llm_labels: 'llm_labels',
+            nora_manual_review_filter: 'nora_manual_review_filter',
             ai_image_labels: 'ai_image_labels',
             ai_image_ocr_labels: 'ai_image_ocr_labels',
             ai_text_labels: 'ai_text_labels',
