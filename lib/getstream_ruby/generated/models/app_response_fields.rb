@@ -9,6 +9,9 @@ module GetStream
       class AppResponseFields < GetStream::BaseModel
 
         # Model attributes
+        # @!attribute ai_moderation_enabled
+        #   @return [Boolean] Whether AI moderation is enabled for the app's organization.
+        attr_accessor :ai_moderation_enabled
         # @!attribute allow_multi_user_devices
         #   @return [Boolean]
         attr_accessor :allow_multi_user_devices
@@ -236,6 +239,7 @@ module GetStream
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
+          @ai_moderation_enabled = attributes.fetch(:ai_moderation_enabled) { attributes.fetch('ai_moderation_enabled', nil) }
           @allow_multi_user_devices = attributes.fetch(:allow_multi_user_devices) { attributes.fetch('allow_multi_user_devices', nil) }
           @async_url_enrich_enabled = attributes.fetch(:async_url_enrich_enabled) { attributes.fetch('async_url_enrich_enabled', nil) }
           @auto_translation_enabled = attributes.fetch(:auto_translation_enabled) { attributes.fetch('auto_translation_enabled', nil) }
@@ -315,6 +319,7 @@ module GetStream
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
+            ai_moderation_enabled: 'ai_moderation_enabled',
             allow_multi_user_devices: 'allow_multi_user_devices',
             async_url_enrich_enabled: 'async_url_enrich_enabled',
             auto_translation_enabled: 'auto_translation_enabled',

@@ -9,6 +9,9 @@ module GetStream
       class UpdateMessagePartialRequest < GetStream::BaseModel
 
         # Model attributes
+        # @!attribute force_moderation
+        #   @return [Boolean] If true, forces moderation to run for server-side requests. By default, server-side requests skip moderation. Client-side requests always run moderation regardless of this field.
+        attr_accessor :force_moderation
         # @!attribute skip_enrich_url
         #   @return [Boolean] Skip enriching the URL in the message
         attr_accessor :skip_enrich_url
@@ -31,6 +34,7 @@ module GetStream
         # Initialize with attributes
         def initialize(attributes = {})
           super(attributes)
+          @force_moderation = attributes.fetch(:force_moderation) { attributes.fetch('force_moderation', nil) }
           @skip_enrich_url = attributes.fetch(:skip_enrich_url) { attributes.fetch('skip_enrich_url', nil) }
           @skip_push = attributes.fetch(:skip_push) { attributes.fetch('skip_push', nil) }
           @user_id = attributes.fetch(:user_id) { attributes.fetch('user_id', nil) }
@@ -42,6 +46,7 @@ module GetStream
         # Override field mappings for JSON serialization
         def self.json_field_mappings
           {
+            force_moderation: 'force_moderation',
             skip_enrich_url: 'skip_enrich_url',
             skip_push: 'skip_push',
             user_id: 'user_id',
