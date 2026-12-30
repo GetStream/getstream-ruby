@@ -19,7 +19,7 @@ module GetStream
         #   @return [String] Status of the moderation check (completed or pending)
         attr_accessor :status
         # @!attribute llm_model
-        #   @return [String] ID of the LLM model that produced the verdict (e.g. gpt-4o-mini). Omitted when no LLM ran synchronously (e.g. Bodyguard-only checks or async moderation)
+        #   @return [String] ID of the LLM model that produced the verdict (e.g. gpt-6-luna). Omitted when no LLM ran synchronously (e.g. Bodyguard-only checks or async moderation)
         attr_accessor :llm_model
         # @!attribute llm_reasoning_effort
         #   @return [String] reasoning_effort sent with the LLM request that produced the verdict. Omitted when the request did not send one

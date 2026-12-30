@@ -16,7 +16,7 @@ module GetStream
         #   @return [String] `complete` (all fields screened), `partial` (mix of verdicts and per-field errors), or `pending` (async).
         attr_accessor :status
         # @!attribute llm_model
-        #   @return [String] ID of the LLM model that scored the content (e.g. gpt-4o-mini). Omitted when no LLM verdict was used (e.g. Bodyguard-only, or `pending`).
+        #   @return [String] ID of the LLM model that scored the content (e.g. gpt-6-luna). Omitted when no LLM verdict was used (e.g. Bodyguard-only, or `pending`).
         attr_accessor :llm_model
         # @!attribute llm_reasoning_effort
         #   @return [String] reasoning_effort sent with the LLM request. Omitted when the request did not send one.
