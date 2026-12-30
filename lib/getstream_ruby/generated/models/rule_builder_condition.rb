@@ -81,6 +81,9 @@ module GetStream
         # @!attribute ocr_content_params
         #   @return [OCRContentParameters]
         attr_accessor :ocr_content_params
+        # @!attribute split_message_params
+        #   @return [SplitMessageParameters] split_message params: how a user's recent short messages in a channel are joined, and the blocklists and LLM labels the joined text is matched against
+        attr_accessor :split_message_params
         # @!attribute text_content_params
         #   @return [TextContentParameters]
         attr_accessor :text_content_params
@@ -151,6 +154,7 @@ module GetStream
           @keyframe_ocr_rule_params = attributes.fetch(:keyframe_ocr_rule_params) { attributes.fetch('keyframe_ocr_rule_params', nil) }
           @keyframe_rule_params = attributes.fetch(:keyframe_rule_params) { attributes.fetch('keyframe_rule_params', nil) }
           @ocr_content_params = attributes.fetch(:ocr_content_params) { attributes.fetch('ocr_content_params', nil) }
+          @split_message_params = attributes.fetch(:split_message_params) { attributes.fetch('split_message_params', nil) }
           @text_content_params = attributes.fetch(:text_content_params) { attributes.fetch('text_content_params', nil) }
           @text_rule_params = attributes.fetch(:text_rule_params) { attributes.fetch('text_rule_params', nil) }
           @user_channel_ban_count_params = attributes.fetch(:user_channel_ban_count_params) { attributes.fetch('user_channel_ban_count_params', nil) }
@@ -194,6 +198,7 @@ module GetStream
             keyframe_ocr_rule_params: 'keyframe_ocr_rule_params',
             keyframe_rule_params: 'keyframe_rule_params',
             ocr_content_params: 'ocr_content_params',
+            split_message_params: 'split_message_params',
             text_content_params: 'text_content_params',
             text_rule_params: 'text_rule_params',
             user_channel_ban_count_params: 'user_channel_ban_count_params',
