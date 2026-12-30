@@ -18,6 +18,9 @@ module GetStream
         # @!attribute channel_type
         #   @return [String]
         attr_accessor :channel_type
+        # @!attribute skip_notification
+        #   @return [Boolean]
+        attr_accessor :skip_notification
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -25,6 +28,7 @@ module GetStream
           @max_age_hours = attributes.fetch(:max_age_hours) { attributes.fetch('max_age_hours', nil) }
           @policy = attributes.fetch(:policy) { attributes.fetch('policy', nil) }
           @channel_type = attributes.fetch(:channel_type) { attributes.fetch('channel_type', nil) }
+          @skip_notification = attributes.fetch(:skip_notification) { attributes.fetch('skip_notification', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -32,7 +36,8 @@ module GetStream
           {
             max_age_hours: 'max_age_hours',
             policy: 'policy',
-            channel_type: 'channel_type'
+            channel_type: 'channel_type',
+            skip_notification: 'skip_notification'
           }
         end
       end

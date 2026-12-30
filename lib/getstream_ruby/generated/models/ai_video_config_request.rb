@@ -30,6 +30,9 @@ module GetStream
         # @!attribute keyframe_config
         #   @return [KeyframeConfigRequest]
         attr_accessor :keyframe_config
+        # @!attribute llm_config
+        #   @return [LLMConfig]
+        attr_accessor :llm_config
 
         # Initialize with attributes
         def initialize(attributes = {})
@@ -41,6 +44,7 @@ module GetStream
           @rules = attributes.fetch(:rules) { attributes.fetch('rules', nil) }
           @audio_config = attributes.fetch(:audio_config) { attributes.fetch('audio_config', nil) }
           @keyframe_config = attributes.fetch(:keyframe_config) { attributes.fetch('keyframe_config', nil) }
+          @llm_config = attributes.fetch(:llm_config) { attributes.fetch('llm_config', nil) }
         end
 
         # Override field mappings for JSON serialization
@@ -52,7 +56,8 @@ module GetStream
             ocr_severity_rules: 'ocr_severity_rules',
             rules: 'rules',
             audio_config: 'audio_config',
-            keyframe_config: 'keyframe_config'
+            keyframe_config: 'keyframe_config',
+            llm_config: 'llm_config'
           }
         end
       end
