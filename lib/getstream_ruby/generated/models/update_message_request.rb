@@ -12,6 +12,9 @@ module GetStream
         # @!attribute message
         #   @return [MessageRequest] Message data for creating or updating a message
         attr_accessor :message
+        # @!attribute force_moderation
+        #   @return [Boolean] If true, forces moderation to run for server-side requests. By default, server-side requests skip moderation. Client-side requests always run moderation regardless of this field.
+        attr_accessor :force_moderation
         # @!attribute skip_enrich_url
         #   @return [Boolean] Skip enrich URL
         attr_accessor :skip_enrich_url
@@ -23,6 +26,7 @@ module GetStream
         def initialize(attributes = {})
           super(attributes)
           @message = attributes.fetch(:message) { attributes.fetch('message', nil) }
+          @force_moderation = attributes.fetch(:force_moderation) { attributes.fetch('force_moderation', nil) }
           @skip_enrich_url = attributes.fetch(:skip_enrich_url) { attributes.fetch('skip_enrich_url', nil) }
           @skip_push = attributes.fetch(:skip_push) { attributes.fetch('skip_push', nil) }
         end
@@ -31,6 +35,7 @@ module GetStream
         def self.json_field_mappings
           {
             message: 'message',
+            force_moderation: 'force_moderation',
             skip_enrich_url: 'skip_enrich_url',
             skip_push: 'skip_push'
           }
