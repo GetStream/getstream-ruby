@@ -48,6 +48,12 @@ module GetStream
         # @!attribute last_error
         #   @return [String] Why the latest review failed. Absent unless that review failed
         attr_accessor :last_error
+        # @!attribute stats_pending
+        #   @return [Boolean] The current seven-day window is still being populated
+        attr_accessor :stats_pending
+        # @!attribute daily
+        #   @return [Array<AgentReviewDayResponse>] Up to 90 UTC days of published task and agreement counts
+        attr_accessor :daily
         # @!attribute tasks
         #   @return [Array<AgentReviewTaskStatusResponse>] Reviewed per agent_review task, one entry per task type. Absent while the agent reviewer is off
         attr_accessor :tasks
@@ -71,6 +77,8 @@ module GetStream
           @uncertain = attributes.fetch(:uncertain) { attributes.fetch('uncertain', nil) }
           @violation = attributes.fetch(:violation) { attributes.fetch('violation', nil) }
           @last_error = attributes.fetch(:last_error) { attributes.fetch('last_error', nil) }
+          @stats_pending = attributes.fetch(:stats_pending) { attributes.fetch('stats_pending', nil) }
+          @daily = attributes.fetch(:daily) { attributes.fetch('daily', nil) }
           @tasks = attributes.fetch(:tasks) { attributes.fetch('tasks', nil) }
           @review_agreement = attributes.fetch(:review_agreement) { attributes.fetch('review_agreement', nil) }
         end
@@ -91,6 +99,8 @@ module GetStream
             uncertain: 'uncertain',
             violation: 'violation',
             last_error: 'last_error',
+            stats_pending: 'stats_pending',
+            daily: 'daily',
             tasks: 'tasks',
             review_agreement: 'review_agreement'
           }

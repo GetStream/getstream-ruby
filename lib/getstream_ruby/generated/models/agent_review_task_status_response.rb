@@ -19,7 +19,7 @@ module GetStream
         #   @return [Integer] Harmful snapshot keeps in this task
         attr_accessor :missed_harm
         # @!attribute reviewed
-        #   @return [Integer] Reviews of this task that finished in the last 7 days
+        #   @return [Integer] Reviews of this task that finished in the reporting period
         attr_accessor :reviewed
         # @!attribute type
         #   @return [String] The agent_review task
