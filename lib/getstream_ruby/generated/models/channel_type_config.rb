@@ -54,6 +54,9 @@ module GetStream
         # @!attribute polls
         #   @return [Boolean]
         attr_accessor :polls
+        # @!attribute promote_on_last_moderator_leave
+        #   @return [Boolean]
+        attr_accessor :promote_on_last_moderator_leave
         # @!attribute push_notifications
         #   @return [Boolean]
         attr_accessor :push_notifications
@@ -160,6 +163,7 @@ module GetStream
           @mutes = attributes.fetch(:mutes) { attributes.fetch('mutes', nil) }
           @name = attributes.fetch(:name) { attributes.fetch('name', nil) }
           @polls = attributes.fetch(:polls) { attributes.fetch('polls', nil) }
+          @promote_on_last_moderator_leave = attributes.fetch(:promote_on_last_moderator_leave) { attributes.fetch('promote_on_last_moderator_leave', nil) }
           @push_notifications = attributes.fetch(:push_notifications) { attributes.fetch('push_notifications', nil) }
           @quotes = attributes.fetch(:quotes) { attributes.fetch('quotes', nil) }
           @reactions = attributes.fetch(:reactions) { attributes.fetch('reactions', nil) }
@@ -209,6 +213,7 @@ module GetStream
             mutes: 'mutes',
             name: 'name',
             polls: 'polls',
+            promote_on_last_moderator_leave: 'promote_on_last_moderator_leave',
             push_notifications: 'push_notifications',
             quotes: 'quotes',
             reactions: 'reactions',

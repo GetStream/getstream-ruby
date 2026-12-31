@@ -60,6 +60,9 @@ module GetStream
         # @!attribute polls
         #   @return [Boolean]
         attr_accessor :polls
+        # @!attribute promote_on_last_moderator_leave
+        #   @return [Boolean]
+        attr_accessor :promote_on_last_moderator_leave
         # @!attribute push_level
         #   @return [PushLevel] Sets the push notification level for a channel type
         attr_accessor :push_level
@@ -153,6 +156,7 @@ module GetStream
           @partition_size = attributes.fetch(:partition_size) { attributes.fetch('partition_size', nil) }
           @partition_ttl = attributes.fetch(:partition_ttl) { attributes.fetch('partition_ttl', nil) }
           @polls = attributes.fetch(:polls) { attributes.fetch('polls', nil) }
+          @promote_on_last_moderator_leave = attributes.fetch(:promote_on_last_moderator_leave) { attributes.fetch('promote_on_last_moderator_leave', nil) }
           @push_level = attributes.fetch(:push_level) { attributes.fetch('push_level', nil) }
           @push_notifications = attributes.fetch(:push_notifications) { attributes.fetch('push_notifications', nil) }
           @quotes = attributes.fetch(:quotes) { attributes.fetch('quotes', nil) }
@@ -199,6 +203,7 @@ module GetStream
             partition_size: 'partition_size',
             partition_ttl: 'partition_ttl',
             polls: 'polls',
+            promote_on_last_moderator_leave: 'promote_on_last_moderator_leave',
             push_level: 'push_level',
             push_notifications: 'push_notifications',
             quotes: 'quotes',
