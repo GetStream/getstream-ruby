@@ -16,7 +16,7 @@ module GetStream
         #   @return [DateTime] When the feed view was last used
         attr_accessor :last_used_at
         # @!attribute activity_selectors
-        #   @return [Array<ActivitySelectorConfigResponse>] Configured activity selectors
+        #   @return [Array<ActivitySelectorConfigResponse>] Configuration for activity selectors. Logically identical selectors are rejected.
         attr_accessor :activity_selectors
         # @!attribute aggregation
         #   @return [AggregationConfig]

@@ -13,7 +13,7 @@ module GetStream
         #   @return [String] Unique identifier for the feed view
         attr_accessor :id
         # @!attribute activity_selectors
-        #   @return [Array<ActivitySelectorConfig>] Configuration for selecting activities
+        #   @return [Array<ActivitySelectorConfig>] Configuration for activity selectors. Logically identical selectors are rejected.
         attr_accessor :activity_selectors
         # @!attribute aggregation
         #   @return [AggregationConfig]

@@ -19,7 +19,7 @@ module GetStream
         #   @return [Array<ActivityProcessorConfig>] Configuration for activity processors
         attr_accessor :activity_processors
         # @!attribute activity_selectors
-        #   @return [Array<ActivitySelectorConfig>] Configuration for activity selectors
+        #   @return [Array<ActivitySelectorConfig>] Configuration for activity selectors. Logically identical selectors are rejected.
         attr_accessor :activity_selectors
         # @!attribute activity_filter
         #   @return [ActivityFilterConfig]
